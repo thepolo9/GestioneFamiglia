@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="it" data-theme="dark">
 <head>
 <meta charset="UTF-8">
@@ -91,17 +91,17 @@ select{appearance:none;-webkit-appearance:none;padding-right:24px;background-ima
 .lbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--faint);font-weight:600;margin-right:-2px}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 16px 10px}
 .toolbar .grow{flex:1}
-#bulkBar{display:none;align-items:center;gap:8px;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.4);padding:5px 10px;border-radius:12px}
+#bulkBar{display:none;align-items:center;gap:8px;background:rgba(255,176,32,.12);border:1px solid rgba(255,176,32,.4);padding:5px 10px;border-radius:12px;flex-wrap:wrap}
 #bulkBar.on{display:inline-flex}
 .banner{margin:10px 16px 0;padding:7px 12px;border-radius:10px;font-size:12px;color:var(--amber);background:rgba(255,176,32,.10);border:1px solid rgba(255,176,32,.3);display:none;align-items:center;gap:10px;flex-wrap:wrap}
 .banner.on{display:flex}
 .banner.cloud{color:var(--info);background:rgba(89,168,255,.10);border-color:rgba(89,168,255,.35)}
 main{padding:12px 16px 90px}
-/* ── lucchetto: nulla è visibile né raggiungibile senza login ── */
-body.locked header.app,body.locked main,body.locked .statusbar,body.locked .banner,body.locked .drawer{visibility:hidden!important;pointer-events:none!important}
+/* ── lucchetto obbligatorio: nulla visibile né raggiungibile senza login ── */
+body.locked header.app,body.locked main,body.locked .statusbar,body.locked .banner,body.locked .drawer,body.locked .modal,body.locked #toasts{visibility:hidden!important;pointer-events:none!important}
 .veil{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:20px;overflow-y:auto}
 .veil.hide{display:none}
-.veil-card{width:min(430px,100%);background:linear-gradient(165deg,var(--surface),var(--surface2));border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:22px;animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}
+.veil-card{width:min(440px,100%);background:linear-gradient(165deg,var(--surface),var(--surface2));border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:22px;animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}
 .veil-card .vbrand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .veil-card .vbrand svg{width:40px;height:40px}
 .veil-card h2{font-family:var(--disp);font-size:19px}
@@ -291,11 +291,11 @@ a.btn:hover{border-color:var(--blue)}
 }
 </style>
 </head>
-<body>
+<body class="locked">
 <div class="bg-aurora"></div><div class="bg-grain"></div>
 
-<!-- ══ LUCCHETTO A SCHERMO INTERO: non chiudibile, nessun dato visibile sotto ══ -->
-<div class="veil hide" id="veil" role="dialog" aria-modal="true" aria-label="Accesso protetto">
+<!-- ══ ACCESSO OBBLIGATORIO: nessuna dato visibile prima del login ══ -->
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-label="Accesso protetto">
   <div class="veil-card">
     <div class="vbrand">
       <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#00a878"/></linearGradient></defs><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#vg)"/><path d="M40 22a12 12 0 1 0 0 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 29h18M18 36h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="45" r="5" fill="#ff3db8"/></svg>
@@ -306,9 +306,10 @@ a.btn:hover{border-color:var(--blue)}
     <div class="vrow">
       <button class="primary" id="vLogin">🔐 Accedi</button>
       <button id="vRegister">✚ Crea account</button>
+      <button class="ghost hide" id="vRetry">↻ Riprova connessione</button>
     </div>
     <p class="verr" id="vErr"></p>
-    <p class="vnote">Questa schermata non si chiude: finché non accedi, dati, totali e contatori restano nascosti. Prima volta? Console Firebase → Authentication → Sign-in method → Email/Password → Attiva, poi Authentication → Settings → Authorized domains → aggiungi il tuo dominio github.io. <a class="btn" id="vLinkProvider" target="_blank" rel="noopener" href="https://console.firebase.google.com/" style="margin-top:6px">↗ Apri Authentication</a></p>
+    <p class="vnote">Nessun dato viene mostrato o letto finché non accedi. Prima volta? Console Firebase → Authentication → Sign-in method → Email/Password → Attiva; poi Authentication → Settings → Authorized domains → aggiungi il tuo dominio github.io. <a class="btn" id="vLinkProvider" target="_blank" rel="noopener" href="https://console.firebase.google.com/" style="margin-top:6px">↗ Apri Authentication</a></p>
   </div>
 </div>
 
@@ -329,7 +330,7 @@ a.btn:hover{border-color:var(--blue)}
     </div>
     <button id="btnOggi" title="Torna al mese corrente e azzera i filtri">📅 <span class="t">Oggi</span></button>
     <span style="flex:1"></span>
-    <button class="chip" id="authChip" title="Privacy: accesso e protezione dei dati">🔓 <span id="authTxt">Privacy</span></button>
+    <button class="chip" id="authChip" title="Account e protezione dei dati">🔒 <span id="authTxt">Account</span></button>
     <button class="chip" id="cloudChip" title="Stato salvataggio e verifica impostazioni Firebase"><span class="dot loc" id="cloudDot"></span><span id="cloudTxt">Locale</span></button>
     <button class="icon" id="btnTheme" title="Cambia tema giorno/notte">🌙</button>
   </div>
@@ -368,6 +369,7 @@ a.btn:hover{border-color:var(--blue)}
   <div class="toolbar">
     <button class="primary" id="btnNew" title="Aggiungi una nuova spesa o movimento">＋ <span class="t">Nuovo</span></button>
     <button class="warn" id="btnPending" title="Mostra solo le scadenze con importo 0, da aggiornare con il dato reale">⚠ <span class="t">Da aggiornare</span> <b id="pendCount">0</b></button>
+    <button id="btnSelAll" class="hide" title="Seleziona tutte le righe filtrate visibili">☑ <span class="t">Seleziona tutti</span> <b id="selAllCount">0</b></button>
     <button id="btnRestore" title="Reinserisci in un colpo le tue spese reali">↺ <span class="t">Ripristina reali</span></button>
     <button id="btnImport" title="Importa spese da un file CSV">⬇ <span class="t">Import</span></button>
     <input type="file" id="fileImport" accept=".csv,.txt,text/csv" class="hide">
@@ -377,13 +379,12 @@ a.btn:hover{border-color:var(--blue)}
     <button id="btnSync" title="Stato dati: cloud, locale, coda e backup">☁⇄ <span class="t">Stato dati</span></button>
     <span class="grow"></span>
     <span id="bulkBar"><b id="bulkCount">0</b> selez.
-      <button id="btnBulkAssign" title="Assegna un campo analisi a tutte le voci selezionate">⚙ Assegna</button>
-      <button id="btnBulkExp" title="Esporta le voci selezionate">⬆</button>
+      <button id="btnBulkAssign" title="Assegna Categoria, Metodo e Fonte a tutte le voci selezionate">⚙ Assegna</button>
+      <button id="btnBulkExp" title="Esporta le voci selezionate">⬆ Export</button>
       <button class="danger" id="btnBulkDel" title="Elimina le voci selezionate">🗑 Elimina</button>
       <button class="ghost" id="btnBulkClear" title="Annulla selezione">✕</button>
     </span>
     <button id="btnDup" disabled title="Duplica la voce selezionata">⧉</button>
-    <button class="danger" id="btnDel" disabled title="Elimina la voce selezionata (anche tasto Canc)">🗑</button>
   </div>
 </header>
 
@@ -435,7 +436,7 @@ a.btn:hover{border-color:var(--blue)}
   <span id="stCounts"></span><span class="grow"></span>
   <button class="link" id="stSync" title="Apri Stato dati">Sync: —</button>
   <span id="stSave"></span>
-  <span><kbd>⌘/Ctrl</kbd>+<kbd>Z</kbd> annulla · <kbd>Canc</kbd> elimina selezione</span>
+  <span><kbd>⌘/Ctrl</kbd>+<kbd>Z</kbd> annulla</span>
 </footer>
 
 <aside class="drawer" id="drawer" aria-label="Dettaglio movimento">
@@ -444,7 +445,6 @@ a.btn:hover{border-color:var(--blue)}
   <div class="df">
     <button id="dwEdit" title="Modifica questa voce">✎ Modifica</button>
     <button id="dwDup" title="Duplica questa voce">⧉ Duplica</button>
-    <button class="danger" id="dwDel" title="Elimina questa voce">🗑 Elimina</button>
   </div>
 </aside>
 
@@ -516,12 +516,10 @@ a.btn:hover{border-color:var(--blue)}
 </div></div>
 
 <div class="modal" id="mAssign"><div class="mcard">
-  <h2>Assegna campo alle voci selezionate <button class="icon x" data-close title="Chiudi">✕</button></h2>
+  <h2>Assegna i campi alle voci selezionate <button class="icon x" data-close title="Chiudi">✕</button></h2>
   <p class="note" id="asCount">—</p>
-  <div class="fgrid" style="margin-top:10px">
-    <div class="field"><label>Campo</label><select id="asField"></select></div>
-    <div class="field"><label>Valore</label><div id="asValueWrap"></div></div>
-  </div>
+  <p class="note" style="margin-top:8px">Compila i campi che vuoi cambiare. <b>Lascia vuoto un campo per lasciarlo invariato</b> sulle voci selezionate.</p>
+  <div class="fgrid" id="asFields" style="margin-top:10px"></div>
   <div class="mfoot"><button data-close>Annulla</button><button class="primary" id="asGo">Applica</button></div>
 </div></div>
 
@@ -560,35 +558,19 @@ a.btn:hover{border-color:var(--blue)}
 </div></div>
 
 <div class="modal" id="mAuth"><div class="mcard">
-  <h2>Privacy · solo tu vedi i tuoi dati <button class="icon x" data-close title="Chiudi">✕</button></h2>
-  <div class="dsum" id="aSum">
-    <div class="ring" id="aRing">🔓</div>
-    <div><h3 id="aTitle">Accesso non protetto</h3><p id="aSub">—</p></div>
+  <h2>Account e protezione dei dati <button class="icon x" data-close title="Chiudi">✕</button></h2>
+  <div class="dsum ok" id="aSum">
+    <div class="ring" id="aRing">🔒</div>
+    <div><h3 id="aTitle">Accesso protetto</h3><p id="aSub">—</p></div>
   </div>
-  <div id="aLoggedOut">
-    <div class="fgrid">
-      <div class="field full"><label>Email</label><input type="email" id="aEmail" autocomplete="username" placeholder="tu@esempio.it"></div>
-      <div class="field full"><label>Password</label><input type="password" id="aPass" autocomplete="current-password" placeholder="min 6 caratteri"></div>
-    </div>
-    <div class="mfoot" style="justify-content:flex-start">
-      <button class="primary" id="aLogin">🔐 Accedi</button>
-      <button id="aRegister">✚ Crea account</button>
-    </div>
-    <p class="note warn">Prima volta: console → Authentication → Sign-in method → Email/Password → Attiva; poi Authentication → Settings → Authorized domains → aggiungi il tuo dominio github.io. Infine crea qui il tuo account.</p>
-    <div class="dstep"><div class="top"><span class="st warn">1</span><span>Attiva Email/Password in console</span></div><p>Authentication → Sign-in method → Email/Password → Attiva → Salva.</p><div class="fa"><a class="btn" id="aLinkProvider" target="_blank" rel="noopener" href="https://console.firebase.google.com/">↗ Apri Authentication</a></div></div>
-    <div class="dstep"><div class="top"><span class="st warn">2</span><span>Crea il tuo account qui e accedi</span></div><p>Usa «Crea account» con la tua email: diventi l'unico utente. L'accesso resta memorizzato su questo dispositivo.</p></div>
-    <div class="dstep"><div class="top"><span class="st warn">3</span><span>Pubblica le regole «solo il mio UID»</span></div><p>Dopo l'accesso copia le regole (contengono il tuo UID) e pubblicale in Firestore → Regole: lettura e scrittura solo per te.</p><div class="fa"><button class="mini" id="aCopyRules">⧉ Copia regole solo-mio-UID</button><a class="btn" id="aLinkRules" target="_blank" rel="noopener" href="https://console.firebase.google.com/">↗ Firestore · Regole</a></div></div>
-  </div>
-  <div id="aLoggedIn" class="hide">
-    <p class="note">Accesso attivo come <b id="aWho">—</b>. UID: <span id="aUid" style="font-family:var(--mono)">—</span></p>
-    <div class="mfoot" style="justify-content:flex-start">
-      <button class="mini" id="aCopyRules2">⧉ Copia regole solo-mio-UID</button>
-      <button class="mini" id="aCopyUid">⧉ Copia UID</button>
-      <button class="danger" id="aLogout">⎋ Esci</button>
-    </div>
+  <p class="note">Accesso attivo come <b id="aWho">—</b>. UID: <span id="aUid" style="font-family:var(--mono)">—</span></p>
+  <div class="mfoot" style="justify-content:flex-start">
+    <button class="mini" id="aCopyRules2" title="Copia le regole Firestore che consentono accesso solo al tuo UID">⧉ Copia regole solo-mio-UID</button>
+    <button class="mini" id="aCopyUid" title="Copia il tuo UID">⧉ Copia UID</button>
+    <button class="danger" id="aLogout" title="Esci: torna la schermata protetta">⎋ Esci</button>
   </div>
   <div class="hr"></div>
-  <label class="checks" style="cursor:pointer"><input type="checkbox" id="aGate"> Blocca l'app finché non accedo (schermata intera non chiudibile)</label>
+  <p class="note">L'accesso è obbligatorio: senza login nessun dato viene mostrato. Le regole «solo-mio-UID» rendono i dati leggibili e scrivibili esclusivamente dal tuo account, anche da chi conosce l'URL.</p>
   <p id="aErr" style="font-size:12px;color:var(--bad);margin-top:8px"></p>
 </div></div>
 
@@ -667,7 +649,7 @@ a.btn:hover{border-color:var(--blue)}
         <button id="clPush" title="Copia i dati locali sul cloud">⬆ Pubblica locali</button>
         <button id="clPull" title="Sostituisce i dati locali con quelli del cloud">⬇ Scarica cloud</button>
       </div>
-      <p class="note" style="margin-top:10px">I dati sono <b>sempre</b> salvati in locale su questo dispositivo, anche senza cloud. La configurazione del progetto <b>gestionefamiglia-37740</b> è già inclusa. Se nel riquadro vedi «TUO-PROGETTO» premi prima «Config progetto».</p>
+      <p class="note" style="margin-top:10px">La configurazione del progetto <b>gestionefamiglia-37740</b> è già inclusa. Se nel riquadro vedi «TUO-PROGETTO» premi prima «Config progetto». La sincronizzazione cloud parte dopo l'accesso.</p>
       <p id="clStatus" style="font-size:12px;color:var(--muted);margin-top:8px"></p>
     </div>
     <div>
@@ -729,7 +711,7 @@ function toast(msg,kind,action){const t=document.createElement('div');t.classNam
   $('#toasts').appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),320);},action?7000:3600);}
 const openM=id=>{$(id).classList.add('open');const f=$(id).querySelector('input,select,textarea,button');if(f)setTimeout(()=>f.focus(),60);};
 const closeM=id=>$(id).classList.remove('open');
-const isLocked=()=>prefs.authRequired&&!auth.user;
+const isLocked=()=>!auth.user;
 const closeAllM=()=>$$('.modal.open').forEach(m=>m.classList.remove('open'));
 
 /* ═════════ CONFIG PROGETTO ═════════ */
@@ -751,16 +733,16 @@ const DEFAULT_FIELDS=[
 ];
 
 /* ═════════ STATO ═════════ */
-const LS='gf_data_v9', LS_OUT='gf_outbox_v1', LS_BK='gf_backups_v1', LS_PREF='gf_prefs_v3';
+const LS='gf_data_v10', LS_OUT='gf_outbox_v1', LS_BK='gf_backups_v1', LS_PREF='gf_prefs_v4';
 const now=new Date();
 let S={spese:[],movimenti:[],views:[],order:CONTI.map(c=>c.id),
   anno:now.getFullYear(),mese:now.getMonth()+1,periodo:'mese',annoFiltro:now.getFullYear(),
   da:iso(new Date(now.getFullYear(),now.getMonth()-3,1,12)),a:iso(now),
   q:'',tipo:'tutti',conto:'tutti',sort:'data-asc',density:'comodo',theme:'dark',sel:new Map(),pendingOnly:false,lastSave:null,lastSync:null};
-let prefs={authRequired:false,fields:JSON.parse(JSON.stringify(DEFAULT_FIELDS)),analysis:{mode:'dock',x:120,y:120,collapsed:false},anGroup:'cat',anMetric:'saldo',anField:'',anValue:''};
-let undoStack=[],outbox=[],backups=[],lastBackupAt=0,flushing=false;
+let prefs={fields:JSON.parse(JSON.stringify(DEFAULT_FIELDS)),analysis:{mode:'dock',x:120,y:120,collapsed:false},anGroup:'cat',anMetric:'saldo',anField:'',anValue:''};
+let undoStack=[],outbox=[],backups=[],lastBackupAt=0,flushing=false,lastVisibleKeys=[];
 let cloud={on:false,db:null,unsub:[],ids:{ric:new Set(),uni:new Set()},counts:{ric:0,uni:0},cfg:null,src:null,lastDiag:null,bootstrapped:false};
-let auth={user:null,ready:false};
+let auth={user:null,ready:false,booting:null};
 let formCtx=null,formOv={},drawerCtx=null,drawerMeta=null,delCtx=null,cfCb=null;
 
 /* ═════════ SEED + REALI ═════════ */
@@ -790,8 +772,8 @@ const RESTORE_ROWS=[
 function saveLocal(){S.lastSave=new Date().toISOString();
   try{localStorage.setItem(LS,JSON.stringify({spese:S.spese,movimenti:S.movimenti,views:S.views,order:S.order,theme:S.theme,density:S.density,lastSave:S.lastSave,lastSync:S.lastSync,cfg:cloud.cfg,src:cloud.src}));}catch(e){}
   $('#stSave').textContent='Salvato '+hhmm(S.lastSave);}
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||localStorage.getItem('gf_data_v8')||localStorage.getItem('gf_data_v7'));if(d&&Array.isArray(d.spese)){Object.assign(S,{spese:d.spese,movimenti:d.movimenti||[],views:d.views||[],order:d.order||S.order,theme:d.theme||'dark',density:d.density||'comodo',lastSave:d.lastSave,lastSync:d.lastSync});cloud.cfg=d.cfg||null;cloud.src=d.src||null;return true;}}catch(e){}return false;}
-function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(LS_PREF)||localStorage.getItem('gf_prefs_v2'));if(p){prefs=Object.assign(prefs,p);prefs.analysis=Object.assign({mode:'dock',x:120,y:120,collapsed:false},p.analysis||{});if(!Array.isArray(prefs.fields)||!prefs.fields.length)prefs.fields=JSON.parse(JSON.stringify(DEFAULT_FIELDS));}}catch(e){}}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||localStorage.getItem('gf_data_v9')||localStorage.getItem('gf_data_v8'));if(d&&Array.isArray(d.spese)){Object.assign(S,{spese:d.spese,movimenti:d.movimenti||[],views:d.views||[],order:d.order||S.order,theme:d.theme||'dark',density:d.density||'comodo',lastSave:d.lastSave,lastSync:d.lastSync});cloud.cfg=d.cfg||null;cloud.src=d.src||null;return true;}}catch(e){}return false;}
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(LS_PREF)||localStorage.getItem('gf_prefs_v3'));if(p){prefs=Object.assign(prefs,p);prefs.analysis=Object.assign({mode:'dock',x:120,y:120,collapsed:false},p.analysis||{});if(!Array.isArray(prefs.fields)||!prefs.fields.length)prefs.fields=JSON.parse(JSON.stringify(DEFAULT_FIELDS));}}catch(e){}}
 function savePrefs(){try{localStorage.setItem(LS_PREF,JSON.stringify(prefs));}catch(e){}}
 function loadOutbox(){try{outbox=JSON.parse(localStorage.getItem(LS_OUT))||[];}catch(e){outbox=[];}}
 function saveOutbox(){try{localStorage.setItem(LS_OUT,JSON.stringify(outbox));}catch(e){}}
@@ -824,8 +806,8 @@ async function flushOutbox(){
 let cloudBannerHidden=false;
 function updateSyncUI(){
   const dot=$('#cloudDot'),txt=$('#cloudTxt');
-  if(!cloud.cfg){dot.className='dot loc';txt.textContent='Locale';}
-  else if(isLocked()){dot.className='dot err';txt.textContent='Cloud 🔒';}
+  if(isLocked()){dot.className='dot err';txt.textContent='Cloud 🔒';}
+  else if(!cloud.cfg){dot.className='dot loc';txt.textContent='Locale';}
   else if(cloud.on&&navigator.onLine&&!outbox.length&&!flushing){dot.className='dot ok';txt.textContent='Cloud ✓';}
   else if(cloud.on&&(outbox.length||flushing||!navigator.onLine)){dot.className='dot sync';txt.textContent=navigator.onLine?('Sync '+outbox.length):'Offline · coda '+outbox.length;}
   else if(cloud.lastDiag&&!cloud.lastDiag.ok){dot.className='dot err';txt.textContent='Cloud ⚠';}
@@ -834,10 +816,7 @@ function updateSyncUI(){
   const emptyCloud=cloud.on&&cloud.counts.ric===0&&cloud.counts.uni===0&&(S.spese.length+S.movimenti.length)>0;
   const cb=$('#cloudBanner');cb.classList.toggle('on',emptyCloud&&!cloudBannerHidden&&!isLocked());
   if(emptyCloud)$('#cloudBannerTxt').textContent='Cloud connesso ma vuoto: i tuoi dati sono solo su questo dispositivo. Pubblicali per metterli al sicuro.';
-  const ac=$('#authChip');
-  if(auth.user){ac.firstChild.textContent='🔒 ';$('#authTxt').textContent='Solo tu';}
-  else if(prefs.authRequired){ac.firstChild.textContent='🔒 ';$('#authTxt').textContent='Accedi';}
-  else{ac.firstChild.textContent='🔓 ';$('#authTxt').textContent='Privacy';}
+  $('#authTxt').textContent=auth.user?'Solo tu':'Accedi';
   const locked=isLocked();
   document.body.classList.toggle('locked',locked);
   $('#veil').classList.toggle('hide',!locked);
@@ -847,36 +826,53 @@ function updateSyncUI(){
   $('#vLinkProvider').href='https://console.firebase.google.com/project/'+pid+'/authentication/providers';
 }
 
-/* ═════════ AUTH ═════════ */
-async function ensureAuth(){
-  if(auth.ready)return firebase.app('gf').auth();
-  if(!window.firebase)throw new Error('Connetti prima il cloud');
-  if(!firebase.auth){await loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js');}
-  const a=firebase.app('gf').auth();
-  try{await a.setPersistence(firebase.auth.Auth.Persistence.LOCAL);}catch(e){}
-  a.onAuthStateChanged(u=>{
-    auth.user=u?{email:u.email,uid:u.uid}:null;auth.ready=true;
-    renderAuth();updateSyncUI();
-    if(u){closeM('#mAuth');if(cloud.cfg&&!cloud.on)cloudConnectRaw(JSON.stringify(cloud.cfg),true).catch(()=>{});else flushOutbox();}
-    else{cloud.unsub.forEach(x=>x());cloud.unsub=[];cloud.on=false;updateSyncUI();}
-  });
-  auth.ready=true;return a;
+/* ═════════ AUTH (obbligatoria) ═════════ */
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Rete assente o blocco su '+src));document.head.appendChild(s);});}
+async function ensureApp(cfg){
+  const existing=firebase.apps.find(a=>a.name==='gf');
+  if(existing){const o=existing.options;if(o.apiKey===cfg.apiKey&&o.projectId===cfg.projectId)return existing;await existing.delete();auth.ready=false;}
+  return firebase.initializeApp(cfg,'gf');
+}
+function bootAuth(){
+  if(auth.booting)return auth.booting;
+  auth.booting=(async()=>{
+    if(!window.firebase){
+      await withTimeout(loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'),15000,'Timeout rete SDK app');
+    }
+    if(!firebase.auth){
+      await withTimeout(loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js'),15000,'Timeout rete SDK auth');
+    }
+    const app=await ensureApp(cloud.cfg||DEFAULT_CFG);
+    const a=app.auth();
+    try{await a.setPersistence(firebase.auth.Auth.Persistence.LOCAL);}catch(e){}
+    a.onAuthStateChanged(u=>{
+      auth.user=u?{email:u.email,uid:u.uid}:null;auth.ready=true;
+      $('#vRetry').classList.add('hide');$('#vErr').textContent='';
+      renderAuth();updateSyncUI();
+      if(u){
+        render();
+        if(cloud.cfg&&!cloud.on)cloudConnectRaw(JSON.stringify(cloud.cfg),true).catch(()=>{});
+        else flushOutbox();
+      }else{
+        cloud.unsub.forEach(x=>x());cloud.unsub=[];cloud.on=false;updateSyncUI();
+      }
+    });
+    auth.ready=true;
+    return a;
+  })().catch(e=>{auth.booting=null;throw e;});
+  return auth.booting;
 }
 function rulesUid(){const u=auth.user?auth.user.uid:'IL_TUO_UID';
   return "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == '"+u+"';\n    }\n  }\n}";}
 function renderAuth(){
   const logged=!!auth.user;
-  $('#aLoggedOut').classList.toggle('hide',logged);
-  $('#aLoggedIn').classList.toggle('hide',!logged);
-  $('#aGate').checked=prefs.authRequired;
-  const sum=$('#aSum');sum.classList.toggle('ok',logged);sum.classList.toggle('err',!logged&&prefs.authRequired);
-  $('#aRing').textContent=logged?'🔒':(prefs.authRequired?'🔒':'');
-  $('#aTitle').textContent=logged?'Accesso protetto: solo tu':(prefs.authRequired?'App bloccata: accedi':'Accesso non protetto');
-  $('#aSub').textContent=logged?'Le regole con il tuo UID rendono i dati leggibili solo dal tuo account.':'Attiva Email/Password, crea l\'account e pubblica le regole solo-mio-UID per proteggere i dati sensibili.';
+  $('#aSum').classList.toggle('ok',logged);
+  $('#aRing').textContent=logged?'🔒':'';
+  $('#aTitle').textContent=logged?'Accesso protetto: solo tu':'Accesso richiesto';
+  $('#aSub').textContent=logged?'Le regole con il tuo UID rendono i dati leggibili solo dal tuo account.':'Accedi dalla schermata protetta per vedere i dati.';
   if(logged){$('#aWho').textContent=auth.user.email;$('#aUid').textContent=auth.user.uid;}
   const pid=(cloud.cfg&&cloud.cfg.projectId)||DEFAULT_CFG.projectId;
-  $('#aLinkProvider').href='https://console.firebase.google.com/project/'+pid+'/authentication/providers';
-  $('#aLinkRules').href='https://console.firebase.google.com/project/'+pid+'/firestore/rules';
+  $('#aLinkRules')&&($('#aLinkRules').href='https://console.firebase.google.com/project/'+pid+'/firestore/rules');
 }
 function authErrMsg(e){
   const c=e.code||'';
@@ -892,12 +888,12 @@ function authErrMsg(e){
   return e.message||String(e);
 }
 async function doAuth(mode,emailSel,passSel,errSel){
-  emailSel=emailSel||'#aEmail';passSel=passSel||'#aPass';errSel=errSel||'#aErr';
+  emailSel=emailSel||'#vEmail';passSel=passSel||'#vPass';errSel=errSel||'#vErr';
   $(errSel).textContent='';
   const email=$(emailSel).value.trim(),pass=$(passSel).value;
   if(!email||!pass){$(errSel).textContent='Inserisci email e password.';return;}
   try{
-    const a=await ensureAuth();
+    const a=await bootAuth();
     if(mode==='register')await a.createUserWithEmailAndPassword(email,pass);
     else await a.signInWithEmailAndPassword(email,pass);
     toast(mode==='register'?'Account creato: ora pubblica le regole solo-mio-UID':'Accesso effettuato ✓');
@@ -973,7 +969,7 @@ function diagRender(){
   sum.classList.remove('ok','err');
   if(diag.running){ring.textContent='…';ti.textContent='Verifica in corso…';su.textContent='Controllo passo passo: ambiente, configurazione, rete, permessi, scrittura, collection e salvataggio locale.';}
   else if(!diag.steps.length||diag.steps.every(s=>s.state==='wait')){ring.textContent='◔';ti.textContent='Mai verificato';su.textContent='Incolla la configurazione e premi «Verifica impostazioni».';}
-  else if(diag.err){sum.classList.add('err');ring.textContent='✕';ti.textContent=diag.err+' problem'+(diag.err===1?'a':'i')+' da correggere';su.textContent='Apri «Come risolvere» sulle righe rosse: correzione esatta e link alla console. Nel frattempo l\'app resta in Locale.';}
+  else if(diag.err){sum.classList.add('err');ring.textContent='✕';ti.textContent=diag.err+' problem'+(diag.err===1?'a':'i')+' da correggere';su.textContent='Apri «Come risolvere» sulle righe rosse: correzione esatta e link alla console.';}
   else if(diag.warn){ring.textContent='!';ti.textContent='Tutto funziona · '+diag.warn+' avviso'+(diag.warn===1?'':'i');su.textContent='Nessun blocco: gli avvisi sono consigli di configurazione.';}
   else{sum.classList.add('ok');ring.textContent='✓';ti.textContent='Tutto OK · cloud pronto';su.textContent='Lettura, scrittura e collection verificate: i dati si sincronizzano e restano anche in locale.';}
   const pid=(cloud.cfg&&cloud.cfg.projectId)||DEFAULT_CFG.projectId;
@@ -982,12 +978,7 @@ function diagRender(){
   $('#lnkRules').href='https://console.firebase.google.com/project/'+pid+'/firestore/rules';
   $('#lnkWebApp').href='https://console.firebase.google.com/project/'+pid+'/settings/general/web';
 }
-function rulesFix(extra){return{text:(extra||'')+'Apri Firestore → Regole, sostituisci e pubblica. Per dati sensibili usa le regole solo-mio-UID dal pannello Privacy.',code:RULES_PERSONAL,link:'https://console.firebase.google.com/project/'+((cloud.cfg&&cloud.cfg.projectId)||DEFAULT_CFG.projectId)+'/firestore/rules'};}
-async function ensureApp(cfg){
-  const existing=firebase.apps.find(a=>a.name==='gf');
-  if(existing){const o=existing.options;if(o.apiKey===cfg.apiKey&&o.projectId===cfg.projectId)return existing;await existing.delete();auth.ready=false;}
-  return firebase.initializeApp(cfg,'gf');
-}
+function rulesFix(extra){return{text:(extra||'')+'Apri Firestore → Regole, sostituisci e pubblica. Per dati sensibili usa le regole solo-mio-UID dal pannello Account.',code:RULES_PERSONAL,link:'https://console.firebase.google.com/project/'+((cloud.cfg&&cloud.cfg.projectId)||DEFAULT_CFG.projectId)+'/firestore/rules'};}
 async function runDiagnostics(cfg,source,warnings){
   diagReset();cloud.cfg=cfg;cloud.src=source;
   const pid=cfg.projectId;
@@ -996,13 +987,15 @@ async function runDiagnostics(cfg,source,warnings){
   else if(proto==='file:')diagSet('env','warn','Aperta come file locale (file://): per uso stabile pubblica su GitHub Pages.');
   else diagSet('env','warn','Protocollo '+proto+': preferisci https.');
   let cfgMsg='projectId «'+pid+'» · apiKey '+cfg.apiKey.slice(0,8)+'… · origine: '+(source==='plist-ios'?'plist iOS':source==='js-console'?'oggetto JS console':'JSON');
-  if(warnings&&warnings.length)diagSet('cfg','warn',cfgMsg+' — '+warnings.join(' '),{text:'Per dati sensibili usa la apiKey dell\'app Web e attiva il login dal pannello Privacy.',link:'https://console.firebase.google.com/project/'+pid+'/settings/general/web'});
+  if(warnings&&warnings.length)diagSet('cfg','warn',cfgMsg+' — '+warnings.join(' '),{text:'Per dati sensibili usa la apiKey dell\'app Web.',link:'https://console.firebase.google.com/project/'+pid+'/settings/general/web'});
   else diagSet('cfg','ok',cfgMsg);
   let db=null;
   try{
     diagSet('sdk','run','Caricamento SDK da gstatic.com…');
     if(!window.firebase){
       await withTimeout(loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'),15000,'Timeout rete SDK app');
+      await withTimeout(loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'),15000,'Timeout rete SDK firestore');
+    }else if(!firebase.firestore){
       await withTimeout(loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'),15000,'Timeout rete SDK firestore');
     }
     diagSet('sdk','ok','SDK Firebase caricato (compat 10.12.2).');
@@ -1021,7 +1014,7 @@ async function runDiagnostics(cfg,source,warnings){
     diagSet('read','ok','Lettura riuscita ('+snap.size+' document'+(snap.size===1?'o':'i')+' nel campione).');
   }catch(e){
     const code=e.code||'';
-    if(code==='permission-denied'){diagSet('read','err','Permesso negato: le regole richiedono il login.',{text:'Accedi dalla schermata protetta o dal pannello Privacy, poi riprova.',link:'#'});}
+    if(code==='permission-denied'){diagSet('read','err','Permesso negato: le regole richiedono il login.',{text:'Accedi dalla schermata protetta, poi riprova la verifica.',link:'#'});}
     else if(code==='unauthenticated'||/API key not valid|API_KEY_INVALID|blocked/i.test(e.message||''))diagSet('read','err','Chiave API rifiutata: '+e.message,{text:'Usa la apiKey dell\'app Web (console → Impostazioni progetto → Le tue app → </>).',link:'https://console.firebase.google.com/project/'+pid+'/settings/general/web'});
     else if(code==='unavailable'||code==='deadline-exceeded')diagSet('read','err','Firestore non raggiungibile: '+e.message,{text:'Verifica che il database esista (console → Firestore).',link:'https://console.firebase.google.com/project/'+pid+'/firestore'});
     else diagSet('read','err','Lettura fallita: '+e.message,rulesFix(''));
@@ -1057,7 +1050,6 @@ async function runDiagnostics(cfg,source,warnings){
 }
 
 /* ═════════ CLOUD ═════════ */
-function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Rete assente o blocco su '+src));document.head.appendChild(s);});}
 function mergeFromCloud(colName,cloudDocs,localArr){
   const pm=pendingMap();
   const cloudIds=new Set(cloudDocs.map(d=>d.id));
@@ -1085,7 +1077,7 @@ function attachCloud(){
     cloud.bootstrapped=true;
     S.spese=mergeFromCloud('SpeseRicorrenti',docs,S.spese);
     S.lastSync=new Date().toISOString();saveLocal();render();updateSyncUI();renderSync();
-  },err=>{toast('Cloud: '+err.message,'err');if((err.code||'')==='permission-denied'&&!auth.user){updateSyncUI();}}));
+  },err=>{toast('Cloud: '+err.message,'err');}));
   cloud.unsub.push(db.collection('MovimentiUnici').onSnapshot(snap=>{
     cloud.ids.uni=new Set(snap.docs.map(d=>d.id));cloud.counts.uni=snap.size;
     const docs=snap.docs.map(d=>Object.assign({extra:{}},d.data(),{id:d.id}));
@@ -1093,7 +1085,7 @@ function attachCloud(){
     cloud.bootstrapped=true;
     S.movimenti=mergeFromCloud('MovimentiUnici',docs,S.movimenti);
     S.lastSync=new Date().toISOString();saveLocal();render();updateSyncUI();renderSync();
-  },err=>{toast('Cloud: '+err.message,'err');if((err.code||'')==='permission-denied'&&!auth.user){updateSyncUI();}}));
+  },err=>{toast('Cloud: '+err.message,'err');}));
   cloud.on=true;saveLocal();cloudUI();updateSyncUI();flushOutbox();
 }
 async function cloudConnectRaw(raw,attach){
@@ -1105,7 +1097,7 @@ async function cloudConnectRaw(raw,attach){
   cloud.lastDiag={ok,err:diag.err,warn:diag.warn,at:new Date().toISOString()};
   if(ok&&attach){attachCloud();if(cloud.on){toast('Connesso a Firebase ✓');$('#clStatus').textContent='Connesso al progetto '+parsed.cfg.projectId+' · sync in tempo reale attiva.';closeM('#mCloud');}}
   else if(ok){$('#clStatus').textContent='Verifica superata: premi «Verifica e connetti» per attivare la sincronizzazione.';cloudUI();}
-  else{$('#clStatus').textContent='Verifica fallita: '+diag.err+' error'+(diag.err===1?'e':'i')+'. Correggi le righe rosse; l\'app resta in Locale.';cloudUI();}
+  else{$('#clStatus').textContent='Verifica fallita: '+diag.err+' error'+(diag.err===1?'e':'i')+'. Correggi le righe rosse.';cloudUI();}
   saveLocal();updateSyncUI();
   return ok;
 }
@@ -1128,7 +1120,7 @@ function renderSync(){
   if(!$('#mSync').classList.contains('open'))return;
   const rows=[];const add=(state,label,msg)=>rows.push({state,label,msg});
   add(cloud.on?'ok':'warn','Connessione cloud',cloud.on?'Connesso a '+cloud.cfg.projectId+' · listener attivi.':'Non connesso: dati solo su questo dispositivo.');
-  add(auth.user?'ok':(prefs.authRequired?'err':'warn'),'Privacy',auth.user?'Accesso come '+auth.user.email+' · regole solo-mio-UID consigliate.':(prefs.authRequired?'App bloccata: accedi dalla schermata protetta.':'Accesso non protetto: per dati sensibili attiva il login.'));
+  add(auth.user?'ok':'err','Accesso',auth.user?'Accesso come '+auth.user.email+' · regole solo-mio-UID consigliate.':'Non autenticato: nessun dato visibile.');
   add(navigator.onLine?'ok':'warn','Rete',navigator.onLine?'Online: le scritture partono subito.':'Offline: le modifiche restano in coda.');
   add(outbox.length?'warn':'ok','Coda scritture',outbox.length?outbox.length+' operazion'+(outbox.length===1?'e':'i')+' in attesa.':'Nessuna scrittura in attesa.');
   add(cloud.counts.ric+cloud.counts.uni>0?'ok':'warn','Dati sul cloud','SpeseRicorrenti: '+cloud.counts.ric+' · MovimentiUnici: '+cloud.counts.uni+(cloud.counts.ric+cloud.counts.uni===0?' — usa «Pubblica locali».':''));
@@ -1142,7 +1134,7 @@ function renderSync(){
   const sum=$('#sSum');sum.classList.toggle('ok',safe);sum.classList.toggle('err',cloud.on&&!safe);
   $('#sRing').textContent=safe?'✓':'!';
   $('#sTitle').textContent=safe?'I tuoi dati sono al sicuro':'Completa la messa in sicurezza';
-  $('#sSub').textContent=safe?'Cloud + copia locale + backup attivi. Ultimo sync '+(S.lastSync?hhmm(S.lastSync):'—')+'.':'Segui le righe gialle/rosse: pubblica, sincronizza, accedi o crea un backup.';
+  $('#sSub').textContent=safe?'Cloud + copia locale + backup attivi. Ultimo sync '+(S.lastSync?hhmm(S.lastSync):'—')+'.':'Segui le righe gialle/rosse: pubblica, sincronizza o crea un backup.';
   $('#bkList').innerHTML=backups.length?backups.map((b,i)=>'<div class="bkrow"><span class="when">'+new Date(b.at).toLocaleString('it-IT')+'</span><span class="grow">'+b.spese.length+' ric · '+b.movimenti.length+' uni</span><button class="mini" data-bkr="'+i+'">Ripristina</button><button class="mini" data-bke="'+i+'">Export</button></div>').join(''):'<div class="empty"><span class="glyph">💾</span>Nessun backup ancora</div>';
   $$('#bkList [data-bkr]').forEach(b=>b.onclick=()=>{const bk=backups[+b.dataset.bkr];if(!bk)return;
     cfCb=()=>mutate(()=>{S.spese=JSON.parse(JSON.stringify(bk.spese));S.movimenti=JSON.parse(JSON.stringify(bk.movimenti));cloudReconcileSilent();},'Backup ripristinato');
@@ -1163,6 +1155,7 @@ function rangePeriodo(p,anno,mese,annoF,da,a){
   if(p==='anno')return[new Date(annoF,0,1,12),new Date(annoF,11,31,12)];
   return[fromIso(da),fromIso(a)];}
 function screenRange(){return rangePeriodo(S.periodo,S.anno,S.mese,S.annoFiltro,S.da,S.a);}
+function filterActive(){return !!(S.q||S.tipo!=='tutti'||S.conto!=='tutti'||S.periodo!=='mese'||S.pendingOnly);}
 function effImporto(s,ym){return (s.importiMensili&&s.importiMensili[ym]!=null)?s.importiMensili[ym]:s.importo;}
 function expand(spesa,ini,fin){
   const out=[];const dI=fromIso(spesa.dataInizio),dF=fromIso(spesa.dataFine);
@@ -1230,7 +1223,7 @@ function extraLabel(f,v){
 }
 function recordOfMeta(meta){return meta.kind==='ric'?S.spese.find(x=>x.id===meta.src):S.movimenti.find(x=>x.id===meta.src);}
 
-/* ═════════ SELEZIONE (in-place, nessun rebuild) ═════════ */
+/* ═════════ SELEZIONE ═════════ */
 function updateSelectionUI(){
   $$('#board .row').forEach(r=>{
     const on=S.sel.has(r.dataset.key);
@@ -1239,11 +1232,28 @@ function updateSelectionUI(){
   });
   const n=S.sel.size;
   $('#btnDup').disabled=n!==1;
-  $('#btnDel').disabled=n===0;
   $('#bulkBar').classList.toggle('on',n>=1);
   $('#bulkCount').textContent=n;
+  const showSelAll=filterActive()&&lastVisibleKeys.length>1;
+  $('#btnSelAll').classList.toggle('hide',!showSelAll);
+  if(showSelAll){
+    const allOn=lastVisibleKeys.every(k=>S.sel.has(k));
+    $('#selAllCount').textContent=lastVisibleKeys.length;
+    $('#btnSelAll').innerHTML=(allOn?'☐ Deseleziona tutti':'☑ Seleziona tutti')+' <b id="selAllCount">'+lastVisibleKeys.length+'</b>';
+    $('#btnSelAll').classList.toggle('primary',allOn);
+  }
 }
 function toggleSel(key,meta){if(S.sel.has(key))S.sel.delete(key);else S.sel.set(key,meta);updateSelectionUI();}
+function selectAllFiltered(){
+  const allOn=lastVisibleKeys.every(k=>S.sel.has(k));
+  if(allOn){lastVisibleKeys.forEach(k=>S.sel.delete(k));}
+  else{
+    const[ini,fin]=screenRange();
+    const cols=S.conto==='tutti'?S.order:S.order.filter(id=>id===S.conto);
+    cols.forEach(id=>occurrences(id,ini,fin).forEach(o=>S.sel.set(o.key,{kind:o.kind,src:o.src,ym:o.ym,col:o.col})));
+  }
+  updateSelectionUI();
+}
 
 /* ═════════ RENDER ═════════ */
 function badge(b,c){return'<span class="badge '+b+'" title="Banca '+(b==='F'?'Fineco':'Intesa')+'">'+(b==='F'?'FINECO':'INTESA')+'</span><span class="badge '+c+'" title="Conto '+(CONTO_LBL[c]||c)+'">'+(CONTO_LBL[c]||c)+'</span>';}
@@ -1251,6 +1261,7 @@ function render(){
   const[ini,fin]=screenRange();
   const visible=S.conto==='tutti'?S.order:S.order.filter(id=>id===S.conto);
   const data={};visible.forEach(id=>data[id]=occurrences(id,ini,fin));
+  lastVisibleKeys=[];visible.forEach(id=>data[id].forEach(o=>lastVisibleKeys.push(o.key)));
   $('#totals').innerHTML=visible.map(id=>{const c=CONTI.find(x=>x.id===id);const t=totalsOf(data[id]);
     return'<div class="tcard" style="--acc:'+c.acc+'"><div class="head">'+badge(c.b,c.c)+'<span class="net '+clsAmt(t.net)+'">'+money(t.net)+'</span></div>'+
     '<div class="tline"><span>Entrate</span><b class="pos">'+money(t.e)+'</b></div>'+
@@ -1272,8 +1283,8 @@ function render(){
   $('#pendCount').textContent=pendN;
   $('#btnPending').classList.toggle('primary',S.pendingOnly);
   renderAnalysis();
-  const active=S.q||S.tipo!=='tutti'||S.conto!=='tutti'||S.periodo!=='mese'||S.pendingOnly;
-  const b=$('#banner');b.classList.toggle('on',!!active);
+  const active=filterActive();
+  const b=$('#banner');b.classList.toggle('on',active);
   if(active){const f=new Intl.DateTimeFormat('it-IT',{month:'short',year:'numeric'});
     const desc=S.periodo==='mese'?MESI[S.mese-1]+' '+S.anno:S.periodo==='3mesi'?'ultimi 3 mesi':S.periodo==='6mesi'?'ultimi 6 mesi':S.periodo==='anno'?'Anno '+S.annoFiltro:f.format(fromIso(S.da))+' – '+f.format(fromIso(S.a));
     b.textContent='Mostrando: '+desc+(S.pendingOnly?' · solo da aggiornare':'')+(S.q?' · ricerca "'+S.q+'"':'')+(S.tipo!=='tutti'?' · '+S.tipo:'')+(S.conto!=='tutti'?' · '+S.conto:'');}
@@ -1282,7 +1293,7 @@ function render(){
   updateSelectionUI();
   updateSyncUI();
 }
-/* ── analisi ── */
+/* ── analisi ─ */
 function anList(){
   const[ini,fin]=screenRange();
   const cols=S.conto==='tutti'?S.order:S.order.filter(id=>id===S.conto);
@@ -1688,22 +1699,20 @@ function applyTaxonomy(){
   $('#flRows').innerHTML=prefs.fields.map(f=>fieldRowHtml(f)).join('');bindFieldRows();
   render();toast('Tassonomia consigliata applicata a Categoria e Metodo');
 }
-/* assegna in blocco */
+/* assegna in blocco: tutti i campi insieme */
 function openAssign(){
   if(!S.sel.size){toast('Seleziona almeno una voce','warn');return;}
-  $('#asCount').textContent=S.sel.size+' voc'+(S.sel.size===1?'e selezionata':'i selezionate')+'. Il valore viene scritto su ogni movimento selezionato (annullabile con Ctrl+Z).';
-  $('#asField').innerHTML=prefs.fields.map(f=>'<option value="'+f.id+'">'+esc(f.name)+'</option>').join('');
-  buildAssignValue();openM('#mAssign');}
-function buildAssignValue(){
-  const f=fieldById($('#asField').value);if(!f){$('#asValueWrap').innerHTML='';return;}
-  $('#asValueWrap').innerHTML=fieldInputHtml(f,undefined,'asv_');
-}
+  $('#asCount').textContent=S.sel.size+' voc'+(S.sel.size===1?'e selezionata':'i selezionate')+'. I valori vengono scritti su ogni movimento selezionato (annullabile con Ctrl+Z).';
+  $('#asFields').innerHTML=prefs.fields.map(f=>'<div class="field"><label>'+esc(f.name)+'</label>'+fieldInputHtml(f,undefined,'asv_')+'</div>').join('')||'<p class="note">Nessun campo: creali da Analisi → ⚙ Campi.</p>';
+  openM('#mAssign');}
 function doAssign(){
-  const f=fieldById($('#asField').value);if(!f){toast('Nessun campo','err');return;}
-  const v=readFieldInput(f,'asv_');
-  if(v===undefined){toast('Scegli un valore','err');return;}
+  const changes=[];
+  prefs.fields.forEach(f=>{const v=readFieldInput(f,'asv_');if(v!==undefined)changes.push([f,v]);});
+  if(!changes.length){toast('Compila almeno un campo (vuoto = invariato)','warn');return;}
   const metas=[...S.sel.values()];
-  mutate(()=>{metas.forEach(m=>{const rec=recordOfMeta(m);if(!rec)return;rec.extra=Object.assign({},rec.extra);rec.extra[f.id]=v;cloudSet(rec.frequenza?'SpeseRicorrenti':'MovimentiUnici',rec);});},f.name+' assegnato a '+metas.length+' voci');
+  mutate(()=>{metas.forEach(m=>{const rec=recordOfMeta(m);if(!rec)return;rec.extra=Object.assign({},rec.extra);
+    changes.forEach(([f,v])=>{rec.extra[f.id]=v;});
+    cloudSet(rec.frequenza?'SpeseRicorrenti':'MovimentiUnici',rec);});},changes.map(c=>c[0].name).join(', ')+' assegnato a '+metas.length+' voci');
   closeM('#mAssign');}
 
 /* ═════════ EVENTI ═════════ */
@@ -1730,6 +1739,7 @@ function bind(){
   $('#annoSel').onchange=e=>{S.anno=+e.target.value;render();};
   $('#btnOggi').onclick=()=>{const n=new Date();S.anno=n.getFullYear();S.mese=n.getMonth()+1;S.periodo='mese';S.q='';S.tipo='tutti';S.conto='tutti';S.pendingOnly=false;S.sel.clear();syncControls();render();toast('Tornato a oggi');};
   $('#btnPending').onclick=()=>{S.pendingOnly=!S.pendingOnly;S.sel.clear();render();toast(S.pendingOnly?'Mostro solo le voci da aggiornare':'Mostro tutte le voci');};
+  $('#btnSelAll').onclick=selectAllFiltered;
   $('#btnTheme').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=S.theme;$('#btnTheme').textContent=S.theme==='dark'?'🌙':'️';saveLocal();};
   $('#btnDensity').onclick=()=>{S.density=S.density==='comodo'?'compatto':'comodo';saveLocal();render();};
   $('#q').oninput=e=>{S.q=e.target.value;render();renderSug();};
@@ -1788,11 +1798,9 @@ function bind(){
     if(S.sel.size===1){const o=occFromMeta([...S.sel.values()][0]);if(o)deleteOcc(o);}
     else if(S.sel.size>1)bulkDelete();
   };
-  $('#btnDel').onclick=doDeleteSelection;
   $('#btnBulkDel').onclick=doDeleteSelection;
   $('#btnBulkClear').onclick=()=>{S.sel.clear();updateSelectionUI();};
   $('#btnBulkAssign').onclick=openAssign;
-  $('#asField').onchange=buildAssignValue;
   $('#asGo').onclick=doAssign;
   $('#btnBulkExp').onclick=()=>{const ids=new Set([...S.sel.values()].map(m=>m.src));
     const cfg={periodo:S.periodo,anno:S.anno,mese:S.mese,annoFiltro:S.annoFiltro,da:S.da,a:S.a,conti:new Set(CONTI.map(c=>c.id)),tipi:new Set(['uscita','entrata','trasferimento'])};
@@ -1805,7 +1813,6 @@ function bind(){
   $('#drawerClose').onclick=closeDrawer;
   $('#dwEdit').onclick=()=>{if(drawerCtx)openForm({kind:drawerCtx.kind,src:drawerCtx.src});};
   $('#dwDup').onclick=()=>{if(drawerCtx)duplicateMeta({kind:drawerCtx.kind,src:drawerCtx.src,ym:drawerCtx.ym,col:drawerCtx.col});};
-  $('#dwDel').onclick=()=>{if(drawerCtx)deleteOcc(drawerCtx);};
   /* analisi */
   $('#anGroup').onchange=e=>{prefs.anGroup=e.target.value;savePrefs();renderAnalysis();};
   $('#anMetric').onchange=e=>{prefs.anMetric=e.target.value;savePrefs();renderAnalysis();};
@@ -1837,7 +1844,7 @@ function bind(){
   anHead.addEventListener('pointerup',anEnd);anHead.addEventListener('pointercancel',anEnd);
   anHead.addEventListener('dblclick',e=>{if(e.target.closest('button,select,input,a'))return;prefs.analysis.mode='dock';savePrefs();applyAnalysisPosition();});
   window.addEventListener('resize',()=>applyAnalysisPosition());
-  /* board: selezione in-place + dettaglio */
+  /* board */
   const board=$('#board');let clickT=null;
   board.addEventListener('change',e=>{
     const ck=e.target.closest('.ck');if(!ck)return;
@@ -1864,17 +1871,13 @@ function bind(){
     const to=c.dataset.col;const from=S.order.indexOf(dragCol),ti=S.order.indexOf(to);
     if(from>=0&&ti>=0&&from!==ti){S.order.splice(from,1);S.order.splice(ti,0,dragCol);saveLocal();render();toast('Colonne riordinate');}
     dragCol=null;$$('.col.dragover').forEach(x=>x.classList.remove('dragover'));});
-  /* veil + privacy */
-  $('#vLogin').onclick=()=>doAuth('login','#vEmail','#vPass','#vErr');
-  $('#vRegister').onclick=()=>doAuth('register','#vEmail','#vPass','#vErr');
-  $('#vPass').addEventListener('keydown',e=>{if(e.key==='Enter')doAuth('login','#vEmail','#vPass','#vErr');});
-  $('#authChip').onclick=()=>{renderAuth();openM('#mAuth');if(cloud.on)ensureAuth().catch(e=>{$('#aErr').textContent=authErrMsg(e);});};
-  $('#aLogin').onclick=()=>doAuth('login');
-  $('#aRegister').onclick=()=>doAuth('register');
-  $('#aLogout').onclick=async()=>{try{const a=await ensureAuth();await a.signOut();toast('Uscito dall\'account');}catch(e){$('#aErr').textContent=authErrMsg(e);}};
-  $('#aGate').onchange=e=>{prefs.authRequired=e.target.checked;savePrefs();renderAuth();updateSyncUI();
-    if(!prefs.authRequired&&cloud.cfg&&!cloud.on)cloudConnectRaw(JSON.stringify(cloud.cfg),true).catch(()=>{});};
-  $('#aCopyRules').onclick=()=>copyText(rulesUid());
+  /* veil + account */
+  $('#vLogin').onclick=()=>doAuth('login');
+  $('#vRegister').onclick=()=>doAuth('register');
+  $('#vRetry').onclick=()=>{$('#vErr').textContent='';$('#vRetry').classList.add('hide');bootAuth().catch(e=>{$('#vErr').textContent=authErrMsg(e);$('#vRetry').classList.remove('hide');});};
+  $('#vPass').addEventListener('keydown',e=>{if(e.key==='Enter')doAuth('login');});
+  $('#authChip').onclick=()=>{renderAuth();openM('#mAuth');};
+  $('#aLogout').onclick=async()=>{try{const a=await bootAuth();await a.signOut();toast('Uscito dall\'account');}catch(e){$('#aErr').textContent=authErrMsg(e);}};
   $('#aCopyRules2').onclick=()=>copyText(rulesUid());
   $('#aCopyUid').onclick=()=>copyText(auth.user?auth.user.uid:'');
   $('#cloudChip').onclick=()=>{$('#clCfg').value=cloud.cfg?JSON.stringify(cloud.cfg,null,2):DEFAULT_CFG_TEXT;if(cloud.src){$('#srcBadge').classList.remove('hide');$('#srcBadge').textContent=cloud.src==='plist-ios'?'plist iOS → convertito':cloud.src==='js-console'?'oggetto JS console':'JSON';}cloudUI();diagRender();openM('#mCloud');};
@@ -1898,7 +1901,6 @@ function bind(){
     if(isLocked())return;
     if(e.key==='Escape'){closeAllM();closeDrawer();$('#qSug').classList.remove('open');}
     if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}
-    if((e.key==='Delete'||e.key==='Backspace')&&S.sel.size&&!e.target.closest('input,select,textarea')){e.preventDefault();doDeleteSelection();}
   });
   window.addEventListener('online',()=>{updateSyncUI();flushOutbox();toast('Rete tornata: sincronizzo la coda');});
   window.addEventListener('offline',()=>{updateSyncUI();toast('Offline: le modifiche restano in coda','warn');});
@@ -1929,8 +1931,7 @@ function bulkDelete(){
   $('#clCfg').value=DEFAULT_CFG_TEXT;
   updateSyncUI();
   bind();syncControls();render();cloudUI();diagRender();renderAuth();
-  cloudConnectRaw(DEFAULT_CFG_TEXT,true).catch(()=>cloudUI());
-  if(prefs.authRequired){ensureAuth().catch(()=>{updateSyncUI();});}
+  bootAuth().catch(e=>{$('#vErr').textContent=authErrMsg(e);$('#vRetry').classList.remove('hide');updateSyncUI();});
 })();
 </script>
 </body>
