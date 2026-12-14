@@ -1,7 +1,7 @@
 {
   "name": "GestioneFamiglia",
   "short_name": "Famiglia",
-  "description": "Registro spese familiari: ricorrenti, una tantum, trasferimenti, 4 conti, export/import CSV.",
+  "description": "Registro spese familiari: ricorrenti, una tantum, trasferimenti, 4 conti, export/import CSV, sync Firebase con verifica impostazioni integrata.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
