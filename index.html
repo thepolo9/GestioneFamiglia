@@ -97,15 +97,17 @@ select{appearance:none;-webkit-appearance:none;padding-right:24px;background-ima
 .banner.on{display:flex}
 .banner.cloud{color:var(--info);background:rgba(89,168,255,.10);border-color:rgba(89,168,255,.35)}
 main{padding:12px 16px 90px}
-/* ── lucchetto obbligatorio: nulla visibile né raggiungibile senza login ── */
+/* ── LUCCHETTO: tutto nascosto e non raggiungibile finché la sessione non è sbloccata ── */
 body.locked header.app,body.locked main,body.locked .statusbar,body.locked .banner,body.locked .drawer,body.locked .modal,body.locked #toasts{visibility:hidden!important;pointer-events:none!important}
 .veil{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:20px;overflow-y:auto}
 .veil.hide{display:none}
-.veil-card{width:min(440px,100%);background:linear-gradient(165deg,var(--surface),var(--surface2));border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:22px;animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}
+.veil-card{width:min(450px,100%);background:linear-gradient(165deg,var(--surface),var(--surface2));border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);padding:22px;animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}
 .veil-card .vbrand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .veil-card .vbrand svg{width:40px;height:40px}
 .veil-card h2{font-family:var(--disp);font-size:19px}
-.veil-card .sub{color:var(--muted);font-size:12px;margin:4px 0 14px}
+.veil-card .sub{color:var(--muted);font-size:12px;margin:4px 0 6px}
+.veil-state{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.4px;color:var(--bad);background:rgba(255,93,93,.12);border:1px solid rgba(255,93,93,.4);border-radius:999px;padding:4px 10px;margin-bottom:14px}
+.veil-state .d{width:7px;height:7px;border-radius:50%;background:var(--bad);box-shadow:0 0 8px var(--bad)}
 .veil-card .field{margin-bottom:10px}
 .veil-card .field label{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:600;margin-bottom:4px}
 .veil-card .field input{width:100%}
@@ -294,13 +296,14 @@ a.btn:hover{border-color:var(--blue)}
 <body class="locked">
 <div class="bg-aurora"></div><div class="bg-grain"></div>
 
-<!-- ══ ACCESSO OBBLIGATORIO: nessuna dato visibile prima del login ══ -->
+<!-- ══ SESSIONE BLOCCATA: nessun dato letto o mostrato finché non accedi in questa sessione ══ -->
 <div class="veil" id="veil" role="dialog" aria-modal="true" aria-label="Accesso protetto">
   <div class="veil-card">
     <div class="vbrand">
       <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#00a878"/></linearGradient></defs><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#vg)"/><path d="M40 22a12 12 0 1 0 0 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 29h18M18 36h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="45" r="5" fill="#ff3db8"/></svg>
       <div><h2>Area protetta</h2><div class="sub" id="vSub">GestioneFamiglia · accedi per vedere i tuoi dati</div></div>
     </div>
+    <span class="veil-state" id="vState"><span class="d"></span> SESSIONE BLOCCATA · NESSUN DATO CARICATO</span>
     <div class="field"><label>Email</label><input type="email" id="vEmail" autocomplete="username" placeholder="tu@esempio.it"></div>
     <div class="field"><label>Password</label><input type="password" id="vPass" autocomplete="current-password" placeholder="min 6 caratteri"></div>
     <div class="vrow">
@@ -309,7 +312,7 @@ a.btn:hover{border-color:var(--blue)}
       <button class="ghost hide" id="vRetry">↻ Riprova connessione</button>
     </div>
     <p class="verr" id="vErr"></p>
-    <p class="vnote">Nessun dato viene mostrato o letto finché non accedi. Prima volta? Console Firebase → Authentication → Sign-in method → Email/Password → Attiva; poi Authentication → Settings → Authorized domains → aggiungi il tuo dominio github.io. <a class="btn" id="vLinkProvider" target="_blank" rel="noopener" href="https://console.firebase.google.com/" style="margin-top:6px">↗ Apri Authentication</a></p>
+    <p class="vnote">Il blocco vale per <b>ogni nuova sessione del browser</b>: chiudendo browser o scheda, al riaprire torna questa schermata e i dati non vengono letti. Una volta entrato, «🔒 Blocca» in alto richiude subito. Prima volta? Console → Authentication → Sign-in method → Email/Password → Attiva; poi Settings → Authorized domains → aggiungi il tuo dominio github.io. <a class="btn" id="vLinkProvider" target="_blank" rel="noopener" href="https://console.firebase.google.com/" style="margin-top:6px">↗ Apri Authentication</a></p>
   </div>
 </div>
 
@@ -330,7 +333,8 @@ a.btn:hover{border-color:var(--blue)}
     </div>
     <button id="btnOggi" title="Torna al mese corrente e azzera i filtri">📅 <span class="t">Oggi</span></button>
     <span style="flex:1"></span>
-    <button class="chip" id="authChip" title="Account e protezione dei dati">🔒 <span id="authTxt">Account</span></button>
+    <button class="chip" id="btnLock" title="Blocca subito l'app: torna la schermata di accesso e i dati vengono nascosti">🔒 <span class="t">Blocca</span></button>
+    <button class="chip" id="authChip" title="Account e protezione dei dati">👤 <span id="authTxt">Account</span></button>
     <button class="chip" id="cloudChip" title="Stato salvataggio e verifica impostazioni Firebase"><span class="dot loc" id="cloudDot"></span><span id="cloudTxt">Locale</span></button>
     <button class="icon" id="btnTheme" title="Cambia tema giorno/notte">🌙</button>
   </div>
@@ -561,16 +565,16 @@ a.btn:hover{border-color:var(--blue)}
   <h2>Account e protezione dei dati <button class="icon x" data-close title="Chiudi">✕</button></h2>
   <div class="dsum ok" id="aSum">
     <div class="ring" id="aRing">🔒</div>
-    <div><h3 id="aTitle">Accesso protetto</h3><p id="aSub">—</p></div>
+    <div><h3 id="aTitle">Sessione sbloccata</h3><p id="aSub">—</p></div>
   </div>
   <p class="note">Accesso attivo come <b id="aWho">—</b>. UID: <span id="aUid" style="font-family:var(--mono)">—</span></p>
   <div class="mfoot" style="justify-content:flex-start">
     <button class="mini" id="aCopyRules2" title="Copia le regole Firestore che consentono accesso solo al tuo UID">⧉ Copia regole solo-mio-UID</button>
     <button class="mini" id="aCopyUid" title="Copia il tuo UID">⧉ Copia UID</button>
-    <button class="danger" id="aLogout" title="Esci: torna la schermata protetta">⎋ Esci</button>
+    <button class="danger" id="aLogout" title="Esci e blocca la sessione">⎋ Esci e blocca</button>
   </div>
   <div class="hr"></div>
-  <p class="note">L'accesso è obbligatorio: senza login nessun dato viene mostrato. Le regole «solo-mio-UID» rendono i dati leggibili e scrivibili esclusivamente dal tuo account, anche da chi conosce l'URL.</p>
+  <p class="note">La sessione si blocca a ogni chiusura del browser/scheda e con «🔒 Blocca». Le regole «solo-mio-UID» rendono i dati leggibili e scrivibili esclusivamente dal tuo account, anche da chi conosce l'URL.</p>
   <p id="aErr" style="font-size:12px;color:var(--bad);margin-top:8px"></p>
 </div></div>
 
@@ -711,8 +715,13 @@ function toast(msg,kind,action){const t=document.createElement('div');t.classNam
   $('#toasts').appendChild(t);setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),320);},action?7000:3600);}
 const openM=id=>{$(id).classList.add('open');const f=$(id).querySelector('input,select,textarea,button');if(f)setTimeout(()=>f.focus(),60);};
 const closeM=id=>$(id).classList.remove('open');
-const isLocked=()=>!auth.user;
 const closeAllM=()=>$$('.modal.open').forEach(m=>m.classList.remove('open'));
+
+/* ═════════ SESSIONE / LUCCHETTO ═════════ */
+const SESSION_FLAG='gf_session_unlock_v1';
+function sessionFlag(){try{return sessionStorage.getItem(SESSION_FLAG)==='1';}catch(e){return false;}}
+function setSessionFlag(v){try{if(v)sessionStorage.setItem(SESSION_FLAG,'1');else sessionStorage.removeItem(SESSION_FLAG);}catch(e){}}
+const isLocked=()=>!(auth.user&&sessionFlag());
 
 /* ═════════ CONFIG PROGETTO ═════════ */
 const DEFAULT_CFG={
@@ -733,14 +742,14 @@ const DEFAULT_FIELDS=[
 ];
 
 /* ═════════ STATO ═════════ */
-const LS='gf_data_v10', LS_OUT='gf_outbox_v1', LS_BK='gf_backups_v1', LS_PREF='gf_prefs_v4';
+const LS='gf_data_v11', LS_OUT='gf_outbox_v1', LS_BK='gf_backups_v1', LS_PREF='gf_prefs_v5';
 const now=new Date();
 let S={spese:[],movimenti:[],views:[],order:CONTI.map(c=>c.id),
   anno:now.getFullYear(),mese:now.getMonth()+1,periodo:'mese',annoFiltro:now.getFullYear(),
   da:iso(new Date(now.getFullYear(),now.getMonth()-3,1,12)),a:iso(now),
   q:'',tipo:'tutti',conto:'tutti',sort:'data-asc',density:'comodo',theme:'dark',sel:new Map(),pendingOnly:false,lastSave:null,lastSync:null};
 let prefs={fields:JSON.parse(JSON.stringify(DEFAULT_FIELDS)),analysis:{mode:'dock',x:120,y:120,collapsed:false},anGroup:'cat',anMetric:'saldo',anField:'',anValue:''};
-let undoStack=[],outbox=[],backups=[],lastBackupAt=0,flushing=false,lastVisibleKeys=[];
+let undoStack=[],outbox=[],backups=[],lastBackupAt=0,flushing=false,lastVisibleKeys=[],dataLoaded=false;
 let cloud={on:false,db:null,unsub:[],ids:{ric:new Set(),uni:new Set()},counts:{ric:0,uni:0},cfg:null,src:null,lastDiag:null,bootstrapped:false};
 let auth={user:null,ready:false,booting:null};
 let formCtx=null,formOv={},drawerCtx=null,drawerMeta=null,delCtx=null,cfCb=null;
@@ -772,8 +781,15 @@ const RESTORE_ROWS=[
 function saveLocal(){S.lastSave=new Date().toISOString();
   try{localStorage.setItem(LS,JSON.stringify({spese:S.spese,movimenti:S.movimenti,views:S.views,order:S.order,theme:S.theme,density:S.density,lastSave:S.lastSave,lastSync:S.lastSync,cfg:cloud.cfg,src:cloud.src}));}catch(e){}
   $('#stSave').textContent='Salvato '+hhmm(S.lastSave);}
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||localStorage.getItem('gf_data_v9')||localStorage.getItem('gf_data_v8'));if(d&&Array.isArray(d.spese)){Object.assign(S,{spese:d.spese,movimenti:d.movimenti||[],views:d.views||[],order:d.order||S.order,theme:d.theme||'dark',density:d.density||'comodo',lastSave:d.lastSave,lastSync:d.lastSync});cloud.cfg=d.cfg||null;cloud.src=d.src||null;return true;}}catch(e){}return false;}
-function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(LS_PREF)||localStorage.getItem('gf_prefs_v3'));if(p){prefs=Object.assign(prefs,p);prefs.analysis=Object.assign({mode:'dock',x:120,y:120,collapsed:false},p.analysis||{});if(!Array.isArray(prefs.fields)||!prefs.fields.length)prefs.fields=JSON.parse(JSON.stringify(DEFAULT_FIELDS));}}catch(e){}}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||localStorage.getItem('gf_data_v10')||localStorage.getItem('gf_data_v9'));if(d&&Array.isArray(d.spese)){Object.assign(S,{spese:d.spese,movimenti:d.movimenti||[],views:d.views||[],order:d.order||S.order,theme:d.theme||'dark',density:d.density||'comodo',lastSave:d.lastSave,lastSync:d.lastSync});cloud.cfg=d.cfg||null;cloud.src=d.src||null;return true;}}catch(e){}return false;}
+function ensureDataLoaded(){
+  if(dataLoaded)return;dataLoaded=true;
+  const had=loadLocal();
+  if(!had){seed();saveLocal();pushBackup(true);}
+  if(!cloud.cfg||!/^AIza/.test(cloud.cfg.apiKey||'')||cloud.cfg.projectId==='TUO-PROGETTO'){cloud.cfg=DEFAULT_CFG;cloud.src='js-console';saveLocal();}
+  document.documentElement.dataset.theme=S.theme;$('#btnTheme').textContent=S.theme==='dark'?'🌙':'️';
+}
+function loadPrefs(){try{const p=JSON.parse(localStorage.getItem(LS_PREF)||localStorage.getItem('gf_prefs_v4'));if(p){prefs=Object.assign(prefs,p);prefs.analysis=Object.assign({mode:'dock',x:120,y:120,collapsed:false},p.analysis||{});if(!Array.isArray(prefs.fields)||!prefs.fields.length)prefs.fields=JSON.parse(JSON.stringify(DEFAULT_FIELDS));}}catch(e){}}
 function savePrefs(){try{localStorage.setItem(LS_PREF,JSON.stringify(prefs));}catch(e){}}
 function loadOutbox(){try{outbox=JSON.parse(localStorage.getItem(LS_OUT))||[];}catch(e){outbox=[];}}
 function saveOutbox(){try{localStorage.setItem(LS_OUT,JSON.stringify(outbox));}catch(e){}}
@@ -816,17 +832,29 @@ function updateSyncUI(){
   const emptyCloud=cloud.on&&cloud.counts.ric===0&&cloud.counts.uni===0&&(S.spese.length+S.movimenti.length)>0;
   const cb=$('#cloudBanner');cb.classList.toggle('on',emptyCloud&&!cloudBannerHidden&&!isLocked());
   if(emptyCloud)$('#cloudBannerTxt').textContent='Cloud connesso ma vuoto: i tuoi dati sono solo su questo dispositivo. Pubblicali per metterli al sicuro.';
-  $('#authTxt').textContent=auth.user?'Solo tu':'Accedi';
+  $('#authTxt').textContent=auth.user?(auth.user.email||'Account'):'Accedi';
   const locked=isLocked();
   document.body.classList.toggle('locked',locked);
   $('#veil').classList.toggle('hide',!locked);
+  $('#vState').innerHTML=locked?'<span class="d"></span> SESSIONE BLOCCATA · NESSUN DATO CARICATO':'<span class="d"></span> SESSIONE SBLOCCATA';
   if(locked){closeDrawer();closeAllM();}
   const pid=(cloud.cfg&&cloud.cfg.projectId)||DEFAULT_CFG.projectId;
   $('#vSub').textContent='GestioneFamiglia · progetto '+pid+' · accedi per vedere i tuoi dati';
   $('#vLinkProvider').href='https://console.firebase.google.com/project/'+pid+'/authentication/providers';
 }
+function lockFlow(){
+  cloud.unsub.forEach(x=>x());cloud.unsub=[];cloud.on=false;
+  S.sel.clear();lastVisibleKeys=[];
+  updateSyncUI();render();
+}
+function unlockFlow(){
+  ensureDataLoaded();
+  updateSyncUI();render();
+  if(cloud.cfg&&!cloud.on)cloudConnectRaw(JSON.stringify(cloud.cfg),true).catch(()=>{});
+  else flushOutbox();
+}
 
-/* ═════════ AUTH (obbligatoria) ═════════ */
+/* ═════════ AUTH (sessione bloccata di default) ═════════ */
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Rete assente o blocco su '+src));document.head.appendChild(s);});}
 async function ensureApp(cfg){
   const existing=firebase.apps.find(a=>a.name==='gf');
@@ -844,35 +872,37 @@ function bootAuth(){
     }
     const app=await ensureApp(cloud.cfg||DEFAULT_CFG);
     const a=app.auth();
-    try{await a.setPersistence(firebase.auth.Auth.Persistence.LOCAL);}catch(e){}
+    try{await a.setPersistence(firebase.auth.Auth.Persistence.SESSION);}catch(e){try{await a.setPersistence(firebase.auth.Auth.Persistence.NONE);}catch(e2){}}
     a.onAuthStateChanged(u=>{
-      auth.user=u?{email:u.email,uid:u.uid}:null;auth.ready=true;
-      $('#vRetry').classList.add('hide');$('#vErr').textContent='';
-      renderAuth();updateSyncUI();
-      if(u){
-        render();
-        if(cloud.cfg&&!cloud.on)cloudConnectRaw(JSON.stringify(cloud.cfg),true).catch(()=>{});
-        else flushOutbox();
-      }else{
-        cloud.unsub.forEach(x=>x());cloud.unsub=[];cloud.on=false;updateSyncUI();
-      }
+      if(u&&sessionFlag()){auth.user={email:u.email,uid:u.uid};auth.ready=true;$('#vRetry').classList.add('hide');$('#vErr').textContent='';renderAuth();unlockFlow();}
+      else{auth.user=null;auth.ready=true;renderAuth();lockFlow();}
     });
+    if(!sessionFlag()){
+      try{await a.signOut();}catch(e){}
+      auth.user=null;renderAuth();lockFlow();
+    }else if(a.currentUser){
+      auth.user={email:a.currentUser.email,uid:a.currentUser.uid};renderAuth();unlockFlow();
+    }else{auth.user=null;renderAuth();lockFlow();}
     auth.ready=true;
     return a;
   })().catch(e=>{auth.booting=null;throw e;});
   return auth.booting;
 }
+async function lockNow(msg){
+  setSessionFlag(false);
+  try{const a=await bootAuth();await a.signOut();}catch(e){}
+  auth.user=null;renderAuth();lockFlow();
+  if(msg)toast(msg,'warn');
+}
 function rulesUid(){const u=auth.user?auth.user.uid:'IL_TUO_UID';
   return "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == '"+u+"';\n    }\n  }\n}";}
 function renderAuth(){
-  const logged=!!auth.user;
+  const logged=!!auth.user&&sessionFlag();
   $('#aSum').classList.toggle('ok',logged);
-  $('#aRing').textContent=logged?'🔒':'';
-  $('#aTitle').textContent=logged?'Accesso protetto: solo tu':'Accesso richiesto';
+  $('#aRing').textContent=logged?'🔒':'🔓';
+  $('#aTitle').textContent=logged?'Sessione sbloccata: solo tu':'Sessione bloccata';
   $('#aSub').textContent=logged?'Le regole con il tuo UID rendono i dati leggibili solo dal tuo account.':'Accedi dalla schermata protetta per vedere i dati.';
   if(logged){$('#aWho').textContent=auth.user.email;$('#aUid').textContent=auth.user.uid;}
-  const pid=(cloud.cfg&&cloud.cfg.projectId)||DEFAULT_CFG.projectId;
-  $('#aLinkRules')&&($('#aLinkRules').href='https://console.firebase.google.com/project/'+pid+'/firestore/rules');
 }
 function authErrMsg(e){
   const c=e.code||'';
@@ -887,17 +917,18 @@ function authErrMsg(e){
   if(/api-key|api_key/i.test(c))return 'API key non valida o limitata: usa la apiKey dell\'app Web e rimuovi le restrizioni in Google Cloud → Credenziali.';
   return e.message||String(e);
 }
-async function doAuth(mode,emailSel,passSel,errSel){
-  emailSel=emailSel||'#vEmail';passSel=passSel||'#vPass';errSel=errSel||'#vErr';
-  $(errSel).textContent='';
-  const email=$(emailSel).value.trim(),pass=$(passSel).value;
-  if(!email||!pass){$(errSel).textContent='Inserisci email e password.';return;}
+async function doAuth(mode){
+  $('#vErr').textContent='';
+  const email=$('#vEmail').value.trim(),pass=$('#vPass').value;
+  if(!email||!pass){$('#vErr').textContent='Inserisci email e password.';return;}
   try{
     const a=await bootAuth();
     if(mode==='register')await a.createUserWithEmailAndPassword(email,pass);
     else await a.signInWithEmailAndPassword(email,pass);
+    setSessionFlag(true);
+    if(a.currentUser){auth.user={email:a.currentUser.email,uid:a.currentUser.uid};renderAuth();unlockFlow();}
     toast(mode==='register'?'Account creato: ora pubblica le regole solo-mio-UID':'Accesso effettuato ✓');
-  }catch(e){$(errSel).textContent=authErrMsg(e);}
+  }catch(e){$('#vErr').textContent=authErrMsg(e);}
 }
 
 /* ═════════ CONFIG PARSER ═════════ */
@@ -1071,6 +1102,7 @@ function attachCloud(){
   if(isLocked()){updateSyncUI();return;}
   cloud.unsub.forEach(u=>u());cloud.unsub=[];
   cloud.unsub.push(db.collection('SpeseRicorrenti').onSnapshot(snap=>{
+    if(isLocked())return;
     cloud.ids.ric=new Set(snap.docs.map(d=>d.id));cloud.counts.ric=snap.size;
     const docs=snap.docs.map(d=>Object.assign({mesiEsclusi:[],importiMensili:{},extra:{}},d.data(),{id:d.id}));
     if(snap.empty&&!cloud.bootstrapped&&(S.spese.length+S.movimenti.length)>0){cloud.bootstrapped=true;cloudReconcileSilent();return;}
@@ -1079,6 +1111,7 @@ function attachCloud(){
     S.lastSync=new Date().toISOString();saveLocal();render();updateSyncUI();renderSync();
   },err=>{toast('Cloud: '+err.message,'err');}));
   cloud.unsub.push(db.collection('MovimentiUnici').onSnapshot(snap=>{
+    if(isLocked())return;
     cloud.ids.uni=new Set(snap.docs.map(d=>d.id));cloud.counts.uni=snap.size;
     const docs=snap.docs.map(d=>Object.assign({extra:{}},d.data(),{id:d.id}));
     if(snap.empty&&!cloud.bootstrapped&&(S.spese.length+S.movimenti.length)>0){cloud.bootstrapped=true;cloudReconcileSilent();return;}
@@ -1102,9 +1135,9 @@ async function cloudConnectRaw(raw,attach){
   return ok;
 }
 function cloudDisconnect(){cloud.unsub.forEach(u=>u());cloud.unsub=[];cloud.on=false;cloud.db=null;cloudUI();updateSyncUI();toast('Disconnesso: salvataggio locale attivo','warn');}
-function cloudSet(col,obj){if(!cloud.cfg)return;const o=Object.assign({},obj);delete o.id;enqueue({type:'set',col,docId:obj.id,data:o,ts:Date.now()});}
-function cloudDel(col,id){if(!cloud.cfg)return;enqueue({type:'del',col,docId:id,ts:Date.now()});}
-function cloudReconcileSilent(){if(!cloud.on||!cloud.db)return;
+function cloudSet(col,obj){if(!cloud.cfg||isLocked())return;const o=Object.assign({},obj);delete o.id;enqueue({type:'set',col,docId:obj.id,data:o,ts:Date.now()});}
+function cloudDel(col,id){if(!cloud.cfg||isLocked())return;enqueue({type:'del',col,docId:id,ts:Date.now()});}
+function cloudReconcileSilent(){if(!cloud.on||!cloud.db||isLocked())return;
   const batch=cloud.db.batch();
   const ricIds=new Set(S.spese.map(s=>s.id)),uniIds=new Set(S.movimenti.map(m=>m.id));
   S.spese.forEach(s=>{const o=Object.assign({},s);delete o.id;batch.set(cloud.db.collection('SpeseRicorrenti').doc(s.id),o);});
@@ -1120,7 +1153,7 @@ function renderSync(){
   if(!$('#mSync').classList.contains('open'))return;
   const rows=[];const add=(state,label,msg)=>rows.push({state,label,msg});
   add(cloud.on?'ok':'warn','Connessione cloud',cloud.on?'Connesso a '+cloud.cfg.projectId+' · listener attivi.':'Non connesso: dati solo su questo dispositivo.');
-  add(auth.user?'ok':'err','Accesso',auth.user?'Accesso come '+auth.user.email+' · regole solo-mio-UID consigliate.':'Non autenticato: nessun dato visibile.');
+  add(isLocked()?'err':'ok','Sessione',isLocked()?'Bloccata: nessun dato visibile.':'Sbloccata come '+auth.user.email+' · regole solo-mio-UID consigliate.');
   add(navigator.onLine?'ok':'warn','Rete',navigator.onLine?'Online: le scritture partono subito.':'Offline: le modifiche restano in coda.');
   add(outbox.length?'warn':'ok','Coda scritture',outbox.length?outbox.length+' operazion'+(outbox.length===1?'e':'i')+' in attesa.':'Nessuna scrittura in attesa.');
   add(cloud.counts.ric+cloud.counts.uni>0?'ok':'warn','Dati sul cloud','SpeseRicorrenti: '+cloud.counts.ric+' · MovimentiUnici: '+cloud.counts.uni+(cloud.counts.ric+cloud.counts.uni===0?' — usa «Pubblica locali».':''));
@@ -1130,11 +1163,11 @@ function renderSync(){
   const demoN=S.spese.filter(s=>s.demo).length+S.movimenti.filter(m=>m.demo).length;
   add(demoN?'warn':'ok','Voci dimostrative',demoN?demoN+' voci di esempio presenti.':'Nessuna voce demo.');
   $('#sList').innerHTML=rows.map(r=>'<div class="dstep"><div class="top"><span class="st '+r.state+'">'+({ok:'✓',warn:'!',err:'✕'}[r.state])+'</span><span>'+esc(r.label)+'</span></div><p>'+esc(r.msg)+'</p></div>').join('');
-  const safe=cloud.on&&navigator.onLine&&!outbox.length&&(cloud.counts.ric+cloud.counts.uni)>0;
-  const sum=$('#sSum');sum.classList.toggle('ok',safe);sum.classList.toggle('err',cloud.on&&!safe);
+  const safe=cloud.on&&navigator.onLine&&!outbox.length&&(cloud.counts.ric+cloud.counts.uni)>0&&!isLocked();
+  const sum=$('#sSum');sum.classList.toggle('ok',safe);sum.classList.toggle('err',!safe);
   $('#sRing').textContent=safe?'✓':'!';
   $('#sTitle').textContent=safe?'I tuoi dati sono al sicuro':'Completa la messa in sicurezza';
-  $('#sSub').textContent=safe?'Cloud + copia locale + backup attivi. Ultimo sync '+(S.lastSync?hhmm(S.lastSync):'—')+'.':'Segui le righe gialle/rosse: pubblica, sincronizza o crea un backup.';
+  $('#sSub').textContent=safe?'Cloud + copia locale + backup attivi. Ultimo sync '+(S.lastSync?hhmm(S.lastSync):'—')+'.':'Segui le righe gialle/rosse: accedi, pubblica, sincronizza o crea un backup.';
   $('#bkList').innerHTML=backups.length?backups.map((b,i)=>'<div class="bkrow"><span class="when">'+new Date(b.at).toLocaleString('it-IT')+'</span><span class="grow">'+b.spese.length+' ric · '+b.movimenti.length+' uni</span><button class="mini" data-bkr="'+i+'">Ripristina</button><button class="mini" data-bke="'+i+'">Export</button></div>').join(''):'<div class="empty"><span class="glyph">💾</span>Nessun backup ancora</div>';
   $$('#bkList [data-bkr]').forEach(b=>b.onclick=()=>{const bk=backups[+b.dataset.bkr];if(!bk)return;
     cfCb=()=>mutate(()=>{S.spese=JSON.parse(JSON.stringify(bk.spese));S.movimenti=JSON.parse(JSON.stringify(bk.movimenti));cloudReconcileSilent();},'Backup ripristinato');
@@ -1234,12 +1267,11 @@ function updateSelectionUI(){
   $('#btnDup').disabled=n!==1;
   $('#bulkBar').classList.toggle('on',n>=1);
   $('#bulkCount').textContent=n;
-  const showSelAll=filterActive()&&lastVisibleKeys.length>1;
+  const showSelAll=!isLocked()&&filterActive()&&lastVisibleKeys.length>1;
   $('#btnSelAll').classList.toggle('hide',!showSelAll);
   if(showSelAll){
     const allOn=lastVisibleKeys.every(k=>S.sel.has(k));
-    $('#selAllCount').textContent=lastVisibleKeys.length;
-    $('#btnSelAll').innerHTML=(allOn?'☐ Deseleziona tutti':'☑ Seleziona tutti')+' <b id="selAllCount">'+lastVisibleKeys.length+'</b>';
+    $('#btnSelAll').innerHTML=(allOn?'☐ Deseleziona tutti':'☑ Seleziona tutti')+' <b>'+lastVisibleKeys.length+'</b>';
     $('#btnSelAll').classList.toggle('primary',allOn);
   }
 }
@@ -1258,6 +1290,14 @@ function selectAllFiltered(){
 /* ═════════ RENDER ═════════ */
 function badge(b,c){return'<span class="badge '+b+'" title="Banca '+(b==='F'?'Fineco':'Intesa')+'">'+(b==='F'?'FINECO':'INTESA')+'</span><span class="badge '+c+'" title="Conto '+(CONTO_LBL[c]||c)+'">'+(CONTO_LBL[c]||c)+'</span>';}
 function render(){
+  if(isLocked()){
+    lastVisibleKeys=[];
+    $('#totals').innerHTML='';$('#board').innerHTML='';
+    $('#anTiles').innerHTML='';$('#anBars').innerHTML='';$('#trend').innerHTML='';$('#trendLegend').innerHTML='';
+    $('#pendCount').textContent='0';$('#stCounts').textContent='';$('#banner').classList.remove('on');
+    updateSelectionUI();updateSyncUI();
+    return;
+  }
   const[ini,fin]=screenRange();
   const visible=S.conto==='tutti'?S.order:S.order.filter(id=>id===S.conto);
   const data={};visible.forEach(id=>data[id]=occurrences(id,ini,fin));
@@ -1293,7 +1333,7 @@ function render(){
   updateSelectionUI();
   updateSyncUI();
 }
-/* ── analisi ─ */
+/* ── analisi ── */
 function anList(){
   const[ini,fin]=screenRange();
   const cols=S.conto==='tutti'?S.order:S.order.filter(id=>id===S.conto);
@@ -1740,7 +1780,8 @@ function bind(){
   $('#btnOggi').onclick=()=>{const n=new Date();S.anno=n.getFullYear();S.mese=n.getMonth()+1;S.periodo='mese';S.q='';S.tipo='tutti';S.conto='tutti';S.pendingOnly=false;S.sel.clear();syncControls();render();toast('Tornato a oggi');};
   $('#btnPending').onclick=()=>{S.pendingOnly=!S.pendingOnly;S.sel.clear();render();toast(S.pendingOnly?'Mostro solo le voci da aggiornare':'Mostro tutte le voci');};
   $('#btnSelAll').onclick=selectAllFiltered;
-  $('#btnTheme').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=S.theme;$('#btnTheme').textContent=S.theme==='dark'?'🌙':'️';saveLocal();};
+  $('#btnLock').onclick=()=>lockNow('Sessione bloccata');
+  $('#btnTheme').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=S.theme;$('#btnTheme').textContent=S.theme==='dark'?'🌙':'☀️';saveLocal();};
   $('#btnDensity').onclick=()=>{S.density=S.density==='comodo'?'compatto':'comodo';saveLocal();render();};
   $('#q').oninput=e=>{S.q=e.target.value;render();renderSug();};
   $('#q').onfocus=renderSug;
@@ -1877,7 +1918,7 @@ function bind(){
   $('#vRetry').onclick=()=>{$('#vErr').textContent='';$('#vRetry').classList.add('hide');bootAuth().catch(e=>{$('#vErr').textContent=authErrMsg(e);$('#vRetry').classList.remove('hide');});};
   $('#vPass').addEventListener('keydown',e=>{if(e.key==='Enter')doAuth('login');});
   $('#authChip').onclick=()=>{renderAuth();openM('#mAuth');};
-  $('#aLogout').onclick=async()=>{try{const a=await bootAuth();await a.signOut();toast('Uscito dall\'account');}catch(e){$('#aErr').textContent=authErrMsg(e);}};
+  $('#aLogout').onclick=()=>lockNow('Uscito dall\'account: sessione bloccata');
   $('#aCopyRules2').onclick=()=>copyText(rulesUid());
   $('#aCopyUid').onclick=()=>copyText(auth.user?auth.user.uid:'');
   $('#cloudChip').onclick=()=>{$('#clCfg').value=cloud.cfg?JSON.stringify(cloud.cfg,null,2):DEFAULT_CFG_TEXT;if(cloud.src){$('#srcBadge').classList.remove('hide');$('#srcBadge').textContent=cloud.src==='plist-ios'?'plist iOS → convertito':cloud.src==='js-console'?'oggetto JS console':'JSON';}cloudUI();diagRender();openM('#mCloud');};
@@ -1924,10 +1965,8 @@ function bulkDelete(){
 (function init(){
   initSelects();
   loadPrefs();loadOutbox();loadBackups();
-  const had=loadLocal();
-  if(!had){seed();saveLocal();pushBackup(true);}
-  if(!cloud.cfg||!/^AIza/.test(cloud.cfg.apiKey||'')||cloud.cfg.projectId==='TUO-PROGETTO'){cloud.cfg=DEFAULT_CFG;cloud.src='js-console';saveLocal();}
-  document.documentElement.dataset.theme=S.theme;$('#btnTheme').textContent=S.theme==='dark'?'🌙':'☀️';
+  cloud.cfg=DEFAULT_CFG;cloud.src='js-console';
+  document.documentElement.dataset.theme=S.theme;$('#btnTheme').textContent=S.theme==='dark'?'🌙':'️';
   $('#clCfg').value=DEFAULT_CFG_TEXT;
   updateSyncUI();
   bind();syncControls();render();cloudUI();diagRender();renderAuth();
