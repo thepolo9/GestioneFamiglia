@@ -1,89 +1,89 @@
 # GestioneFamiglia — web app (metodo beauty / tennis / cucina)
 
-Un solo percorso, già deciso da te: **GitHub da browser → GitHub Pages → Firebase da browser**.
-Niente Xcode, niente app da scaricare, niente doppio lavoro.
-Xcode tornerà solo se un progetto richiederà un'app Apple Watch dedicata.
+Percorso unico: **GitHub da browser → GitHub Pages → Firebase da browser**.
+Niente Xcode, niente app da scaricare. Xcode solo per un futuro progetto Apple Watch dedicato.
 
-## Le due strade a confronto (perché non devi più scegliere)
+## Riepilogo impostazioni da verificare (checklist di tranquillità)
 
-| | Strada Xcode/Swift (abbandonata) | Strada web (questa) |
-|---|---|---|
-| Dove giri | Solo Mac con Xcode installato | Qualsiasi browser: Mac, iPhone, iPad |
-| Pubblicazione | Compilazione + firma + TestFlight | URL GitHub Pages, immediato |
-| Modifiche | Riscrivi file, ricompili, rischi regressioni | Matita su github.com → commit → online |
-| Dati | Nel codice/sandbox: persi se il file viene riscritto | Firebase + copia locale + export CSV |
-| iPhone/iPad | Serve build separata | Stesso URL, layout adattivo, Aggiungi a Home |
-| Apple Watch | Possibile | Non possibile (unica eccezione futura) |
+| # | Impostazione | Dove si verifica | Valore atteso |
+|---|---|---|---|
+| 1 | Repo GitHub con i 4 file | github.com → repo → Code | index.html, manifest.json, icon.svg, README.md |
+| 2 | Pages attivo | repo → Settings → Pages | Branch main, /(root), URL verde |
+| 3 | Progetto Firebase esistente | console.firebase.google.com | progetto GestioneFamiglia |
+| 4 | Database Firestore creato | console → Firestore | NON deve apparire «Crea database» |
+| 5 | Regione database | console → Firestore → impostazioni | eur3 (Europa) |
+| 6 | Modalità regole | console → Firestore → Regole | test mode attiva, oppure regole pubblicate (vedi sotto) |
+| 7 | App Web registrata | console → Impostazioni progetto → Le tue app | icona </> presente |
+| 8 | firebaseConfig completo | stessa pagina | apiKey, authDomain, projectId, appId |
+| 9 | Config incollata nell'app | app → chip «Locale/Cloud» → textarea | oggetto JS, JSON o plist iOS (convertito) |
+| 10 | Verifica interna | app → «Verifica impostazioni» | 9 righe verdi (o avvisi gialli spiegati) |
+| 11 | Collection corrette | app → verifica riga 07 / console → Data | SpeseRicorrenti, MovimentiUnici |
+| 12 | Salvataggio locale | app → verifica riga 08 | localStorage OK + conteggio voci |
+| 13 | Backup CSV | app → Export | file scaricato con righe #Periodo/#Conti/#Tipi |
 
-Con questa strada la scelta non esiste più: il codice sta su GitHub, i dati su Firebase,
-e una copia locale vive nel dispositivo. Riscrivere il codice non tocca i dati.
+Se la riga 06 è rossa («permission-denied»): la modalità test scade dopo 30 giorni.
+Pubblica queste regole (Firestore → Regole → Pubblica):
 
----
-
-## 1) GitHub — repo e upload (5 min, solo browser)
-
-1. https://github.com/new → name `GestioneFamiglia` → **Private** → niente README/.gitignore/license → **Create repository**
-2. Pagina del repo vuoto → **"uploading an existing file"**
-3. Trascina dal Finder: `index.html`, `manifest.json`, `icon.svg`, `README.md`
-4. Messaggio `primo upload` → **Commit changes**
-
-### Pubblicazione (GitHub Pages)
-1. Repo → **Settings → Pages**
-2. Source **Deploy from a branch**, branch **main**, cartella **/(root)** → **Save**
-3. URL: `https://TUOUTENTE.github.io/GestioneFamiglia/`
-   (Pages su repo privato richiede GitHub Pro; in alternativa repo Public:
-   il codice non contiene chiavi, la config Firebase si incolla solo nell'app)
-4. iPhone: Safari → Condividi → **Aggiungi a Home**
-
-### Lavoro quotidiano
-- Modifica: repo → `index.html` → matita → **Commit changes** (Pages si aggiorna da solo)
-- Backup dati: pulsante **Export** nell'app (CSV completo)
-
-## 2) Firebase — database (10 min, solo browser)
-
-1. https://console.firebase.google.com → **Aggiungi progetto** → `GestioneFamiglia` (Analytics off)
-2. Menu → **Firestore** → **Crea database** → **Modalità di test** → regione **eur3 (Europa)** → Attiva
-3. **Impostazioni progetto → Le tue app → icona </> (Web)** → nickname `GestioneFamiglia` → Registra
-4. Copia l'oggetto `firebaseConfig`
-5. Nell'app: pulsante **Locale** in alto → pannello Cloud → incolla la config in JSON → **Connetti**
-6. **⬆ Pubblica locali** per portare sul cloud i dati già presenti nel dispositivo
-7. Verifica: Firestore → **Data** → collection `SpeseRicorrenti` e `MovimentiUnici`
-
-Esempio di config da incollare (valori tuoi):
-{
-  "apiKey": "AIza…",
-  "authDomain": "gestionefamiglia-xxxx.firebaseapp.com",
-  "projectId": "gestionefamiglia-xxxx",
-  "appId": "1:1234567890:web:abcdef"
-}
-
-Regole quando esci dalla modalità test (Firestore → Regole):
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /{document=**} {
-      allow read, write: if request.auth != null;
+      allow read, write: if true;
     }
   }
 }
 
-## 3) Garanzia dati
+Quando aggiungerai il login, sostituisci `if true` con `if request.auth != null`.
 
-- Salvataggio locale automatico a ogni modifica (localStorage)
-- Con Firebase connesso: sync in tempo reale sulle due collection
-- **Annulla** (⌘/Ctrl+Z o pulsante nel toast) dopo ogni eliminazione/import
-- Export CSV = backup; Import con rilevamento duplicati e parser robusto
-  (virgolette Excel, separatore `;` o `,`, date `gg/mm/aaaa`, `gg/mm/aa`, `aaaa-mm-gg`)
-- Date salvate come testo `AAAA-MM-GG`: nessun problema di Timestamp/decodifica
-- Elimina ricorrente → scelta esplicita: **Solo questa scadenza** / **Tutte le ricorrenze**
-- Aprendo `index.html` con doppio clic (offline) l'app funziona in modalità Locale
+Se la riga 05 è rossa con «API key not valid»: la chiave proviene dal plist iOS ed è
+limitata al bundle. Crea un'app Web (console → Impostazioni progetto → </>) e usa la sua apiKey.
 
-## 4) Funzioni incluse
+## Perché la connessione ora si sblocca da sola
 
-Mese/anno + Oggi · filtri live (ricerca con suggerimenti, tipo, conto, periodo con anno e date dedicate) ·
-Reset · viste salvate · ordinamento · densità · tema giorno/notte · totali 4 conti · andamento 6 mesi ·
-colonne riordinabili con drag · selezione multipla + azioni bulk (export/elimina) · dettaglio (doppio click / tap) ·
-nuovo/modifica · inserimento multiplo · frequenze mensile/trimestrale/annuale/una tantum ·
-giorno 31 = ultimo del mese · trasferimenti →/← con persona · export CSV configurabile
-(righe #Periodo/#Conti/#Tipi/#Generato, colonne NumeroMovimenti e Totale) · Template ed Esempio scaricabili ·
-tooltip su tutti i comandi · scrollbar in palette · layout adattivo Mac/iPhone/iPad.
+Il pannello Firebase dell'app accetta tre formati e li riconosce da solo:
+1. oggetto JS della console (`const firebaseConfig = { apiKey: "…", … };`)
+2. JSON puro (`{ "apiKey": "…", … }`)
+3. GoogleService-Info.plist (file iOS): viene convertito automaticamente
+
+Poi esegue 9 controlli reali (ambiente, config, rete SDK, inizializzazione, lettura,
+scrittura+cancellazione, collection, localStorage, pubblicazione) e per ogni errore
+mostra «Come risolvere» con il testo esatto da copiare e il link diretto alla console.
+Il pulsante «⧉ Report» copia l'intero esito per assistenza.
+
+## Setup rapido
+
+### GitHub (5 min)
+1. github.com/new → `GestioneFamiglia` → Private → Create
+2. «uploading an existing file» → trascina i 4 file → Commit
+3. Settings → Pages → Deploy from a branch → main → /(root) → Save
+4. iPhone: Safari → URL → Condividi → Aggiungi a Home
+   (Pages su repo privato richiede Pro; in alternativa repo Public: nessuna chiave nel codice)
+
+### Firebase (10 min)
+1. console.firebase.google.com → Aggiungi progetto → GestioneFamiglia (Analytics off)
+2. Firestore → Crea database → Modalità di test → eur3 → Attiva
+3. Impostazioni progetto → Le tue app → </> → registra → copia firebaseConfig
+4. App → chip in alto → incolla → «⚡ Verifica e connetti»
+5. «⬆ Pubblica locali» per portare sul cloud i dati del dispositivo
+6. Console → Firestore → Data: vedi SpeseRicorrenti e MovimentiUnici
+
+### Lavoro quotidiano
+- Codice: matita su github.com → Commit → Pages si aggiorna
+- Dati: vivono su Firebase + copia locale + Export CSV: riscrivere il codice non li tocca
+
+## Garanzia dati
+- Salvataggio locale automatico a ogni modifica
+- Sync in tempo reale quando connesso; fallback locale se un controllo fallisce
+- Annulla (⌘/Ctrl+Z o toast) dopo ogni eliminazione/import
+- Import robusto: virgolette Excel, `;` o `,`, date gg/mm/aaaa · gg/mm/aa · aaaa-mm-gg
+- Elimina ricorrente: scelta esplicita «Solo questa scadenza» / «Tutte le ricorrenze»
+- Date come testo AAAA-MM-GG: nessun problema di Timestamp
+
+## Funzioni incluse
+Mese/anno + Oggi · filtri live con suggerimenti · viste salvate · ordinamento · densità ·
+tema giorno/notte · totali 4 conti · andamento 6 mesi · colonne drag-reorder · selezione
+multipla + bulk export/elimina · dettaglio (doppio click / tap) · nuovo/modifica ·
+inserimento multiplo · mensile/trimestrale/annuale/una tantum · giorno 31 = ultimo del mese ·
+trasferimenti →/← con persona · export CSV configurabile (NumeroMovimenti, Totale, righe #) ·
+Template ed Esempio · tooltip su tutti i comandi · scrollbar in palette · layout Mac/iPhone/iPad ·
+pannello Firebase con verifica impostazioni in 9 passi e correzioni copy-paste.
