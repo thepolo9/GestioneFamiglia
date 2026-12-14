@@ -171,7 +171,6 @@ body.compact .row{padding:4px 10px}
 .toast button{margin-left:auto;padding:4px 10px;font-size:11.5px}
 @keyframes tin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .hide{display:none!important}
-/* ── diagnostica Firebase ── */
 .diag{display:grid;grid-template-columns:minmax(280px,5fr) minmax(300px,6fr);gap:16px}
 .dsum{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line2);margin-bottom:12px;background:linear-gradient(120deg,color-mix(in srgb,var(--blue) 12%, var(--surface2)),color-mix(in srgb,var(--green) 10%, var(--surface2)))}
 .dsum.ok{background:linear-gradient(120deg,color-mix(in srgb,var(--ok) 16%, var(--surface2)),color-mix(in srgb,var(--green) 10%, var(--surface2)))}
@@ -409,7 +408,6 @@ a.btn:hover{border-color:var(--blue)}
   <div class="mfoot"><button data-close>Annulla</button><button class="primary" id="vwOk">Salva</button></div>
 </div></div>
 
-<!-- ══ FIREBASE: setup + verifica impostazioni ══ -->
 <div class="modal" id="mCloud"><div class="mcard wide">
   <h2>Firebase · connessione e verifica impostazioni <button class="icon x" data-close title="Chiudi">✕</button></h2>
   <div class="dsum" id="dSum">
@@ -430,6 +428,7 @@ a.btn:hover{border-color:var(--blue)}
       <div class="mfoot" style="justify-content:flex-start;margin-top:10px">
         <button class="primary" id="clConnect" title="Verifica e, se tutto è ok, connetti">⚡ Verifica e connetti</button>
         <button id="clVerify" title="Esegui solo la verifica, senza connettere">🩺 Verifica impostazioni</button>
+        <button id="clDefault" title="Reinserisci la configurazione del progetto GestioneFamiglia">↺ Config progetto</button>
         <button id="clModel" title="Inserisci un modello vuoto da compilare">▤ Modello</button>
       </div>
       <div class="mfoot" style="justify-content:flex-start;margin-top:8px">
@@ -437,7 +436,7 @@ a.btn:hover{border-color:var(--blue)}
         <button id="clPush" title="Copia i dati locali sul cloud">⬆ Pubblica locali</button>
         <button id="clPull" title="Sostituisce i dati locali con quelli del cloud">⬇ Scarica cloud</button>
       </div>
-      <p class="note" style="margin-top:10px">I dati sono <b>sempre</b> salvati in locale su questo dispositivo, anche senza cloud. La connessione Firebase aggiunge la sincronizzazione online: se un controllo fallisce, l'app continua a funzionare in locale e ti mostra la correzione esatta.</p>
+      <p class="note" style="margin-top:10px">I dati sono <b>sempre</b> salvati in locale su questo dispositivo, anche senza cloud. La configurazione del progetto <b>gestionefamiglia-37740</b> è già inclusa: premi «⚡ Verifica e connetti». Se un controllo fallisce, l'app continua in locale e ti mostra la correzione esatta da copiare.</p>
       <p id="clStatus" style="font-size:12px;color:var(--muted);margin-top:8px"></p>
     </div>
     <div>
@@ -498,8 +497,19 @@ const openM=id=>{$(id).classList.add('open');const f=$(id).querySelector('input,
 const closeM=id=>$(id).classList.remove('open');
 const closeAllM=()=>$$('.modal.open').forEach(m=>m.classList.remove('open'));
 
+/* ═════════ CONFIG DEL PROGETTO (già inclusa) ═════════ */
+const DEFAULT_CFG={
+  apiKey:"AIzaSyCBpw9ZtccEzigwF_iewM6PBBY6L7Y8Kik",
+  authDomain:"gestionefamiglia-37740.firebaseapp.com",
+  projectId:"gestionefamiglia-37740",
+  storageBucket:"gestionefamiglia-37740.firebasestorage.app",
+  messagingSenderId:"504744338611",
+  appId:"1:504744338611:web:049ccac15a712d178bbcc6"
+};
+const DEFAULT_CFG_TEXT='const firebaseConfig = {\n  apiKey: "AIzaSyCBpw9ZtccEzigwF_iewM6PBBY6L7Y8Kik",\n  authDomain: "gestionefamiglia-37740.firebaseapp.com",\n  projectId: "gestionefamiglia-37740",\n  storageBucket: "gestionefamiglia-37740.firebasestorage.app",\n  messagingSenderId: "504744338611",\n  appId: "1:504744338611:web:049ccac15a712d178bbcc6"\n};';
+
 /* ═════════ STATO ═════════ */
-const LS='gf_data_v4';
+const LS='gf_data_v5';
 const now=new Date();
 let S={spese:[],movimenti:[],views:[],order:CONTI.map(c=>c.id),
   anno:now.getFullYear(),mese:now.getMonth()+1,periodo:'mese',annoFiltro:now.getFullYear(),
@@ -529,7 +539,7 @@ function seed(){
 function saveLocal(){S.lastSave=new Date().toISOString();
   try{localStorage.setItem(LS,JSON.stringify({spese:S.spese,movimenti:S.movimenti,views:S.views,order:S.order,theme:S.theme,density:S.density,lastSave:S.lastSave,cfg:cloud.cfg,src:cloud.src}));}catch(e){}
   $('#stSave').textContent='Salvato '+new Date(S.lastSave).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});}
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS));if(d&&Array.isArray(d.spese)){Object.assign(S,{spese:d.spese,movimenti:d.movimenti||[],views:d.views||[],order:d.order||S.order,theme:d.theme||'dark',density:d.density||'comodo',lastSave:d.lastSave});cloud.cfg=d.cfg||null;cloud.src=d.src||null;return true;}}catch(e){}return false;}
+function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||localStorage.getItem('gf_data_v4'));if(d&&Array.isArray(d.spese)){Object.assign(S,{spese:d.spese,movimenti:d.movimenti||[],views:d.views||[],order:d.order||S.order,theme:d.theme||'dark',density:d.density||'comodo',lastSave:d.lastSave});cloud.cfg=d.cfg||null;cloud.src=d.src||null;return true;}}catch(e){}return false;}
 function snapshot(){undoStack.push(JSON.stringify({spese:S.spese,movimenti:S.movimenti}));if(undoStack.length>30)undoStack.shift();}
 function undo(){const s=undoStack.pop();if(!s){toast('Niente da annullare','warn');return;}const d=JSON.parse(s);S.spese=d.spese;S.movimenti=d.movimenti;S.sel.clear();saveLocal();cloudReconcile();render();toast('Azione annullata');}
 function mutate(fn,msg){snapshot();fn();S.sel.clear();saveLocal();render();if(msg)toast(msg,null,{label:'Annulla',fn:undo});}
@@ -550,7 +560,7 @@ function parseConfigInput(raw){
     keys.forEach(k=>{const nxt=k.nextElementSibling;if(nxt&&nxt.tagName==='string')map[k.textContent]=nxt.textContent;});
     if(!map.API_KEY||!map.PROJECT_ID)throw new Error('Nel plist mancano API_KEY o PROJECT_ID.');
     cfg={apiKey:map.API_KEY,authDomain:map.PROJECT_ID+'.firebaseapp.com',projectId:map.PROJECT_ID,appId:map.GOOGLE_APP_ID||('1:0:ios:converted')};
-    warnings.push('Configurazione ricavata da GoogleService-Info.plist (app iOS). La chiave iOS può essere limitata al bundle dell\'app: se la lettura fallisce con «API key not valid», crea un\'app Web in console e usa la sua apiKey.');
+    warnings.push('Configurazione ricavata da GoogleService-Info.plist (app iOS). La chiave iOS può essere limitata al bundle: se la lettura fallisce con «API key not valid», crea un\'app Web in console e usa la sua apiKey.');
   }else{
     let body=t;
     const m=body.match(/\{[\s\S]*\}/);
@@ -607,13 +617,13 @@ function diagRender(){
   else if(diag.err){sum.classList.add('err');ring.textContent='✕';ti.textContent=diag.err+' problem'+(diag.err===1?'a':'i')+' da correggere';su.textContent='Apri «Come risolvere» sulle righe rosse: ogni voce contiene la correzione esatta e il link alla console. Nel frattempo l\'app resta in modalità Locale.';}
   else if(diag.warn){ring.textContent='!';ti.textContent='Tutto funziona · '+diag.warn+' avviso'+(diag.warn===1?'':'i');su.textContent='Nessun blocco: gli avvisi sono consigli di configurazione, non errori.';}
   else{sum.classList.add('ok');ring.textContent='✓';ti.textContent='Tutto OK · cloud pronto';su.textContent='Lettura, scrittura e collection verificate: i dati si sincronizzano e restano anche in locale.';}
-  const pid=(cloud.cfg&&cloud.cfg.projectId)||'';
-  $('#lnkConsole').href=pid?'https://console.firebase.google.com/project/'+pid+'/overview':'https://console.firebase.google.com/';
-  $('#lnkData').href=pid?'https://console.firebase.google.com/project/'+pid+'/firestore/data':'https://console.firebase.google.com/';
-  $('#lnkRules').href=pid?'https://console.firebase.google.com/project/'+pid+'/firestore/rules':'https://console.firebase.google.com/';
-  $('#lnkWebApp').href=pid?'https://console.firebase.google.com/project/'+pid+'/settings/general/web':'https://console.firebase.google.com/';
+  const pid=(cloud.cfg&&cloud.cfg.projectId)||DEFAULT_CFG.projectId;
+  $('#lnkConsole').href='https://console.firebase.google.com/project/'+pid+'/overview';
+  $('#lnkData').href='https://console.firebase.google.com/project/'+pid+'/firestore/data';
+  $('#lnkRules').href='https://console.firebase.google.com/project/'+pid+'/firestore/rules';
+  $('#lnkWebApp').href='https://console.firebase.google.com/project/'+pid+'/settings/general/web';
 }
-function rulesFix(extra){return{text:(extra||'')+'Apri Firestore → Regole, sostituisci il contenuto e pubblica. Per uso personale senza login usa il primo blocco; quando aggiungerai il login usa il secondo.',code:RULES_PERSONAL+'\n\n// ── alternativa con login ──\n'+RULES_AUTH,link:cloud.cfg?'https://console.firebase.google.com/project/'+cloud.cfg.projectId+'/firestore/rules':'https://console.firebase.google.com/'};}
+function rulesFix(extra){return{text:(extra||'')+'Apri Firestore → Regole, sostituisci il contenuto e pubblica. Per uso personale senza login usa il primo blocco; quando aggiungerai il login usa il secondo.',code:RULES_PERSONAL+'\n\n// ── alternativa con login ──\n'+RULES_AUTH,link:'https://console.firebase.google.com/project/'+((cloud.cfg&&cloud.cfg.projectId)||DEFAULT_CFG.projectId)+'/firestore/rules'};}
 async function ensureApp(cfg){
   const existing=firebase.apps.find(a=>a.name==='gf');
   if(existing){const o=existing.options;if(o.apiKey===cfg.apiKey&&o.projectId===cfg.projectId)return existing;await existing.delete();}
@@ -622,16 +632,13 @@ async function ensureApp(cfg){
 async function runDiagnostics(cfg,source,warnings){
   diagReset();cloud.cfg=cfg;cloud.src=source;
   const pid=cfg.projectId;
-  // 1 ambiente
   const proto=location.protocol;
   if(proto==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')diagSet('env','ok','Pagina servita via '+proto+'//'+location.hostname+': contesto adatto a Firestore.');
-  else if(proto==='file:')diagSet('env','warn','Aperta come file locale (file://). Firestore funziona, ma alcune reti/estensioni bloccano le richieste: per uso stabile pubblica su GitHub Pages.','');
+  else if(proto==='file:')diagSet('env','warn','Aperta come file locale (file://). Firestore funziona, ma alcune reti/estensioni bloccano le richieste: per uso stabile pubblica su GitHub Pages.');
   else diagSet('env','warn','Protocollo '+proto+': preferisci https (GitHub Pages).');
-  // 2 config
   let cfgMsg='projectId «'+pid+'» · apiKey '+cfg.apiKey.slice(0,8)+'… · appId '+(cfg.appId||'—')+' · origine: '+(source==='plist-ios'?'GoogleService-Info.plist (iOS)':source==='js-console'?'oggetto JS console':'JSON');
   if(warnings&&warnings.length)diagSet('cfg','warn',cfgMsg+' — '+warnings.join(' '),{text:'Se la chiave proviene dal plist iOS, crea un\'app Web: console → Impostazioni progetto → Le tue app → </> e copia il firebaseConfig dell\'app Web.',link:'https://console.firebase.google.com/project/'+pid+'/settings/general/web'});
   else diagSet('cfg','ok',cfgMsg);
-  // 3 sdk
   let db=null;
   try{
     diagSet('sdk','run','Caricamento SDK da gstatic.com…');
@@ -640,9 +647,8 @@ async function runDiagnostics(cfg,source,warnings){
       await withTimeout(loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'),15000,'Timeout rete SDK firestore');
     }
     diagSet('sdk','ok','SDK Firebase caricato (compat 10.12.2).');
-  }catch(e){diagSet('sdk','err','Impossibile caricare l\'SDK: '+e.message+'. Controlla connessione, blocchi广告/estensioni o firewall.',{text:'Verifica di essere online e che nessun blocco contenuti fermi gstatic.com. Riprova con «Verifica impostazioni».',link:'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'});
+  }catch(e){diagSet('sdk','err','Impossibile caricare l\'SDK: '+e.message+'. Controlla connessione, blocchi contenuti/estensioni o firewall.',{text:'Verifica di essere online e che nessun blocco contenuti fermi gstatic.com. Riprova con «Verifica impostazioni».',link:'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'});
     diag.steps.filter(s=>['init','read','write','cols'].includes(s.id)).forEach(s=>diagSet(s.id,'skip','Saltato: SDK non disponibile.'));diag.running=false;diagRender();return false;}
-  // 4 init
   try{
     diagSet('init','run','Inizializzazione app…');
     const app=await withTimeout(ensureApp(cfg),10000,'Timeout inizializzazione');
@@ -650,7 +656,6 @@ async function runDiagnostics(cfg,source,warnings){
     diagSet('init','ok','App «gf» inizializzata sul progetto '+pid+'.');
   }catch(e){diagSet('init','err','Inizializzazione fallita: '+e.message,{text:'Di solito apiKey/projectId non corrispondono allo stesso progetto. Ricopia il firebaseConfig completo dalla console (app Web).',link:'https://console.firebase.google.com/project/'+pid+'/settings/general/web'});
     diag.steps.filter(s=>['read','write','cols'].includes(s.id)).forEach(s=>diagSet(s.id,'skip','Saltato: inizializzazione fallita.'));diag.running=false;diagRender();return false;}
-  // 5 read
   try{
     diagSet('read','run','Lettura di prova su SpeseRicorrenti…');
     const snap=await withTimeout(db.collection('SpeseRicorrenti').limit(1).get(),15000,'Timeout lettura');
@@ -663,7 +668,6 @@ async function runDiagnostics(cfg,source,warnings){
     else diagSet('read','err','Lettura fallita: '+e.message,rulesFix(''));
     diag.steps.filter(s=>['write','cols'].includes(s.id)).forEach(s=>diagSet(s.id,'skip','Saltato: lettura non riuscita.'));diag.running=false;diagRender();return false;
   }
-  // 6 write
   const probeId='verifica-'+Date.now();
   try{
     diagSet('write','run','Scrittura di prova in _diagnostica…');
@@ -676,7 +680,6 @@ async function runDiagnostics(cfg,source,warnings){
     else diagSet('write','err','Scrittura fallita: '+e.message,rulesFix(''));
     diag.steps.filter(s=>['cols'].includes(s.id)).forEach(s=>diagSet(s.id,'skip','Saltato: scrittura non riuscita.'));diag.running=false;diagRender();return false;
   }
-  // 7 collections
   try{
     diagSet('cols','run','Conteggio collection…');
     const r=await withTimeout(db.collection('SpeseRicorrenti').get(),15000,'Timeout conteggio ricorrenti');
@@ -684,11 +687,9 @@ async function runDiagnostics(cfg,source,warnings){
     if(r.size===0&&u.size===0)diagSet('cols','warn','Collection presenti ma vuote: normale al primo avvio. Usa «⬆ Pubblica locali» per caricare i dati del dispositivo.');
     else diagSet('cols','ok','SpeseRicorrenti: '+r.size+' · MovimentiUnici: '+u.size+'. Nomi collection corretti.');
   }catch(e){diagSet('cols','warn','Conteggio non riuscito: '+e.message);}
-  // 8 local
   try{const k='gf_probe';localStorage.setItem(k,'1');localStorage.removeItem(k);
     diagSet('local','ok','localStorage disponibile: '+S.spese.length+' ricorrenti + '+S.movimenti.length+' una tantum salvati sul dispositivo'+(S.lastSave?' (ultimo: '+new Date(S.lastSave).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+')':'')+'.');
   }catch(e){diagSet('local','err','localStorage non disponibile (modalità privata?): i dati locali non persistono. Usa Export CSV come backup.',{text:'Esci dalla navigazione privata o consenti i dati del sito per questa origine.'});}
-  // 9 host
   if(/github\.io$/.test(location.hostname))diagSet('host','ok','Pubblicata su GitHub Pages ('+location.hostname+'): URL condivisibile e sempre aggiornata a ogni commit.');
   else if(proto==='file:')diagSet('host','warn','Non pubblicata: per usarla da iPhone/iPad carica i file su GitHub e attiva Settings → Pages (branch main, root).',{text:'Repo → Settings → Pages → Deploy from a branch → main → /(root) → Save. L\'URL sarà https://TUOUTENTE.github.io/GestioneFamiglia/',link:'https://github.com/'});
   else diagSet('host','ok','Origine corrente: '+location.hostname+'.');
@@ -1098,10 +1099,10 @@ function bind(){
     const to=c.dataset.col;const from=S.order.indexOf(dragCol),ti=S.order.indexOf(to);
     if(from>=0&&ti>=0&&from!==ti){S.order.splice(from,1);S.order.splice(ti,0,dragCol);saveLocal();render();toast('Colonne riordinate');}
     dragCol=null;$$('.col.dragover').forEach(x=>x.classList.remove('dragover'));});
-  // pannello Firebase
-  $('#cloudChip').onclick=()=>{$('#clCfg').value=cloud.cfg?JSON.stringify(cloud.cfg,null,2):'';if(cloud.src){$('#srcBadge').classList.remove('hide');$('#srcBadge').textContent=cloud.src==='plist-ios'?'plist iOS → convertito':cloud.src==='js-console'?'oggetto JS console':'JSON';}cloudUI();diagRender();openM('#mCloud');};
+  $('#cloudChip').onclick=()=>{$('#clCfg').value=cloud.cfg?JSON.stringify(cloud.cfg,null,2):DEFAULT_CFG_TEXT;if(cloud.src){$('#srcBadge').classList.remove('hide');$('#srcBadge').textContent=cloud.src==='plist-ios'?'plist iOS → convertito':cloud.src==='js-console'?'oggetto JS console':'JSON';}cloudUI();diagRender();openM('#mCloud');};
   $('#clConnect').onclick=()=>cloudConnectRaw($('#clCfg').value,true);
   $('#clVerify').onclick=()=>cloudConnectRaw($('#clCfg').value,false);
+  $('#clDefault').onclick=()=>{$('#clCfg').value=DEFAULT_CFG_TEXT;$('#srcBadge').classList.remove('hide');$('#srcBadge').textContent='config progetto';toast('Configurazione del progetto reinserita');};
   $('#clModel').onclick=()=>{$('#clCfg').value=CFG_MODEL;$('#srcBadge').classList.add('hide');toast('Modello inserito: sostituisci i valori con quelli della console');};
   $('#clDisconnect').onclick=()=>{cloudDisconnect();};
   $('#clPush').onclick=()=>{if(!cloud.on){toast('Prima connetti (Verifica e connetti)','warn');return;}cloudReconcile();toast('Dati locali pubblicati sul cloud');};
@@ -1110,7 +1111,7 @@ function bind(){
     mutate(()=>{S.spese=r.docs.map(d=>Object.assign({mesiEsclusi:[]},d.data(),{id:d.id}));S.movimenti=u.docs.map(d=>Object.assign({},d.data(),{id:d.id}));},'Dati cloud scaricati');};
   $('#dCopyReport').onclick=()=>{
     const lines=['GestioneFamiglia · report verifica Firebase · '+new Date().toLocaleString('it-IT'),
-      'Origine pagina: '+location.href,'Progetto: '+(cloud.cfg?cloud.cfg.projectId:'—'),'Esito: '+(diag.err?diag.err+' errori':diag.warn?diag.warn+' avvisi':'OK'),'',
+      'Origine pagina: '+location.href,'Progetto: '+(cloud.cfg?cloud.cfg.projectId:DEFAULT_CFG.projectId),'Esito: '+(diag.err?diag.err+' errori':diag.warn?diag.warn+' avvisi':'OK'),'',
       ...diag.steps.map((s,i)=>pad(i+1)+' ['+s.state.toUpperCase()+'] '+s.label+(s.msg?' — '+s.msg:''))];
     copyText(lines.join('\n'));};
   $$('[data-close]').forEach(b=>b.onclick=()=>{b.closest('.modal').classList.remove('open');});
@@ -1151,9 +1152,11 @@ function bulkDelete(){
   initSelects();
   const had=loadLocal();
   if(!had){seed();saveLocal();}
+  if(!cloud.cfg){cloud.cfg=DEFAULT_CFG;cloud.src='js-console';saveLocal();}
   document.documentElement.dataset.theme=S.theme;$('#btnTheme').textContent=S.theme==='dark'?'🌙':'☀️';
+  $('#clCfg').value=DEFAULT_CFG_TEXT;
   bind();syncControls();render();cloudUI();diagRender();
-  if(cloud.cfg){cloudConnectRaw(JSON.stringify(cloud.cfg),true).catch(()=>cloudUI());}
+  cloudConnectRaw(DEFAULT_CFG_TEXT,true).catch(()=>cloudUI());
 })();
 </script>
 </body>
