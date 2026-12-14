@@ -1,97 +1,46 @@
- # GestioneFamiglia — web app (metodo beauty / tennis / cucina)
+ # GestioneFamiglia — web app (GitHub browser → Pages → Firebase)
 
-Percorso unico: **GitHub da browser → GitHub Pages → Firebase da browser**.
 Niente Xcode, niente app da scaricare. Xcode solo per un futuro progetto Apple Watch dedicato.
 
-## Aggiornamento che risolve «non riesco a connettermi»
+## Novità di questa versione
 
-Il vecchio pannello accettava solo JSON puro: incollando `const firebaseConfig = { … };`
- compariva «Unexpected token 'c' … is not valid JSON».
-Questo index.html accetta invece **tre formati** e li riconosce da solo:
-1. oggetto JS della console (`const firebaseConfig = { apiKey: "…", … };`) ← il tuo caso
-2. JSON puro (`{ "apiKey": "…", … }`)
-3. GoogleService-Info.plist (file iOS): convertito automaticamente
+1. **Dettaglio con doppio clic sulla voce** (nome/riga), mai sulla casellina: la casellina serve solo alla selezione multipla. Su iPhone/iPad un tap sulla voce apre il dettaglio.
+2. **Ricorrenti con importo variabile per mese** (es. Carta di Credito il 15 di ogni mese):
+   - doppio clic sulla voce → nel dettaglio trovi «Importo di <mese>»: scrivi l'importo reale e premi «Salva importo mese»;
+   - oppure in fase di creazione/modifica: sezione «Importi variabili per mese» (mese + importo + ＋);
+   - i mesi senza override usano l'importo base; il tag «var» sulla riga segnala la presenza di override;
+   - totali, grafico 6 mesi, export CSV (colonna `ImportiMensili` e `Totale` ricalcolato) e import CSV gestiscono gli override; formato colonna: `2026-12:-356,80|2027-01:-298,40`.
+3. **Privacy / login (Firebase Auth)**: pannello «🔓 Privacy» in alto.
+   - Passo 1: console → Authentication → Sign-in method → Email/Password → Attiva.
+   - Passo 2: nel pannello crea il tuo account e accedi (l'accesso resta memorizzato sul dispositivo).
+   - Passo 3: «Copia regole solo-mio-UID» e pubblicale in Firestore → Regole: da quel momento legge e scrive solo il tuo UID.
+   - Opzione «Blocca l'app finché non accedo»: sfoca i dati e chiede il login su questo dispositivo.
+   - Finché il login non è attivo, chiunque conosca l'URL può leggere i dati: per dati sensibili completa i 3 passi.
+4. **Salvataggio garantito**: ogni modifica va in locale + coda di sincronizzazione cloud (retry automatico al ritorno della rete) + backup automatico (ultimi 5, ripristinabili/esportabili da «Stato dati»).
 
-In più la configurazione del progetto **gestionefamiglia-37740** è già inclusa nel file:
-all'apertura l'app verifica e connette da sola. Il pulsante «↺ Config progetto» la reinserisce.
+## Uso quotidiano
 
-### Sostituisci il file su GitHub (2 minuti, solo browser)
-1. Repo → `index.html` → icona matita
-2. Seleziona tutto il vecchio contenuto e cancellalo
-3. Incolla il nuovo `index.html` completo → **Commit changes**
-4. Ricarica l'URL Pages con Ctrl/Cmd+Shift+R (forza il refresh della cache)
-5. Il chip in alto deve diventare **Cloud ✓**; se resta **Cloud ⚠** apri il pannello:
-   le righe rosse mostrano «Come risolvere» con testo da copiare e link diretto.
+- Nuovo: «＋ Nuovo» (frequenza mensile/trimestrale/annuale/una tantum; giorno 31 = ultimo del mese).
+- Carta di Credito: creala una volta con importo base; ogni mese doppio clic sulla scadenza del 15 e imposta l'importo reale.
+- Modifica/elimina/duplica: dal dettaglio o dalla toolbar con voce selezionata.
+- Elimina ricorrente: scelta «Solo questa scadenza» / «Tutte le ricorrenze».
+- Filtri, viste salvate, ordinamento, densità, tema giorno/notte, colonne trascinabili, selezione multipla con export/eliminazione di gruppo.
+- Import/Export CSV con righe #Periodo/#Conti/#Tipi/#Generato e colonne NumeroMovimenti/Totale/ImportiMensili; parser tollerante (virgolette Excel, `;` o `,`, date gg/mm/aaaa · gg/mm/aa · aaaa-mm-gg).
+- «Stato dati»: pubblicazione locale→cloud, download cloud→locale, sincronizzazione coda, rimozione demo, backup.
+- «Ripristina reali»: reinserisce in un colpo Mutuo, Telefono, Stipendio, Giroconto, Assegno Unico, Carta di Credito (salta i duplicati).
 
-## Riepilogo impostazioni da verificare (checklist di tranquillità)
+## Pubblicazione e manutenzione (solo browser)
 
-| # | Impostazione | Dove si verifica | Valore atteso |
-|---|---|---|---|
-| 1 | Repo con i 4 file aggiornati | github.com → repo → Code | index.html nuovo, manifest.json, icon.svg, README.md |
-| 2 | Pages attivo | repo → Settings → Pages | Branch main, /(root), URL verde |
-| 3 | Progetto Firebase | console.firebase.google.com | gestionefamiglia-37740 |
-| 4 | Database Firestore creato | console → Firestore | NON deve apparire «Crea database» |
-| 5 | Regione | Firestore → impostazioni | eur3 (Europa) |
-| 6 | Regole | Firestore → Regole | test mode attiva o regole pubblicate (sotto) |
-| 7 | App Web registrata | Impostazioni progetto → Le tue app | icona </> presente |
-| 8 | firebaseConfig | stessa pagina | coincide con quella inclusa nell'app |
-| 9 | Verifica interna | app → pannello Firebase | 9 righe verdi (o avvisi gialli spiegati) |
-| 10 | Collection | verifica riga 07 / console → Data | SpeseRicorrenti, MovimentiUnici |
-| 11 | Salvataggio locale | verifica riga 08 | localStorage OK + conteggio voci |
-| 12 | Backup | app → Export | CSV con righe #Periodo/#Conti/#Tipi |
-
-Se la riga 06 è rossa («permission-denied»): la modalità test scade dopo 30 giorni.
-Pubblica queste regole (Firestore → Regole → Pubblica):
-
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if true;
-    }
-  }
-}
-
-Con login futuro: sostituisci `if true` con `if request.auth != null`.
-
-Se la riga 05 è rossa con «API key not valid»: chiave limitata (tipico iOS).
-Crea un'app Web (Impostazioni progetto → </>) e usa la sua apiKey, oppure rimuovi
-le restrizioni in Google Cloud → Credenziali.
-
-## Setup da zero (se riparti)
-
-### GitHub (5 min)
-1. github.com/new → `GestioneFamiglia` → Private → Create
-2. «uploading an existing file» → trascina i 4 file → Commit
-3. Settings → Pages → Deploy from a branch → main → /(root) → Save
-4. iPhone: Safari → URL → Condividi → Aggiungi a Home
-   (Pages su repo privato richiede Pro; in alternativa repo Public: nessuna chiave segreta nel codice)
-
-### Firebase (10 min)
-1. console.firebase.google.com → progetto gestionefamiglia-37740
-2. Firestore → Crea database → Modalità di test → eur3 → Attiva
-3. Impostazioni progetto → Le tue app → </> → registra → copia firebaseConfig
-4. App → chip in alto → incolla (qualsiasi formato) → «⚡ Verifica e connetti»
-5. «⬆ Pubblica locali» per portare sul cloud i dati del dispositivo
-6. Console → Firestore → Data: SpeseRicorrenti e MovimentiUnici
-
-### Lavoro quotidiano
-- Codice: matita su github.com → Commit → Pages si aggiorna
-- Dati: Firebase + copia locale + Export CSV: riscrivere il codice non li tocca
+1. Repo GitHub → `index.html` → matita → sostituisci tutto con questo file → Commit.
+2. Settings → Pages → Deploy from a branch → main → /(root) → Save.
+3. Ricarica l'URL con Ctrl/Cmd+Shift+R.
+4. Firebase: progetto gestionefamiglia-37740, Firestore eur3; configurazione già inclusa nell'app.
+   Se nel pannello Firebase vedi «TUO-PROGETTO», premi «↺ Config progetto» prima di verificare.
+5. Regole: uso personale senza login = `allow read, write: if true;`; con login = regole solo-mio-UID dal pannello Privacy.
 
 ## Garanzia dati
-- Salvataggio locale automatico a ogni modifica
-- Sync in tempo reale quando connesso; fallback locale se un controllo fallisce
-- Annulla (⌘/Ctrl+Z o toast) dopo ogni eliminazione/import
-- Import robusto: virgolette Excel, `;` o `,`, date gg/mm/aaaa · gg/mm/aa · aaaa-mm-gg
-- Elimina ricorrente: «Solo questa scadenza» / «Tutte le ricorrenze»
-- Date come testo AAAA-MM-GG: nessun problema di Timestamp
 
-## Funzioni incluse
-Mese/anno + Oggi · filtri live con suggerimenti · viste salvate · ordinamento · densità ·
-tema giorno/notte · totali 4 conti · andamento 6 mesi · colonne drag-reorder · selezione
-multipla + bulk export/elimina · dettaglio (doppio click / tap) · nuovo/modifica ·
-inserimento multiplo · mensile/trimestrale/annuale/una tantum · giorno 31 = ultimo del mese ·
-trasferimenti →/← con persona · export CSV configurabile (NumeroMovimenti, Totale, righe #) ·
-Template ed Esempio · tooltip su tutti i comandi · scrollbar in palette · layout Mac/iPhone/iPad ·
-pannello Firebase con parser multi-formato, verifica in 9 passi e correzioni copy-paste.
+- Doppio clic = dettaglio; casellina = sola selezione.
+- Override mensili persistiti nel documento cloud e nei backup locali.
+- Annulla (⌘/Ctrl+Z o toast) dopo ogni eliminazione/import/ripristino.
+- Date come testo AAAA-MM-GG: nessun problema di Timestamp/decodifica.
