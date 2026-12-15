@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="it" data-theme="dark">
 <head>
 <meta charset="UTF-8">
@@ -15,23 +15,23 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
---bg:#0a0f1c; --bg2:#0d1524; --surface:#111c30; --surface2:#16253f; --overlay:#0a0f1ce6;
---line:#22344f; --line2:#2e4468; --ink:#eaf2ff; --muted:#8ea3c2; --faint:#5f7396;
---blue:#2f7bff; --green:#00a878; --cyan:#3ec3ff; --magenta:#ff3db8; --amber:#ffb020;
---ok:#3ddc84; --bad:#ff5d5d; --info:#59a8ff; --gray:#9aa7bd; --lime:#a3e635; --violet:#8b5cf6;
---pendbg:#3a2c07; --pendline:#8a6a10;
---mod-date:#4a9eff; --mod-amount-out:#ff6b6b; --mod-amount-in:#51cf66;
---r:14px; --shadow:0 18px 50px -20px #000c;
---disp:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --bg:#0a0f1c; --bg2:#0d1524; --surface:#111c30; --surface2:#16253f; --overlay:#0a0f1ce6;
+  --line:#22344f; --line2:#2e4468; --ink:#eaf2ff; --muted:#8ea3c2; --faint:#5f7396;
+  --blue:#2f7bff; --green:#00a878; --cyan:#3ec3ff; --magenta:#ff3db8; --amber:#ffb020;
+  --ok:#3ddc84; --bad:#ff5d5d; --info:#59a8ff; --gray:#9aa7bd; --lime:#a3e635; --violet:#8b5cf6;
+  --pendbg:#3a2c07; --pendline:#8a6a10;
+  --mod-date:#4a9eff; --mod-amount-out:#ff6b6b; --mod-amount-in:#51cf66;
+  --r:14px; --shadow:0 18px 50px -20px #000c;
+  --disp:"Space Grotesk",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
 }
 [data-theme="light"]{
---bg:#f3eee4; --bg2:#ece5d6; --surface:#fffdf7; --surface2:#f6f0e2; --overlay:#f3eee4e6;
---line:#ddd3bf; --line2:#c9bda3; --ink:#1b2434; --muted:#5b6a83; --faint:#8b96a9;
---blue:#155fe0; --green:#00795a; --cyan:#0d8fc4; --magenta:#c4008f; --amber:#c07c00;
---ok:#0c8f4e; --bad:#d32f2f; --info:#1668c7; --gray:#5f6b7d; --lime:#5f9e00; --violet:#6d3fd4;
---pendbg:#fff3c4; --pendline:#d9a400;
---mod-date:#2563eb; --mod-amount-out:#dc2626; --mod-amount-in:#16a34a;
---shadow:0 18px 40px -24px #0006;
+  --bg:#f3eee4; --bg2:#ece5d6; --surface:#fffdf7; --surface2:#f6f0e2; --overlay:#f3eee4e6;
+  --line:#ddd3bf; --line2:#c9bda3; --ink:#1b2434; --muted:#5b6a83; --faint:#8b96a9;
+  --blue:#155fe0; --green:#00795a; --cyan:#0d8fc4; --magenta:#c4008f; --amber:#c07c00;
+  --ok:#0c8f4e; --bad:#d32f2f; --info:#1668c7; --gray:#5f6b7d; --lime:#5f9e00; --violet:#6d3fd4;
+  --pendbg:#fff3c4; --pendline:#d9a400;
+  --mod-date:#2563eb; --mod-amount-out:#dc2626; --mod-amount-in:#16a34a;
+  --shadow:0 18px 40px -24px #0006;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -44,15 +44,15 @@ body{font-family:var(--body);background:var(--bg);color:var(--ink);min-height:10
 ::-webkit-scrollbar-thumb:hover{background:var(--blue)}
 :focus-visible{outline:2px solid var(--info);outline-offset:2px;border-radius:6px}
 .bg-aurora{position:fixed;inset:-20%;z-index:-2;pointer-events:none;
-background:
-radial-gradient(38% 30% at 12% 8%, rgba(47,123,255,.16), transparent 70%),
-radial-gradient(34% 28% at 88% 12%, rgba(0,168,120,.14), transparent 70%),
-radial-gradient(30% 26% at 70% 90%, rgba(255,61,184,.10), transparent 70%),
-radial-gradient(26% 22% at 20% 80%, rgba(255,176,32,.08), transparent 70%);
-animation:drift 26s ease-in-out infinite alternate}
+  background:
+   radial-gradient(38% 30% at 12% 8%, rgba(47,123,255,.16), transparent 70%),
+   radial-gradient(34% 28% at 88% 12%, rgba(0,168,120,.14), transparent 70%),
+   radial-gradient(30% 26% at 70% 90%, rgba(255,61,184,.10), transparent 70%),
+   radial-gradient(26% 22% at 20% 80%, rgba(255,176,32,.08), transparent 70%);
+  animation:drift 26s ease-in-out infinite alternate}
 @keyframes drift{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
 .bg-grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
-background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 header.app{position:sticky;top:0;z-index:40;background:var(--overlay);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .topbar{display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;margin-right:6px}
@@ -274,393 +274,416 @@ a.btn:hover{border-color:var(--blue)}
 .rrow small{display:block;color:var(--muted);font-size:10.5px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:980px){
-.totals{grid-template-columns:1fr 1fr}
-.board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
-.col{flex:0 0 82%;scroll-snap-align:start}
-.collist{max-height:52vh}
-#analysis.floating{position:static;width:auto;max-height:none}
-.an-tiles{grid-template-columns:repeat(2,1fr)}
-.bar-row{grid-template-columns:96px 1fr 84px}
-.drawer{top:auto;left:0;right:0;width:100%;max-height:86vh;border-left:0;border-top:1px solid var(--line2);border-radius:18px 18px 0 0;transform:translateY(105%)}
-.drawer.open{transform:none}
-.fgrid{grid-template-columns:1fr}
-.frow{grid-template-columns:1fr 96px 34px}
-.frow .fopt{grid-column:1/-1}
-.diag{grid-template-columns:1fr}
-.dlist{max-height:38vh}
-.brand small{display:none}
+  .totals{grid-template-columns:1fr 1fr}
+  .board{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+  .col{flex:0 0 82%;scroll-snap-align:start}
+  .collist{max-height:52vh}
+  #analysis.floating{position:static;width:auto;max-height:none}
+  .an-tiles{grid-template-columns:repeat(2,1fr)}
+  .bar-row{grid-template-columns:96px 1fr 84px}
+  .drawer{top:auto;left:0;right:0;width:100%;max-height:86vh;border-left:0;border-top:1px solid var(--line2);border-radius:18px 18px 0 0;transform:translateY(105%)}
+  .drawer.open{transform:none}
+  .fgrid{grid-template-columns:1fr}
+  .frow{grid-template-columns:1fr 96px 34px}
+  .frow .fopt{grid-column:1/-1}
+  .diag{grid-template-columns:1fr}
+  .dlist{max-height:38vh}
+  .brand small{display:none}
 }
 @media (max-width:560px){
-.topbar{padding:8px 10px}.controls,.toolbar{padding-left:10px;padding-right:10px}
-main{padding:10px 10px 96px}.banner{margin:8px 10px 0}
-.col{flex-basis:88%}
-.toolbar button span.t{display:none}
-.toolbar button{padding:7px 9px}
-.modal{padding:0;align-items:flex-end}
-.mcard{width:100%;max-height:92vh;border-radius:20px 20px 0 0;margin:0}
+  .topbar{padding:8px 10px}.controls,.toolbar{padding-left:10px;padding-right:10px}
+  main{padding:10px 10px 96px}.banner{margin:8px 10px 0}
+  .col{flex-basis:88%}
+  .toolbar button span.t{display:none}
+  .toolbar button{padding:7px 9px}
+  .modal{padding:0;align-items:flex-end}
+  .mcard{width:100%;max-height:92vh;border-radius:20px 20px 0 0;margin:0}
 }
 </style>
 </head>
 <body class="locked">
 <div class="bg-aurora"></div><div class="bg-grain"></div>
+
 <div class="veil" id="veil" role="dialog" aria-modal="true" aria-label="Accesso protetto">
-<div class="veil-card">
-<div class="vbrand">
-<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#00a878"/></linearGradient></defs><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#vg)"/><path d="M40 22a12 12 0 1 0 0 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 29h18M18 36h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="45" r="5" fill="#ff3db8"/></svg>
-<div><h2>Area protetta</h2><div class="sub" id="vSub">GestioneFamiglia · accedi per vedere i tuoi dati</div></div>
+  <div class="veil-card">
+    <div class="vbrand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#00a878"/></linearGradient></defs><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#vg)"/><path d="M40 22a12 12 0 1 0 0 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 29h18M18 36h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="45" r="5" fill="#ff3db8"/></svg>
+      <div><h2>Area protetta</h2><div class="sub" id="vSub">GestioneFamiglia · accedi per vedere i tuoi dati</div></div>
+    </div>
+    <span class="veil-state" id="vState"><span class="d"></span> SESSIONE BLOCCATA · NESSUN DATO CARICATO</span>
+    <div class="field"><label>Email</label><input type="email" id="vEmail" autocomplete="username" placeholder="tu@esempio.it"></div>
+    <div class="field"><label>Password</label><input type="password" id="vPass" autocomplete="current-password" placeholder="min 6 caratteri"></div>
+    <div class="vrow">
+      <button class="primary" id="vLogin">🔐 Accedi</button>
+      <button id="vRegister">✚ Crea account</button>
+      <button class="ghost hide" id="vRetry">↻ Riprova connessione</button>
+    </div>
+    <p class="verr" id="vErr"></p>
+    <p class="vnote">Il blocco vale per <b>ogni nuova sessione del browser</b>: chiudendo browser o scheda, al riaprire torna questa schermata e i dati non vengono letti. Una volta entrato, «🔒 Blocca» in alto richiude subito. Prima volta? Console → Authentication → Sign-in method → Email/Password → Attiva; poi Settings → Authorized domains → aggiungi il tuo dominio github.io. <a class="btn" id="vLinkProvider" target="_blank" rel="noopener" href="https://console.firebase.google.com/" style="margin-top:6px">↗ Apri Authentication</a></p>
+  </div>
 </div>
-<span class="veil-state" id="vState"><span class="d"></span> SESSIONE BLOCCATA · NESSUN DATO CARICATO</span>
-<div class="field"><label>Email</label><input type="email" id="vEmail" autocomplete="username" placeholder="tu@esempio.it"></div>
-<div class="field"><label>Password</label><input type="password" id="vPass" autocomplete="current-password" placeholder="min 6 caratteri"></div>
-<div class="vrow">
-<button class="primary" id="vLogin">🔐 Accedi</button>
-<button id="vRegister">✚ Crea account</button>
-<button class="ghost hide" id="vRetry">↻ Riprova connessione</button>
-</div>
-<p class="verr" id="vErr"></p>
-<p class="vnote">Il blocco vale per <b>ogni nuova sessione del browser</b>: chiudendo browser o scheda, al riaprire torna questa schermata e i dati non vengono letti. Una volta entrato, «🔒 Blocca» in alto richiude subito. Prima volta? Console → Authentication → Sign-in method → Email/Password → Attiva; poi Settings → Authorized domains → aggiungi il tuo dominio github.io. <a class="btn" id="vLinkProvider" target="_blank" rel="noopener" href="https://console.firebase.google.com/" style="margin-top:6px">↗ Apri Authentication</a></p>
-</div>
-</div>
+
 <header class="app">
-<div class="topbar">
-<div class="brand">
-<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#00a878"/></linearGradient></defs><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#lg)"/><path d="M40 22a12 12 0 1 0 0 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 29h18M18 36h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="45" r="5" fill="#ff3db8"/></svg>
-<div><h1>GestioneFamiglia</h1><small>Registro spese · 4 conti</small></div>
-</div>
-<div class="nav" role="group" aria-label="Navigazione periodo">
-<button class="icon" id="btnPrevM" title="Mese precedente">‹</button>
-<select id="meseSel" title="Seleziona il mese di riferimento" aria-label="Mese"></select>
-<button class="icon" id="btnNextM" title="Mese successivo">›</button>
-<span class="sep"></span>
-<button class="icon" id="btnPrevA" title="Anno precedente">‹</button>
-<select id="annoSel" title="Seleziona l'anno di riferimento" aria-label="Anno"></select>
-<button class="icon" id="btnNextA" title="Anno successivo">›</button>
-</div>
-<button id="btnOggi" title="Torna al mese corrente e azzera i filtri">📅 <span class="t">Oggi</span></button>
-<span style="flex:1"></span>
-<button class="chip" id="btnLock" title="Blocca subito l'app: torna la schermata di accesso e i dati vengono nascosti">🔒 <span class="t">Blocca</span></button>
-<button class="chip" id="authChip" title="Account e protezione dei dati">👤 <span id="authTxt">Account</span></button>
-<button class="chip" id="cloudChip" title="Stato salvataggio e verifica impostazioni Firebase"><span class="dot loc" id="cloudDot"></span><span id="cloudTxt">Locale</span></button>
-<button class="icon" id="btnTheme" title="Cambia tema giorno/notte">🌙</button>
-</div>
-<div class="controls">
-<div class="search">
-<span class="mag">⌕</span>
-<input type="text" id="q" placeholder="Cerca per nome…" autocomplete="off" title="Cerca per nome: se il testo coincide con un nome esistente il filtro è esatto" aria-label="Cerca">
-<div class="sug" id="qSug"></div>
-</div>
-<span class="lbl">Tipo</span>
-<select id="tipoSel" title="Filtra per tipo di movimento">
-<option value="tutti">Tutti</option><option value="entrata">Entrate</option><option value="uscita">Uscite</option><option value="trasferimento">Trasferimenti</option>
-</select>
-<span class="lbl">Conto</span>
-<select id="contoSel" title="Filtra per conto specifico"><option value="tutti">Tutti</option></select>
-<span class="lbl">Periodo</span>
-<select id="periodoSel" title="Seleziona il periodo da visualizzare">
-<option value="mese">Questo mese</option><option value="3mesi">3 mesi</option><option value="6mesi">6 mesi</option><option value="anno">Anno</option><option value="custom">Personalizzato</option>
-</select>
-<select id="annoFiltroSel" class="hide" title="Seleziona l'anno da visualizzare" aria-label="Anno filtro"></select>
-<input type="date" id="daInp" class="hide" title="Data inizio periodo" aria-label="Data inizio">
-<input type="date" id="aInp" class="hide" title="Data fine periodo" aria-label="Data fine">
-<span class="lbl">Ordina</span>
-<select id="sortSel" title="Ordinamento delle righe">
-<option value="data-asc">Data ↑</option><option value="data-desc">Data ↓</option>
-<option value="imp-desc">Importo ↓</option><option value="imp-asc">Importo ↑</option><option value="nome">Nome A–Z</option>
-</select>
-<button class="icon" id="btnDensity" title="Densità righe: comodo/compatto">≡</button>
-<button id="btnReset" title="Cancella tutti i filtri attivi">✕ <span class="t">Reset</span></button>
-</div>
-<div class="toolbar">
-<button class="primary" id="btnNew" title="Aggiungi una nuova spesa o movimento">＋ <span class="t">Nuovo</span></button>
-<button class="warn" id="btnPending" title="Mostra solo le scadenze con importo 0, da aggiornare con il dato reale">⚠ <span class="t">Da aggiornare</span> <b id="pendCount">0</b></button>
-<button id="btnSelAll" class="hide" title="Seleziona tutte le righe filtrate visibili">☑ <span class="t">Seleziona tutti</span> <b id="selAllCount">0</b></button>
-<button id="btnUndo" disabled title="Nessuna operazione da annullare">↩ <span class="t">Annulla</span></button>
-<button id="btnImport" title="Importa spese da un file CSV">⬇ <span class="t">Import</span></button>
-<input type="file" id="fileImport" accept=".csv,.txt,text/csv" class="hide">
-<button id="btnExport" title="Esporta i dati filtrati in un file CSV">⬆ <span class="t">Export</span></button>
-<button id="btnTemplate" title="Scarica il template CSV da compilare">▤ <span class="t">Template</span></button>
-<button id="btnEsempio" title="Scarica un CSV di esempio già compilato">▦ <span class="t">Esempio</span></button>
-<button id="btnSync" title="Stato dati: cloud, locale, coda e backup">☁⇄ <span class="t">Stato dati</span></button>
-<span class="grow"></span>
-<span id="bulkBar"><b id="bulkCount">0</b> selez.
-<button id="btnBulkAssign" title="Assegna Categoria, Metodo e Fonte a tutte le voci selezionate">⚙ Assegna</button>
-<button id="btnBulkExp" title="Esporta le voci selezionate">⬆ Export</button>
-<button class="danger" id="btnBulkDel" title="Elimina le voci selezionate">🗑 Elimina</button>
-<button class="ghost" id="btnBulkClear" title="Annulla selezione (Esc)">✕</button>
-</span>
-<button id="btnDup" disabled title="Duplica la voce selezionata">⧉</button>
-</div>
+  <div class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff"/><stop offset="1" stop-color="#00a878"/></linearGradient></defs><rect x="4" y="4" width="56" height="56" rx="16" fill="url(#lg)"/><path d="M40 22a12 12 0 1 0 0 20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M18 29h18M18 36h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="47" cy="45" r="5" fill="#ff3db8"/></svg>
+      <div><h1>GestioneFamiglia</h1><small>Registro spese · 4 conti</small></div>
+    </div>
+    <div class="nav" role="group" aria-label="Navigazione periodo">
+      <button class="icon" id="btnPrevM" title="Mese precedente">‹</button>
+      <select id="meseSel" title="Seleziona il mese di riferimento" aria-label="Mese"></select>
+      <button class="icon" id="btnNextM" title="Mese successivo">›</button>
+      <span class="sep"></span>
+      <button class="icon" id="btnPrevA" title="Anno precedente">‹</button>
+      <select id="annoSel" title="Seleziona l'anno di riferimento" aria-label="Anno"></select>
+      <button class="icon" id="btnNextA" title="Anno successivo">›</button>
+    </div>
+    <button id="btnOggi" title="Torna al mese corrente e azzera i filtri">📅 <span class="t">Oggi</span></button>
+    <span style="flex:1"></span>
+    <button class="chip" id="btnLock" title="Blocca subito l'app: torna la schermata di accesso e i dati vengono nascosti">🔒 <span class="t">Blocca</span></button>
+    <button class="chip" id="authChip" title="Account e protezione dei dati">👤 <span id="authTxt">Account</span></button>
+    <button class="chip" id="cloudChip" title="Stato salvataggio e verifica impostazioni Firebase"><span class="dot loc" id="cloudDot"></span><span id="cloudTxt">Locale</span></button>
+    <button class="icon" id="btnTheme" title="Cambia tema giorno/notte">🌙</button>
+  </div>
+
+  <div class="controls">
+    <div class="search">
+      <span class="mag">⌕</span>
+      <input type="text" id="q" placeholder="Cerca per nome…" autocomplete="off" title="Cerca per nome: se il testo coincide con un nome esistente il filtro è esatto" aria-label="Cerca">
+      <div class="sug" id="qSug"></div>
+    </div>
+    <span class="lbl">Tipo</span>
+    <select id="tipoSel" title="Filtra per tipo di movimento">
+      <option value="tutti">Tutti</option><option value="entrata">Entrate</option><option value="uscita">Uscite</option><option value="trasferimento">Trasferimenti</option>
+    </select>
+    <span class="lbl">Conto</span>
+    <select id="contoSel" title="Filtra per conto specifico"><option value="tutti">Tutti</option></select>
+    <span class="lbl">Periodo</span>
+    <select id="periodoSel" title="Seleziona il periodo da visualizzare">
+      <option value="mese">Questo mese</option><option value="3mesi">3 mesi</option><option value="6mesi">6 mesi</option><option value="anno">Anno</option><option value="custom">Personalizzato</option>
+    </select>
+    <select id="annoFiltroSel" class="hide" title="Seleziona l'anno da visualizzare" aria-label="Anno filtro"></select>
+    <input type="date" id="daInp" class="hide" title="Data inizio periodo" aria-label="Data inizio">
+    <input type="date" id="aInp" class="hide" title="Data fine periodo" aria-label="Data fine">
+    <span class="lbl">Ordina</span>
+    <select id="sortSel" title="Ordinamento delle righe">
+      <option value="data-asc">Data ↑</option><option value="data-desc">Data ↓</option>
+      <option value="imp-desc">Importo ↓</option><option value="imp-asc">Importo ↑</option><option value="nome">Nome A–Z</option>
+    </select>
+    <button class="icon" id="btnDensity" title="Densità righe: comodo/compatto">≡</button>
+    <button id="btnReset" title="Cancella tutti i filtri attivi">✕ <span class="t">Reset</span></button>
+  </div>
+
+  <div class="toolbar">
+    <button class="primary" id="btnNew" title="Aggiungi una nuova spesa o movimento">＋ <span class="t">Nuovo</span></button>
+    <button class="warn" id="btnPending" title="Mostra solo le scadenze con importo 0, da aggiornare con il dato reale">⚠ <span class="t">Da aggiornare</span> <b id="pendCount">0</b></button>
+    <button id="btnSelAll" class="hide" title="Seleziona tutte le righe filtrate visibili">☑ <span class="t">Seleziona tutti</span> <b id="selAllCount">0</b></button>
+    <button id="btnUndo" disabled title="Nessuna operazione da annullare">↩ <span class="t">Annulla</span></button>
+    <button id="btnImport" title="Importa spese da un file CSV">⬇ <span class="t">Import</span></button>
+    <input type="file" id="fileImport" accept=".csv,.txt,text/csv" class="hide">
+    <button id="btnExport" title="Esporta i dati filtrati in un file CSV">⬆ <span class="t">Export</span></button>
+    <button id="btnTemplate" title="Scarica il template CSV da compilare">▤ <span class="t">Template</span></button>
+    <button id="btnEsempio" title="Scarica un CSV di esempio già compilato">▦ <span class="t">Esempio</span></button>
+    <button id="btnSync" title="Stato dati: cloud, locale, coda e backup">☁⇄ <span class="t">Stato dati</span></button>
+    <span class="grow"></span>
+    <span id="bulkBar"><b id="bulkCount">0</b> selez.
+      <button id="btnBulkAssign" title="Assegna Categoria, Metodo e Fonte a tutte le voci selezionate">⚙ Assegna</button>
+      <button id="btnBulkExp" title="Esporta le voci selezionate">⬆ Export</button>
+      <button class="danger" id="btnBulkDel" title="Elimina le voci selezionate">🗑 Elimina</button>
+      <button class="ghost" id="btnBulkClear" title="Annulla selezione (Esc)">✕</button>
+    </span>
+    <button id="btnDup" disabled title="Duplica la voce selezionata">⧉</button>
+  </div>
 </header>
+
 <div class="banner upcoming" id="upcomingBanner"></div>
 <div class="banner cloud" id="cloudBanner">
-<span id="cloudBannerTxt"></span>
-<button class="mini primary" id="cloudBannerGo">⬆ Pubblica ora</button>
-<button class="mini ghost" id="cloudBannerHide">✕</button>
+  <span id="cloudBannerTxt"></span>
+  <button class="mini primary" id="cloudBannerGo">⬆ Pubblica ora</button>
+  <button class="mini ghost" id="cloudBannerHide">✕</button>
 </div>
 <div class="banner" id="banner"></div>
+
 <main>
-<section class="totals" id="totals" aria-label="Totali per conto"></section>
-<section class="board" id="board" aria-label="Movimenti per conto"></section>
-<section id="analysis" aria-label="Analisi">
-<div class="an-head" id="anHead" title="Trascina per spostare il pannello · doppio clic per agganciarlo sotto le colonne">
-<span class="grip">⠿</span>
-<h3>Analisi</h3>
-<span class="hint" id="anHint">trascina per spostare</span>
-<span class="sp"></span>
-<button class="mini" id="anReset" title="Azzera i filtri dell'analisi (campo e valore)">✕ Reset filtri</button>
-<button class="mini" id="anFields" title="Gestisci i campi personalizzati e la tassonomia consigliata">⚙ Campi</button>
-<button class="mini" id="anCollapse" title="Comprimi / espandi il pannello">−</button>
-<button class="mini" id="anDock" title="Aggancia / libera il pannello">⤓ Aggancia</button>
-</div>
-<div class="an-body">
-<div class="an-controls">
-<span class="lbl">Raggruppa</span>
-<select id="anGroup" title="Raggruppa i movimenti per"></select>
-<span class="lbl">Metrica</span>
-<select id="anMetric" title="Metrica da rappresentare">
-<option value="saldo">Saldo</option><option value="uscite">Uscite</option><option value="entrate">Entrate</option><option value="conteggio">N. movimenti</option><option value="media">Media per movimento</option>
-</select>
-<span class="lbl">Filtra campo</span>
-<select id="anField" title="Filtra l'analisi per valore di un campo"></select>
-<select id="anValue" title="Valore del campo" class="hide"></select>
-</div>
-<div class="an-tiles" id="anTiles"></div>
-<div class="an-sub" id="anBarsTitle">Distribuzione</div>
-<div class="an-bars" id="anBars"></div>
-<div class="an-sub">Andamento ultimi 6 mesi · saldo per conto</div>
-<div class="legend" id="trendLegend" style="margin-bottom:6px"></div>
-<div id="trend"></div>
-</div>
-</section>
+  <section class="totals" id="totals" aria-label="Totali per conto"></section>
+  <section class="board" id="board" aria-label="Movimenti per conto"></section>
+
+  <section id="analysis" aria-label="Analisi">
+    <div class="an-head" id="anHead" title="Trascina per spostare il pannello · doppio clic per agganciarlo sotto le colonne">
+      <span class="grip">⠿</span>
+      <h3>Analisi</h3>
+      <span class="hint" id="anHint">trascina per spostare</span>
+      <span class="sp"></span>
+      <button class="mini" id="anReset" title="Azzera i filtri dell'analisi (campo e valore)">✕ Reset filtri</button>
+      <button class="mini" id="anFields" title="Gestisci i campi personalizzati e la tassonomia consigliata">⚙ Campi</button>
+      <button class="mini" id="anCollapse" title="Comprimi / espandi il pannello">−</button>
+      <button class="mini" id="anDock" title="Aggancia / libera il pannello">⤓ Aggancia</button>
+    </div>
+    <div class="an-body">
+      <div class="an-controls">
+        <span class="lbl">Raggruppa</span>
+        <select id="anGroup" title="Raggruppa i movimenti per"></select>
+        <span class="lbl">Metrica</span>
+        <select id="anMetric" title="Metrica da rappresentare">
+          <option value="saldo">Saldo</option><option value="uscite">Uscite</option><option value="entrate">Entrate</option><option value="conteggio">N. movimenti</option><option value="media">Media per movimento</option>
+        </select>
+        <span class="lbl">Filtra campo</span>
+        <select id="anField" title="Filtra l'analisi per valore di un campo"></select>
+        <select id="anValue" title="Valore del campo" class="hide"></select>
+      </div>
+      <div class="an-tiles" id="anTiles"></div>
+      <div class="an-sub" id="anBarsTitle">Distribuzione</div>
+      <div class="an-bars" id="anBars"></div>
+      <div class="an-sub">Andamento ultimi 6 mesi · saldo per conto</div>
+      <div class="legend" id="trendLegend" style="margin-bottom:6px"></div>
+      <div id="trend"></div>
+    </div>
+  </section>
 </main>
+
 <footer class="statusbar">
-<span id="stCounts"></span><span class="grow"></span>
-<button class="link" id="stSync" title="Apri Stato dati">Sync: —</button>
-<span id="stSave"></span>
-<span><kbd>Esc</kbd> deselect · <kbd>⌘/Ctrl</kbd>+<kbd>Z</kbd> annulla</span>
+  <span id="stCounts"></span><span class="grow"></span>
+  <button class="link" id="stSync" title="Apri Stato dati">Sync: —</button>
+  <span id="stSave"></span>
+  <span><kbd>Esc</kbd> deselect · <kbd>⌘/Ctrl</kbd>+<kbd>Z</kbd> annulla</span>
 </footer>
+
 <aside class="drawer" id="drawer" aria-label="Dettaglio movimento">
-<div class="dh"><h2 id="dwTitle">Dettaglio</h2><button class="icon" id="drawerClose" title="Chiudi dettaglio">✕</button></div>
-<div class="db" id="drawerBody"></div>
-<div class="df">
-<button id="dwEdit" title="Modifica questa voce">✎ Modifica</button>
-<button id="dwDup" title="Duplica questa voce">⧉ Duplica</button>
-</div>
+  <div class="dh"><h2 id="dwTitle">Dettaglio</h2><button class="icon" id="drawerClose" title="Chiudi dettaglio">✕</button></div>
+  <div class="db" id="drawerBody"></div>
+  <div class="df">
+    <button id="dwEdit" title="Modifica questa voce">✎ Modifica</button>
+    <button id="dwDup" title="Duplica questa voce">⧉ Duplica</button>
+  </div>
 </aside>
+
 <div class="modal" id="mForm"><div class="mcard">
-<h2 id="fTitle">Nuova voce <button class="icon x" data-close title="Chiudi">✕</button></h2>
-<div class="fgrid">
-<div class="field full"><label>Nome</label><input type="text" id="fNome" placeholder="Es. Mutuo, Carta di Credito, Stipendio…"></div>
-<div class="field"><label>Importo base (0 = da aggiornare)</label><input type="number" id="fImporto" step="0.01" placeholder="-500,00"></div>
-<div class="field"><label>Tipo movimento</label><select id="fTipo"><option value="uscita">Uscita</option><option value="entrata">Entrata</option><option value="trasferimento">Trasferimento</option></select></div>
-<div class="field"><label>Frequenza</label><select id="fFreq"><option value="mensile">Mensile</option><option value="trimestrale">Trimestrale</option><option value="annuale">Annuale</option><option value="unaTantum">Una tantum</option></select></div>
-<div class="field" id="gGiorno"><label>Giorno scadenza (31 = ultimo del mese)</label><input type="number" id="fGiorno" min="1" max="31" value="1"></div>
-<div class="field" id="gInizio"><label>Data inizio</label><input type="date" id="fInizio"></div>
-<div class="field" id="gFine"><label>Data fine</label><input type="date" id="fFine"></div>
-<div class="field hide" id="gData"><label>Data movimento</label><input type="date" id="fData"></div>
-<div class="field"><label>Banca</label><select id="fBanca"><option value="F">Fineco</option><option value="I">Intesa</option></select></div>
-<div class="field"><label>Conto</label><select id="fConto"></select></div>
-<div class="field hide" id="gBDest"><label>Banca destinazione</label><select id="fBDest"><option value="F">Fineco</option><option value="I">Intesa</option></select></div>
-<div class="field hide" id="gCDest"><label>Conto destinazione</label><select id="fCDest"></select></div>
-<div class="field hide" id="gPersona"><label>Persona</label><select id="fPersona"><option value="">—</option><option>Matteo</option><option>Marta</option></select></div>
-<div class="field full"><label>Nota</label><input type="text" id="fNota" placeholder="Opzionale"></div>
-</div>
-<div id="gOv">
-<div class="hr"></div>
-<div class="field">
-<label>Importi variabili per mese (es. Carta di Credito: 0 finché non hai il dato reale)</label>
-<div class="murow"><input type="month" id="ovMese" title="Mese"><input type="number" id="ovImp" step="0.01" placeholder="-350,00" title="Importo di quel mese (0 = da aggiornare)"><button class="icon" id="ovAdd" title="Aggiungi importo per il mese">＋</button></div>
-<div id="ovList" class="checks" style="gap:6px"></div>
-<p class="note" style="margin-top:6px">I mesi senza importo personalizzato usano l'importo base. Con importo 0 la riga diventa gialla «da aggiornare». Nel dettaglio della voce puoi salvare l'importo del mese anche premendo <b>Invio</b>.</p>
-</div>
-</div>
-<div class="hr"></div>
-<div class="field"><label>Campi analisi (puoi compilarli ora o modificarli in qualsiasi momento)</label><div class="fgrid" id="exFields"></div></div>
-<div class="note hide" id="fExcl" style="margin-top:10px"></div>
-<div class="mfoot"><button data-close>Annulla</button><button class="primary" id="fSave">Salva</button></div>
+  <h2 id="fTitle">Nuova voce <button class="icon x" data-close title="Chiudi">✕</button></h2>
+  <div class="fgrid">
+    <div class="field full"><label>Nome</label><input type="text" id="fNome" placeholder="Es. Mutuo, Carta di Credito, Stipendio…"></div>
+    <div class="field"><label>Importo base (0 = da aggiornare)</label><input type="number" id="fImporto" step="0.01" placeholder="-500,00"></div>
+    <div class="field"><label>Tipo movimento</label><select id="fTipo"><option value="uscita">Uscita</option><option value="entrata">Entrata</option><option value="trasferimento">Trasferimento</option></select></div>
+    <div class="field"><label>Frequenza</label><select id="fFreq"><option value="mensile">Mensile</option><option value="trimestrale">Trimestrale</option><option value="annuale">Annuale</option><option value="unaTantum">Una tantum</option></select></div>
+    <div class="field" id="gGiorno"><label>Giorno scadenza (31 = ultimo del mese)</label><input type="number" id="fGiorno" min="1" max="31" value="1"></div>
+    <div class="field" id="gInizio"><label>Data inizio</label><input type="date" id="fInizio"></div>
+    <div class="field" id="gFine"><label>Data fine</label><input type="date" id="fFine"></div>
+    <div class="field hide" id="gData"><label>Data movimento</label><input type="date" id="fData"></div>
+    <div class="field"><label>Banca</label><select id="fBanca"><option value="F">Fineco</option><option value="I">Intesa</option></select></div>
+    <div class="field"><label>Conto</label><select id="fConto"></select></div>
+    <div class="field hide" id="gBDest"><label>Banca destinazione</label><select id="fBDest"><option value="F">Fineco</option><option value="I">Intesa</option></select></div>
+    <div class="field hide" id="gCDest"><label>Conto destinazione</label><select id="fCDest"></select></div>
+    <div class="field hide" id="gPersona"><label>Persona</label><select id="fPersona"><option value="">—</option><option>Matteo</option><option>Marta</option></select></div>
+    <div class="field full"><label>Nota</label><input type="text" id="fNota" placeholder="Opzionale"></div>
+  </div>
+  <div id="gOv">
+    <div class="hr"></div>
+    <div class="field">
+      <label>Importi variabili per mese (es. Carta di Credito: 0 finché non hai il dato reale)</label>
+      <div class="murow"><input type="month" id="ovMese" title="Mese"><input type="number" id="ovImp" step="0.01" placeholder="-350,00" title="Importo di quel mese (0 = da aggiornare)"><button class="icon" id="ovAdd" title="Aggiungi importo per il mese">＋</button></div>
+      <div id="ovList" class="checks" style="gap:6px"></div>
+      <p class="note" style="margin-top:6px">I mesi senza importo personalizzato usano l'importo base. Con importo 0 la riga diventa gialla «da aggiornare». Nel dettaglio della voce puoi salvare l'importo del mese anche premendo <b>Invio</b>.</p>
+    </div>
+  </div>
+  <div class="hr"></div>
+  <div class="field"><label>Campi analisi (puoi compilarli ora o modificarli in qualsiasi momento)</label><div class="fgrid" id="exFields"></div></div>
+  <div class="note hide" id="fExcl" style="margin-top:10px"></div>
+  <div class="mfoot"><button data-close>Annulla</button><button class="primary" id="fSave">Salva</button></div>
 </div></div>
+
 <div class="modal" id="mBalance"><div class="mcard">
-<h2>Saldo iniziale del conto <button class="icon x" data-close title="Chiudi">✕</button></h2>
-<p class="note">Inserisci il saldo reale del conto a una data specifica (es. dall'app della banca). L'app calcola il <b>saldo previsto</b> = saldo iniziale + tutti i movimenti da quella data fino alla fine della finestra che stai guardando. Puoi aggiornare l'ancora ogni volta che vuoi (riconciliazione).</p>
-<div class="field" style="margin-top:10px"><label>Conto</label><div id="balConto" style="font-weight:bold;font-size:16px"></div></div>
-<div class="fgrid">
-<div class="field"><label>Saldo (€)</label><input type="number" id="balSaldo" step="0.01" placeholder="1200,00"></div>
-<div class="field"><label>Data riferimento</label><input type="date" id="balData"></div>
-</div>
-<p class="note" id="balPrev" style="margin-top:8px"></p>
-<div class="mfoot"><button class="danger" id="balClear">🗑 Rimuovi saldo</button><button data-close>Annulla</button><button class="primary" id="balSave">Salva saldo</button></div>
+  <h2>Saldo iniziale del conto <button class="icon x" data-close title="Chiudi">✕</button></h2>
+  <p class="note">Inserisci il saldo reale del conto a una data specifica (es. dall'app della banca). L'app calcola il <b>saldo previsto</b> = saldo iniziale + tutti i movimenti da quella data fino alla fine della finestra che stai guardando. Puoi aggiornare l'ancora ogni volta che vuoi (riconciliazione).</p>
+  <div class="field" style="margin-top:10px"><label>Conto</label><div id="balConto" style="font-weight:bold;font-size:16px"></div></div>
+  <div class="fgrid">
+    <div class="field"><label>Saldo (€)</label><input type="number" id="balSaldo" step="0.01" placeholder="1200,00"></div>
+    <div class="field"><label>Data riferimento</label><input type="date" id="balData"></div>
+  </div>
+  <p class="note" id="balPrev" style="margin-top:8px"></p>
+  <div class="mfoot"><button class="danger" id="balClear">🗑 Rimuovi saldo</button><button data-close>Annulla</button><button class="primary" id="balSave">Salva saldo</button></div>
 </div></div>
+
 <div class="modal" id="mModScope"><div class="mcard">
-<h2>Applicare la modifica?</h2>
-<p id="modScopeMsg" style="font-size:13px;color:var(--muted);margin-bottom:14px"></p>
-<div class="mfoot" style="justify-content:flex-start">
-<button class="warn" id="modScopeThis">⚠️ Solo questo movimento</button>
-<button class="primary" id="modScopeNext">🔄 Questo e i successivi</button>
-<button data-close>Annulla</button>
-</div>
+  <h2>Applicare la modifica?</h2>
+  <p id="modScopeMsg" style="font-size:13px;color:var(--muted);margin-bottom:14px"></p>
+  <div class="mfoot" style="justify-content:flex-start">
+    <button class="warn" id="modScopeThis">⚠️ Solo questo movimento</button>
+    <button class="primary" id="modScopeNext">🔄 Questo e i successivi</button>
+    <button data-close>Annulla</button>
+  </div>
 </div></div>
+
 <div class="modal" id="mFields"><div class="mcard wide">
-<h2>Campi personalizzati e tassonomia <button class="icon x" data-close title="Chiudi">✕</button></h2>
-<p class="note">I campi si possono impostare <b>ora o in qualsiasi momento</b>: ogni movimento si modifica dal dettaglio (doppio clic) oppure in blocco con «⚙ Assegna» dopo aver selezionato le righe. Cambiare logica non rompe nulla: i valori già salvati restano finché non li modifichi.</p>
-<div id="flRows" style="margin-top:10px"></div>
-<button id="flAdd" title="Aggiungi un campo">＋ Aggiungi campo</button>
-<div class="hr"></div>
-<div class="an-sub" style="margin-top:0">Guida: come dividere Categoria e Metodo</div>
-<div class="guide">
-<table>
-<tr><th>Spesa tipica</th><th>Categoria</th><th>Metodo</th></tr>
-<tr><td>Mutuo / affitto</td><td>Casa</td><td>Addebito SDD</td></tr>
-<tr><td>Bollette luce / gas / acqua</td><td>Bollette</td><td>Addebito SDD</td></tr>
-<tr><td>Telefono / internet</td><td>Bollette</td><td>Addebito SDD</td></tr>
-<tr><td>Supermercato</td><td>Spesa alimentare</td><td>Bancomat</td></tr>
-<tr><td>Benzina / assicurazione / bollo auto</td><td>Auto</td><td>Carta di credito</td></tr>
-<tr><td>Treno / bus / taxi</td><td>Trasporti</td><td>Carta di credito</td></tr>
-<tr><td>Farmacia / visite</td><td>Salute</td><td>Bancomat</td></tr>
-<tr><td>Sky / Netflix / cinema</td><td>Svago</td><td>Addebito SDD</td></tr>
-<tr><td>Ristorante / pizzeria</td><td>Ristoranti</td><td>Carta di credito</td></tr>
-<tr><td>Vestiti / scarpe</td><td>Abbigliamento</td><td>Carta di credito</td></tr>
-<tr><td>Scuola / corsi / libri</td><td>Istruzione</td><td>Bonifico</td></tr>
-<tr><td>Regali</td><td>Regali</td><td>Carta di credito</td></tr>
-<tr><td>Commissioni / tasse / F24</td><td>Tasse e commissioni</td><td>Addebito SDD</td></tr>
-<tr><td>Stipendio / Assegno Unico</td><td>Entrate</td><td>Bonifico</td></tr>
-<tr><td>Giroconto tra conti</td><td>Trasferimenti</td><td>Bonifico</td></tr>
-<tr><td>Carta di Credito (importo variabile)</td><td>Spesa alimentare o Svago secondo il mese</td><td>Carta di credito</td></tr>
-</table>
-</div>
-<div class="mfoot" style="justify-content:flex-start">
-<button id="flGuideApply" title="Carica le opzioni consigliate nei campi Categoria e Metodo">✦ Applica tassonomia consigliata</button>
-</div>
-<div class="mfoot"><button data-close>Annulla</button><button class="primary" id="flSave">Salva campi</button></div>
+  <h2>Campi personalizzati e tassonomia <button class="icon x" data-close title="Chiudi">✕</button></h2>
+  <p class="note">I campi si possono impostare <b>ora o in qualsiasi momento</b>: ogni movimento si modifica dal dettaglio (doppio clic) oppure in blocco con «⚙ Assegna» dopo aver selezionato le righe. Cambiare logica non rompe nulla: i valori già salvati restano finché non li modifichi.</p>
+  <div id="flRows" style="margin-top:10px"></div>
+  <button id="flAdd" title="Aggiungi un campo">＋ Aggiungi campo</button>
+  <div class="hr"></div>
+  <div class="an-sub" style="margin-top:0">Guida: come dividere Categoria e Metodo</div>
+  <div class="guide">
+    <table>
+      <tr><th>Spesa tipica</th><th>Categoria</th><th>Metodo</th></tr>
+      <tr><td>Mutuo / affitto</td><td>Casa</td><td>Addebito SDD</td></tr>
+      <tr><td>Bollette luce / gas / acqua</td><td>Bollette</td><td>Addebito SDD</td></tr>
+      <tr><td>Telefono / internet</td><td>Bollette</td><td>Addebito SDD</td></tr>
+      <tr><td>Supermercato</td><td>Spesa alimentare</td><td>Bancomat</td></tr>
+      <tr><td>Benzina / assicurazione / bollo auto</td><td>Auto</td><td>Carta di credito</td></tr>
+      <tr><td>Treno / bus / taxi</td><td>Trasporti</td><td>Carta di credito</td></tr>
+      <tr><td>Farmacia / visite</td><td>Salute</td><td>Bancomat</td></tr>
+      <tr><td>Sky / Netflix / cinema</td><td>Svago</td><td>Addebito SDD</td></tr>
+      <tr><td>Ristorante / pizzeria</td><td>Ristoranti</td><td>Carta di credito</td></tr>
+      <tr><td>Vestiti / scarpe</td><td>Abbigliamento</td><td>Carta di credito</td></tr>
+      <tr><td>Scuola / corsi / libri</td><td>Istruzione</td><td>Bonifico</td></tr>
+      <tr><td>Regali</td><td>Regali</td><td>Carta di credito</td></tr>
+      <tr><td>Commissioni / tasse / F24</td><td>Tasse e commissioni</td><td>Addebito SDD</td></tr>
+      <tr><td>Stipendio / Assegno Unico</td><td>Entrate</td><td>Bonifico</td></tr>
+      <tr><td>Giroconto tra conti</td><td>Trasferimenti</td><td>Bonifico</td></tr>
+      <tr><td>Carta di Credito (importo variabile)</td><td>Spesa alimentare o Svago secondo il mese</td><td>Carta di credito</td></tr>
+    </table>
+  </div>
+  <div class="mfoot" style="justify-content:flex-start">
+    <button id="flGuideApply" title="Carica le opzioni consigliate nei campi Categoria e Metodo">✦ Applica tassonomia consigliata</button>
+  </div>
+  <div class="mfoot"><button data-close>Annulla</button><button class="primary" id="flSave">Salva campi</button></div>
 </div></div>
+
 <div class="modal" id="mAssign"><div class="mcard">
-<h2>Assegna i campi alle voci selezionate <button class="icon x" data-close title="Chiudi">✕</button></h2>
-<p class="note" id="asCount">—</p>
-<p class="note" style="margin-top:8px">Compila i campi che vuoi cambiare. <b>Lascia vuoto un campo per lasciarlo invariato</b> sulle voci selezionate.</p>
-<div class="fgrid" id="asFields" style="margin-top:10px"></div>
-<div class="mfoot"><button data-close>Annulla</button><button class="primary" id="asGo">Applica</button></div>
+  <h2>Assegna i campi alle voci selezionate <button class="icon x" data-close title="Chiudi">✕</button></h2>
+  <p class="note" id="asCount">—</p>
+  <p class="note" style="margin-top:8px">Compila i campi che vuoi cambiare. <b>Lascia vuoto un campo per lasciarlo invariato</b> sulle voci selezionate.</p>
+  <div class="fgrid" id="asFields" style="margin-top:10px"></div>
+  <div class="mfoot"><button data-close>Annulla</button><button class="primary" id="asGo">Applica</button></div>
 </div></div>
+
 <div class="modal" id="mSync"><div class="mcard wide">
-<h2>Stato dati · cloud, locale e backup <button class="icon x" data-close title="Chiudi">✕</button></h2>
-<div class="dsum" id="sSum">
-<div class="ring" id="sRing">☁</div>
-<div><h3 id="sTitle">—</h3><p id="sSub">—</p></div>
-<span style="flex:1"></span>
-<button class="mini" id="sBackupNow" title="Crea subito un backup locale">💾 Backup ora</button>
-</div>
-<div class="diag">
-<div>
-<div class="dlist" id="sList" style="max-height:34vh"></div>
-<div class="mfoot" style="justify-content:flex-start">
-<button class="primary" id="sPush" title="Copia i dati locali sul cloud">⬆ Pubblica locali</button>
-<button id="sPull" title="Sostituisce i dati locali con quelli del cloud">⬇ Scarica cloud</button>
-<button id="sFlush" title="Riprova subito le scritture in coda">⇄ Sincronizza coda</button>
-<button id="sDemo" title="Rimuovi le voci dimostrative di esempio">🧹 Rimuovi demo</button>
-<button id="sExport" title="Esporta backup CSV completo">⬆ Export CSV</button>
-</div>
-</div>
-<div>
-<div class="field"><label>Backup automatici (ultimi 5, su questo dispositivo)</label></div>
-<div id="bkList" class="dlist" style="max-height:34vh"></div>
-<p class="note" style="margin-top:8px">Un backup viene creato a ogni modifica (max 1 ogni 60 s). «Ripristina» riporta l'app a quello stato e lo risincronizza sul cloud; «Export» lo scarica come CSV.</p>
-</div>
-</div>
+  <h2>Stato dati · cloud, locale e backup <button class="icon x" data-close title="Chiudi">✕</button></h2>
+  <div class="dsum" id="sSum">
+    <div class="ring" id="sRing">☁</div>
+    <div><h3 id="sTitle">—</h3><p id="sSub">—</p></div>
+    <span style="flex:1"></span>
+    <button class="mini" id="sBackupNow" title="Crea subito un backup locale">💾 Backup ora</button>
+  </div>
+  <div class="diag">
+    <div>
+      <div class="dlist" id="sList" style="max-height:34vh"></div>
+      <div class="mfoot" style="justify-content:flex-start">
+        <button class="primary" id="sPush" title="Copia i dati locali sul cloud">⬆ Pubblica locali</button>
+        <button id="sPull" title="Sostituisce i dati locali con quelli del cloud">⬇ Scarica cloud</button>
+        <button id="sFlush" title="Riprova subito le scritture in coda">⇄ Sincronizza coda</button>
+        <button id="sDemo" title="Rimuovi le voci dimostrative di esempio">🧹 Rimuovi demo</button>
+        <button id="sExport" title="Esporta backup CSV completo">⬆ Export CSV</button>
+      </div>
+    </div>
+    <div>
+      <div class="field"><label>Backup automatici (ultimi 5, su questo dispositivo)</label></div>
+      <div id="bkList" class="dlist" style="max-height:34vh"></div>
+      <p class="note" style="margin-top:8px">Un backup viene creato a ogni modifica (max 1 ogni 60 s). «Ripristina» riporta l'app a quello stato e lo risincronizza sul cloud; «Export» lo scarica come CSV.</p>
+    </div>
+  </div>
 </div></div>
+
 <div class="modal" id="mAuth"><div class="mcard">
-<h2>Account e protezione dei dati <button class="icon x" data-close title="Chiudi">✕</button></h2>
-<div class="dsum ok" id="aSum">
-<div class="ring" id="aRing">🔒</div>
-<div><h3 id="aTitle">Sessione sbloccata</h3><p id="aSub">—</p></div>
-</div>
-<p class="note">Accesso attivo come <b id="aWho">—</b>. UID: <span id="aUid" style="font-family:var(--mono)">—</span></p>
-<div class="mfoot" style="justify-content:flex-start">
-<button class="mini" id="aCopyRules2" title="Copia le regole Firestore che consentono accesso solo al tuo UID">⧉ Copia regole solo-mio-UID</button>
-<button class="mini" id="aCopyUid" title="Copia il tuo UID">⧉ Copia UID</button>
-<button class="danger" id="aLogout" title="Esci e blocca la sessione">⎋ Esci e blocca</button>
-</div>
-<div class="hr"></div>
-<p class="note">La sessione si blocca a ogni chiusura del browser/scheda e con «🔒 Blocca». Le regole «solo-mio-UID» rendono i dati leggibili e scrivibili esclusivamente dal tuo account, anche da chi conosce l'URL.</p>
-<p id="aErr" style="font-size:12px;color:var(--bad);margin-top:8px"></p>
+  <h2>Account e protezione dei dati <button class="icon x" data-close title="Chiudi">✕</button></h2>
+  <div class="dsum ok" id="aSum">
+    <div class="ring" id="aRing">🔒</div>
+    <div><h3 id="aTitle">Sessione sbloccata</h3><p id="aSub">—</p></div>
+  </div>
+  <p class="note">Accesso attivo come <b id="aWho">—</b>. UID: <span id="aUid" style="font-family:var(--mono)">—</span></p>
+  <div class="mfoot" style="justify-content:flex-start">
+    <button class="mini" id="aCopyRules2" title="Copia le regole Firestore che consentono accesso solo al tuo UID">⧉ Copia regole solo-mio-UID</button>
+    <button class="mini" id="aCopyUid" title="Copia il tuo UID">⧉ Copia UID</button>
+    <button class="danger" id="aLogout" title="Esci e blocca la sessione">⎋ Esci e blocca</button>
+  </div>
+  <div class="hr"></div>
+  <p class="note">La sessione si blocca a ogni chiusura del browser/scheda e con «🔒 Blocca». Le regole «solo-mio-UID» rendono i dati leggibili e scrivibili esclusivamente dal tuo account, anche da chi conosce l'URL.</p>
+  <p id="aErr" style="font-size:12px;color:var(--bad);margin-top:8px"></p>
 </div></div>
+
 <div class="modal" id="mExport"><div class="mcard">
-<h2>Configura export <button class="icon x" data-close title="Chiudi">✕</button></h2>
-<div class="fgrid">
-<div class="field"><label>Periodo</label><select id="exPeriodo"><option value="mese">Questo mese</option><option value="3mesi">3 mesi</option><option value="6mesi">6 mesi</option><option value="anno">Anno</option><option value="custom">Personalizzato</option></select></div>
-<div class="field"><label>Anno</label><select id="exAnno"></select></div>
-<div class="field"><label>Da</label><input type="date" id="exDa"></div>
-<div class="field"><label>A</label><input type="date" id="exA"></div>
-</div>
-<div class="hr"></div>
-<div class="field"><label>Conti</label><div class="checks" id="exConti"></div></div>
-<div class="hr"></div>
-<div class="field"><label>Tipo movimento</label><div class="checks" id="exTipi">
-<label><input type="checkbox" value="uscita" checked> Uscite</label>
-<label><input type="checkbox" value="entrata" checked> Entrate</label>
-<label><input type="checkbox" value="trasferimento" checked> Trasferimenti</label>
+  <h2>Configura export <button class="icon x" data-close title="Chiudi">✕</button></h2>
+  <div class="fgrid">
+    <div class="field"><label>Periodo</label><select id="exPeriodo"><option value="mese">Questo mese</option><option value="3mesi">3 mesi</option><option value="6mesi">6 mesi</option><option value="anno">Anno</option><option value="custom">Personalizzato</option></select></div>
+    <div class="field"><label>Anno</label><select id="exAnno"></select></div>
+    <div class="field"><label>Da</label><input type="date" id="exDa"></div>
+    <div class="field"><label>A</label><input type="date" id="exA"></div>
+  </div>
+  <div class="hr"></div>
+  <div class="field"><label>Conti</label><div class="checks" id="exConti"></div></div>
+  <div class="hr"></div>
+  <div class="field"><label>Tipo movimento</label><div class="checks" id="exTipi">
+    <label><input type="checkbox" value="uscita" checked> Uscite</label>
+    <label><input type="checkbox" value="entrata" checked> Entrate</label>
+    <label><input type="checkbox" value="trasferimento" checked> Trasferimenti</label>
+  </div></div>
+  <div class="mfoot"><button data-close>Annulla</button><button class="primary" id="exGo">Esporta CSV</button></div>
 </div></div>
-<div class="mfoot"><button data-close>Annulla</button><button class="primary" id="exGo">Esporta CSV</button></div>
-</div></div>
+
 <div class="modal" id="mImportRes"><div class="mcard">
-<h2>Risultato import <button class="icon x" data-close title="Chiudi">✕</button></h2>
-<div id="irBody" style="font-size:13px;white-space:pre-line"></div>
-<div class="mfoot"><button class="primary" data-close>OK</button></div>
+  <h2>Risultato import <button class="icon x" data-close title="Chiudi">✕</button></h2>
+  <div id="irBody" style="font-size:13px;white-space:pre-line"></div>
+  <div class="mfoot"><button class="primary" data-close>OK</button></div>
 </div></div>
+
 <div class="modal" id="mDelete"><div class="mcard">
-<h2>Eliminare la voce?</h2>
-<p id="delMsg" style="font-size:13px;color:var(--muted);margin-bottom:14px"></p>
-<div class="mfoot" style="justify-content:flex-start">
-<button class="danger" id="delSolo" title="Esclude solo questa scadenza, le altre restano">⚠️ Solo questa scadenza</button>
-<button class="danger" id="delTutte" title="Elimina definitivamente la spesa ricorrente">🗑 Tutte le ricorrenze</button>
-<button data-close>Annulla</button>
-</div>
+  <h2>Eliminare la voce?</h2>
+  <p id="delMsg" style="font-size:13px;color:var(--muted);margin-bottom:14px"></p>
+  <div class="mfoot" style="justify-content:flex-start">
+    <button class="danger" id="delSolo" title="Esclude solo questa scadenza, le altre restano">⚠️ Solo questa scadenza</button>
+    <button class="danger" id="delTutte" title="Elimina definitivamente la spesa ricorrente">🗑 Tutte le ricorrenze</button>
+    <button data-close>Annulla</button>
+  </div>
 </div></div>
+
 <div class="modal" id="mConfirm"><div class="mcard">
-<h2>Conferma</h2>
-<p id="cfMsg" style="font-size:13px;color:var(--muted);margin-bottom:14px"></p>
-<div class="mfoot"><button data-close id="cfNo">Annulla</button><button class="danger" id="cfOk">Conferma</button></div>
+  <h2>Conferma</h2>
+  <p id="cfMsg" style="font-size:13px;color:var(--muted);margin-bottom:14px"></p>
+  <div class="mfoot"><button data-close id="cfNo">Annulla</button><button class="danger" id="cfOk">Conferma</button></div>
 </div></div>
+
 <div class="modal" id="mCloud"><div class="mcard wide">
-<h2>Firebase · connessione e verifica impostazioni <button class="icon x" data-close title="Chiudi">✕</button></h2>
-<div class="dsum" id="dSum">
-<div class="ring" id="dRing">◔</div>
-<div><h3 id="dTitle">Mai verificato</h3><p id="dSub">Incolla la configurazione e premi «Verifica impostazioni»: l'app controlla ogni passaggio e ti dice esattamente cosa manca.</p></div>
-<span style="flex:1"></span>
-<button class="mini" id="dCopyReport" title="Copia il report di verifica">⧉ Report</button>
-</div>
-<div class="diag">
-<div>
-<div class="field">
-<label>Configurazione <span class="srcbadge hide" id="srcBadge"></span></label>
-<textarea id="clCfg" rows="10" spellcheck="false" placeholder='Incolla qui uno di questi tre formati:
+  <h2>Firebase · connessione e verifica impostazioni <button class="icon x" data-close title="Chiudi">✕</button></h2>
+  <div class="dsum" id="dSum">
+    <div class="ring" id="dRing">◔</div>
+    <div><h3 id="dTitle">Mai verificato</h3><p id="dSub">Incolla la configurazione e premi «Verifica impostazioni»: l'app controlla ogni passaggio e ti dice esattamente cosa manca.</p></div>
+    <span style="flex:1"></span>
+    <button class="mini" id="dCopyReport" title="Copia il report di verifica">⧉ Report</button>
+  </div>
+  <div class="diag">
+    <div>
+      <div class="field">
+        <label>Configurazione <span class="srcbadge hide" id="srcBadge"></span></label>
+        <textarea id="clCfg" rows="10" spellcheck="false" placeholder='Incolla qui uno di questi tre formati:
 1) oggetto JS della console:  const firebaseConfig = { apiKey: "…", … };
 2) JSON puro:               { "apiKey": "…", … }
 3) file GoogleService-Info.plist (app iOS): viene convertito automaticamente'></textarea>
-</div>
-<div class="mfoot" style="justify-content:flex-start;margin-top:10px">
-<button class="primary" id="clConnect" title="Verifica e, se tutto è ok, connetti">⚡ Verifica e connetti</button>
-<button id="clVerify" title="Esegui solo la verifica, senza connettere">🩺 Verifica impostazioni</button>
-<button id="clDefault" title="Reinserisci la configurazione del progetto GestioneFamiglia">↺ Config progetto</button>
-<button id="clModel" title="Inserisci un modello vuoto da compilare">▤ Modello</button>
-</div>
-<div class="mfoot" style="justify-content:flex-start;margin-top:8px">
-<button id="clDisconnect" title="Torna al salvataggio locale">⏏ Disconnetti</button>
-<button id="clPush" title="Copia i dati locali sul cloud">⬆ Pubblica locali</button>
-<button id="clPull" title="Sostituisce i dati locali con quelli del cloud">⬇ Scarica cloud</button>
-</div>
-<p class="note" style="margin-top:10px">La configurazione del progetto <b>gestionefamiglia-37740</b> è già inclusa. Se nel riquadro vedi «TUO-PROGETTO» premi prima «Config progetto». La sincronizzazione cloud parte dopo l'accesso.</p>
-<p id="clStatus" style="font-size:12px;color:var(--muted);margin-top:8px"></p>
-</div>
-<div>
-<div class="dlist" id="dList" aria-live="polite"></div>
-<div class="mfoot" style="justify-content:flex-start">
-<a class="btn" id="lnkConsole" target="_blank" rel="noopener" title="Apri la console del progetto">↗ Console progetto</a>
-<a class="btn" id="lnkData" target="_blank" rel="noopener" title="Apri Firestore → Data">↗ Firestore · Data</a>
-<a class="btn" id="lnkRules" target="_blank" rel="noopener" title="Apri Firestore → Regole">↗ Firestore · Regole</a>
-<a class="btn" id="lnkWebApp" target="_blank" rel="noopener" title="Apri Impostazioni progetto → Le tue app">↗ Config app Web</a>
-</div>
-</div>
-</div>
+      </div>
+      <div class="mfoot" style="justify-content:flex-start;margin-top:10px">
+        <button class="primary" id="clConnect" title="Verifica e, se tutto è ok, connetti">⚡ Verifica e connetti</button>
+        <button id="clVerify" title="Esegui solo la verifica, senza connettere">🩺 Verifica impostazioni</button>
+        <button id="clDefault" title="Reinserisci la configurazione del progetto GestioneFamiglia">↺ Config progetto</button>
+        <button id="clModel" title="Inserisci un modello vuoto da compilare">▤ Modello</button>
+      </div>
+      <div class="mfoot" style="justify-content:flex-start;margin-top:8px">
+        <button id="clDisconnect" title="Torna al salvataggio locale">⏏ Disconnetti</button>
+        <button id="clPush" title="Copia i dati locali sul cloud">⬆ Pubblica locali</button>
+        <button id="clPull" title="Sostituisce i dati locali con quelli del cloud">⬇ Scarica cloud</button>
+      </div>
+      <p class="note" style="margin-top:10px">La configurazione del progetto <b>gestionefamiglia-37740</b> è già inclusa. Se nel riquadro vedi «TUO-PROGETTO» premi prima «Config progetto». La sincronizzazione cloud parte dopo l'accesso.</p>
+      <p id="clStatus" style="font-size:12px;color:var(--muted);margin-top:8px"></p>
+    </div>
+    <div>
+      <div class="dlist" id="dList" aria-live="polite"></div>
+      <div class="mfoot" style="justify-content:flex-start">
+        <a class="btn" id="lnkConsole" target="_blank" rel="noopener" title="Apri la console del progetto">↗ Console progetto</a>
+        <a class="btn" id="lnkData" target="_blank" rel="noopener" title="Apri Firestore → Data">↗ Firestore · Data</a>
+        <a class="btn" id="lnkRules" target="_blank" rel="noopener" title="Apri Firestore → Regole">↗ Firestore · Regole</a>
+        <a class="btn" id="lnkWebApp" target="_blank" rel="noopener" title="Apri Impostazioni progetto → Le tue app">↗ Config app Web</a>
+      </div>
+    </div>
+  </div>
 </div></div>
+
 <div id="toasts"></div>
+
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -697,15 +720,18 @@ function toast(msg,kind,action){const t=document.createElement('div');t.classNam
 const openM=id=>{$(id).classList.add('open');const f=$(id).querySelector('input,select,textarea,button');if(f)setTimeout(()=>f.focus(),60);};
 const closeM=id=>$(id).classList.remove('open');
 const closeAllM=()=>$$('.modal.open').forEach(m=>m.classList.remove('open'));
+
 const SESSION_FLAG='gf_session_unlock_v1';
 function sessionFlag(){try{return sessionStorage.getItem(SESSION_FLAG)==='1';}catch(e){return false;}}
 function setSessionFlag(v){try{if(v)sessionStorage.setItem(SESSION_FLAG,'1');else sessionStorage.removeItem(SESSION_FLAG);}catch(e){}}
 const isLocked=()=>!(auth.user&&sessionFlag());
+
 const DEFAULT_CFG={apiKey:"AIzaSyCBpw9ZtccEzigwF_iewM6PBBY6L7Y8Kik",authDomain:"gestionefamiglia-37740.firebaseapp.com",projectId:"gestionefamiglia-37740",storageBucket:"gestionefamiglia-37740.firebasestorage.app",messagingSenderId:"504744338611",appId:"1:504744338611:web:049ccac15a712d178bbcc6"};
 const DEFAULT_CFG_TEXT='const firebaseConfig = {\n  apiKey: "AIzaSyCBpw9ZtccEzigwF_iewM6PBBY6L7Y8Kik",\n  authDomain: "gestionefamiglia-37740.firebaseapp.com",\n  projectId: "gestionefamiglia-37740",\n  storageBucket: "gestionefamiglia-37740.firebasestorage.app",\n  messagingSenderId: "504744338611",\n  appId: "1:504744338611:web:049ccac15a712d178bbcc6"\n};';
 const TAX_CAT=['Casa','Bollette','Spesa alimentare','Trasporti','Auto','Salute','Svago','Ristoranti','Abbigliamento','Istruzione','Animali','Regali','Risparmio','Tasse e commissioni','Entrate','Trasferimenti','Altro'];
 const TAX_MET=['Carta di credito','Bancomat','Contanti','Bonifico','Addebito SDD','PayPal','Prepagata'];
 const DEFAULT_FIELDS=[{id:'cat',name:'Categoria',type:'elenco',options:TAX_CAT.slice()},{id:'met',name:'Metodo',type:'elenco',options:TAX_MET.slice()},{id:'fonte',name:'Fonte/Negozio',type:'testo',options:[]}];
+
 const LS='gf_data_v15', LS_OUT='gf_outbox_v1', LS_BK='gf_backups_v1', LS_PREF='gf_prefs_v9', LS_BAL='gf_balances_v1';
 const now=new Date();
 let S={spese:[],movimenti:[],order:CONTI.map(c=>c.id),anno:now.getFullYear(),mese:now.getMonth()+1,periodo:'mese',annoFiltro:now.getFullYear(),da:iso(new Date(now.getFullYear(),now.getMonth()-3,1,12)),a:iso(now),q:'',tipo:'tutti',conto:'tutti',sort:'data-asc',density:'comodo',theme:'dark',sel:new Map(),pendingOnly:false,lastSave:null,lastSync:null};
@@ -715,11 +741,13 @@ let undoStack=[],lastUndoLabel='',outbox=[],backups=[],lastBackupAt=0,flushing=f
 let cloud={on:false,db:null,unsub:[],ids:{ric:new Set(),uni:new Set()},counts:{ric:0,uni:0},cfg:null,src:null,lastDiag:null,bootstrapped:false};
 let auth={user:null,ready:false,booting:null};
 let formCtx=null,formOv={},drawerCtx=null,drawerMeta=null,delCtx=null,cfCb=null,modScopeCb=null;
+
 function seed(){
-const R=o=>Object.assign({id:uid(),nota:'',persona:null,bancaDestinazione:null,contoDestinazione:null,mesiEsclusi:[],importiMensili:{},dateOverrides:{},dateNotes:{},amountNotes:{},extra:{}},o);
-S.spese=[R({nome:'Mutuo',importo:-500,frequenza:'mensile',giornoScadenza:20,banca:'F',conto:'COI',tipo:'uscita',dataInizio:'2026-01-01',dataFine:'2030-12-31',extra:{cat:'Casa',met:'Addebito SDD'}}),R({nome:'Telefono',importo:-40,frequenza:'mensile',giornoScadenza:4,banca:'F',conto:'M',tipo:'uscita',dataInizio:'2026-01-01',dataFine:'2030-12-31',extra:{cat:'Bollette',met:'Addebito SDD',fonte:'Operatore'}}),R({nome:'Assegno Unico',importo:150,frequenza:'mensile',giornoScadenza:19,banca:'I',conto:'MA',tipo:'entrata',dataInizio:'2026-01-01',dataFine:'2030-12-31',extra:{cat:'Entrate',met:'Bonifico',fonte:'INPS'}}),R({nome:'Carta di Credito',importo:0,frequenza:'mensile',giornoScadenza:15,banca:'F',conto:'COI',tipo:'uscita',dataInizio:'2026-01-01',dataFine:'2030-12-31',nota:'Importo variabile: 0 = da aggiornare con il dato reale del mese',importiMensili:{'2026-11':-412.30},extra:{cat:'Spesa alimentare',met:'Carta di credito'}}),R({nome:'Carta di Credito Marta',importo:0,frequenza:'mensile',giornoScadenza:15,banca:'I',conto:'MA',tipo:'uscita',dataInizio:'2026-01-01',dataFine:'2030-12-31',nota:'Importo variabile: 0 = da aggiornare',extra:{cat:'Spesa alimentare',met:'Carta di credito'}})];
-S.movimenti=[R({nome:'Stipendio',importo:1500,data:'2026-03-15',banca:'F',conto:'M',tipo:'entrata',extra:{cat:'Entrate',met:'Bonifico',fonte:'Datore di lavoro'}}),R({nome:'Giroconto',importo:-30,data:'2026-03-21',banca:'F',conto:'M',tipo:'trasferimento',bancaDestinazione:'F',contoDestinazione:'COI',persona:'Matteo',extra:{cat:'Trasferimenti',met:'Bonifico'}})];
+  const R=o=>Object.assign({id:uid(),nota:'',persona:null,bancaDestinazione:null,contoDestinazione:null,mesiEsclusi:[],importiMensili:{},dateOverrides:{},dateNotes:{},amountNotes:{},extra:{}},o);
+  S.spese=[R({nome:'Mutuo',importo:-500,frequenza:'mensile',giornoScadenza:20,banca:'F',conto:'COI',tipo:'uscita',dataInizio:'2026-01-01',dataFine:'2030-12-31',extra:{cat:'Casa',met:'Addebito SDD'}}),R({nome:'Telefono',importo:-40,frequenza:'mensile',giornoScadenza:4,banca:'F',conto:'M',tipo:'uscita',dataInizio:'2026-01-01',dataFine:'2030-12-31',extra:{cat:'Bollette',met:'Addebito SDD',fonte:'Operatore'}}),R({nome:'Assegno Unico',importo:150,frequenza:'mensile',giornoScadenza:19,banca:'I',conto:'MA',tipo:'entrata',dataInizio:'2026-01-01',dataFine:'2030-12-31',extra:{cat:'Entrate',met:'Bonifico',fonte:'INPS'}}),R({nome:'Carta di Credito',importo:0,frequenza:'mensile',giornoScadenza:15,banca:'F',conto:'COI',tipo:'uscita',dataInizio:'2026-01-01',dataFine:'2030-12-31',nota:'Importo variabile: 0 = da aggiornare con il dato reale del mese',importiMensili:{'2026-11':-412.30},extra:{cat:'Spesa alimentare',met:'Carta di credito'}}),R({nome:'Carta di Credito Marta',importo:0,frequenza:'mensile',giornoScadenza:15,banca:'I',conto:'MA',tipo:'uscita',dataInizio:'2026-01-01',dataFine:'2030-12-31',nota:'Importo variabile: 0 = da aggiornare',extra:{cat:'Spesa alimentare',met:'Carta di credito'}})];
+  S.movimenti=[R({nome:'Stipendio',importo:1500,data:'2026-03-15',banca:'F',conto:'M',tipo:'entrata',extra:{cat:'Entrate',met:'Bonifico',fonte:'Datore di lavoro'}}),R({nome:'Giroconto',importo:-30,data:'2026-03-21',banca:'F',conto:'M',tipo:'trasferimento',bancaDestinazione:'F',contoDestinazione:'COI',persona:'Matteo',extra:{cat:'Trasferimenti',met:'Bonifico'}})];
 }
+
 function saveLocal(){S.lastSave=new Date().toISOString();try{localStorage.setItem(LS,JSON.stringify({spese:S.spese,movimenti:S.movimenti,order:S.order,theme:S.theme,density:S.density,lastSave:S.lastSave,lastSync:S.lastSync,cfg:cloud.cfg,src:cloud.src}));}catch(e){}$('stSave').textContent='Salvato '+hhmm(S.lastSave);}
 function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LS)||localStorage.getItem('gf_data_v14')||localStorage.getItem('gf_data_v13'));if(d&&Array.isArray(d.spese)){Object.assign(S,{spese:d.spese,movimenti:d.movimenti||[],order:d.order||S.order,theme:d.theme||'dark',density:d.density||'comodo',lastSave:d.lastSave,lastSync:d.lastSync});cloud.cfg=d.cfg||null;cloud.src=d.src||null;return true;}}catch(e){}return false;}
 function loadBalances(){try{balances=JSON.parse(localStorage.getItem(LS_BAL))||{};}catch(e){balances={};}}
@@ -736,6 +764,7 @@ function snapshot(){undoStack.push(JSON.stringify({spese:S.spese,movimenti:S.mov
 function updateUndoUI(){const b=$('btnUndo');if(!b)return;b.disabled=undoStack.length===0;b.title=undoStack.length?('Annulla: '+(lastUndoLabel||'ultima modifica')):'Nessuna operazione da annullare';}
 function undo(){const s=undoStack.pop();if(!s){toast('Niente da annullare','warn');updateUndoUI();return;}const d=JSON.parse(s);S.spese=d.spese;S.movimenti=d.movimenti;S.sel.clear();lastUndoLabel='';saveLocal();cloudReconcileSilent();render();updateUndoUI();toast('Operazione annullata');}
 function mutate(fn,msg){snapshot();lastUndoLabel=msg||'modifica';fn();S.sel.clear();saveLocal();pushBackup(false);render();updateUndoUI();if(msg)toast(msg,null,{label:'Annulla',fn:undo});}
+
 function pendingMap(){const m={};outbox.forEach(o=>{m[o.col+':'+o.docId]=o;});return m;}
 function enqueue(op){outbox=outbox.filter(o=>!(o.col===op.col&&o.docId===op.docId));outbox.push(op);saveOutbox();updateSyncUI();flushOutbox();}
 async function flushOutbox(){if(!cloud.on||!cloud.db||flushing||!navigator.onLine||!outbox.length)return;if(isLocked())return;flushing=true;updateSyncUI();while(outbox.length){const op=outbox[0];try{if(op.type==='set')await withTimeout(cloud.db.collection(op.col).doc(op.docId).set(op.data),15000,'Timeout scrittura');else await withTimeout(cloud.db.collection(op.col).doc(op.docId).delete(),15000,'Timeout cancellazione');outbox.shift();saveOutbox();}catch(e){break;}}flushing=false;updateSyncUI();renderSync();}
@@ -743,6 +772,7 @@ let cloudBannerHidden=false;
 function updateSyncUI(){const dot=$('cloudDot'),txt=$('cloudTxt');if(isLocked()){dot.className='dot err';txt.textContent='Cloud 🔒';}else if(!cloud.cfg){dot.className='dot loc';txt.textContent='Locale';}else if(cloud.on&&navigator.onLine&&!outbox.length&&!flushing){dot.className='dot ok';txt.textContent='Cloud ✓';}else if(cloud.on&&(outbox.length||flushing||!navigator.onLine)){dot.className='dot sync';txt.textContent=navigator.onLine?('Sync '+outbox.length):'Offline · coda '+outbox.length;}else if(cloud.lastDiag&&!cloud.lastDiag.ok){dot.className='dot err';txt.textContent='Cloud ⚠';}else{dot.className='dot loc';txt.textContent='Locale';}$('stSync').textContent='Sync: '+(S.lastSync?hhmm(S.lastSync):'—')+' · coda '+outbox.length+(navigator.onLine?'':' · offline');const emptyCloud=cloud.on&&cloud.counts.ric===0&&cloud.counts.uni===0&&(S.spese.length+S.movimenti.length)>0;const cb=$('cloudBanner');cb.classList.toggle('on',emptyCloud&&!cloudBannerHidden&&!isLocked());if(emptyCloud)$('cloudBannerTxt').textContent='Cloud connesso ma vuoto: i tuoi dati sono solo su questo dispositivo. Pubblicali per metterli al sicuro.';$('authTxt').textContent=auth.user?(auth.user.email||'Account'):'Accedi';const locked=isLocked();document.body.classList.toggle('locked',locked);$('veil').classList.toggle('hide',!locked);$('vState').innerHTML=locked?'<span class="d"></span> SESSIONE BLOCCATA · NESSUN DATO CARICATO':'<span class="d"></span> SESSIONE SBLOCCATA';if(locked){closeDrawer();closeAllM();}const pid=(cloud.cfg&&cloud.cfg.projectId)||DEFAULT_CFG.projectId;$('vSub').textContent='GestioneFamiglia · progetto '+pid+' · accedi per vedere i tuoi dati';$('vLinkProvider').href='https://console.firebase.google.com/project/'+pid+'/authentication/providers';}
 function lockFlow(){cloud.unsub.forEach(x=>x());cloud.unsub=[];cloud.on=false;S.sel.clear();lastVisibleKeys=[];updateSyncUI();render();}
 function unlockFlow(){ensureDataLoaded();updateSyncUI();render();updateUndoUI();if(cloud.cfg&&!cloud.on)cloudConnectRaw(JSON.stringify(cloud.cfg),true).catch(()=>{});else flushOutbox();}
+
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Rete assente o blocco su '+src));document.head.appendChild(s);});}
 async function ensureApp(cfg){const existing=firebase.apps.find(a=>a.name==='gf');if(existing){const o=existing.options;if(o.apiKey===cfg.apiKey&&o.projectId===cfg.projectId)return existing;await existing.delete();auth.ready=false;}return firebase.initializeApp(cfg,'gf');}
 function bootAuth(){if(auth.booting)return auth.booting;auth.booting=(async()=>{if(!window.firebase){await withTimeout(loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'),15000,'Timeout rete SDK app');}if(!firebase.auth){await withTimeout(loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js'),15000,'Timeout rete SDK auth');}const app=await ensureApp(cloud.cfg||DEFAULT_CFG);const a=app.auth();try{await a.setPersistence(firebase.auth.Auth.Persistence.SESSION);}catch(e){try{await a.setPersistence(firebase.auth.Auth.Persistence.NONE);}catch(e2){}}a.onAuthStateChanged(u=>{if(u&&sessionFlag()){auth.user={email:u.email,uid:u.uid};auth.ready=true;$('vRetry').classList.add('hide');$('vErr').textContent='';renderAuth();unlockFlow();}else{auth.user=null;auth.ready=true;renderAuth();lockFlow();}});if(!sessionFlag()){try{await a.signOut();}catch(e){}auth.user=null;renderAuth();lockFlow();}else if(a.currentUser){auth.user={email:a.currentUser.email,uid:a.currentUser.uid};renderAuth();unlockFlow();}else{auth.user=null;renderAuth();lockFlow();}auth.ready=true;return a;})().catch(e=>{auth.booting=null;throw e;});return auth.booting;}
@@ -751,9 +781,11 @@ function rulesUid(){const u=auth.user?auth.user.uid:'IL_TUO_UID';return "rules_v
 function renderAuth(){const logged=!!auth.user&&sessionFlag();$('aSum').classList.toggle('ok',logged);$('aRing').textContent=logged?'🔒':'🔓';$('aTitle').textContent=logged?'Sessione sbloccata: solo tu':'Sessione bloccata';$('aSub').textContent=logged?'Le regole con il tuo UID rendono i dati leggibili solo dal tuo account.':'Accedi dalla schermata protetta per vedere i dati.';if(logged){$('aWho').textContent=auth.user.email;$('aUid').textContent=auth.user.uid;}}
 function authErrMsg(e){const c=e.code||'';if(c==='auth/operation-not-allowed')return 'Email/Password non attivo: Authentication → Sign-in method → Email/Password → Attiva → Salva, poi riprova.';if(c==='auth/unauthorized-domain')return 'Dominio non autorizzato: Authentication → Settings → Authorized domains → aggiungi il tuo dominio github.io.';if(c==='auth/invalid-email')return 'Email non valida.';if(c==='auth/weak-password')return 'Password troppo debole: almeno 6 caratteri.';if(c==='auth/email-already-in-use')return 'Email già registrata: usa «Accedi».';if(c==='auth/user-not-found'||c==='auth/wrong-password'||c==='auth/invalid-credential')return 'Credenziali errate: controlla email e password, oppure crea l\'account.';if(c==='auth/too-many-requests')return 'Troppi tentativi: aspetta qualche minuto.';if(c==='auth/network-request-failed')return 'Rete assente: riprova quando sei online.';if(/api-key|api_key/i.test(c))return 'API key non valida o limitata: usa la apiKey dell\'app Web e rimuovi le restrizioni in Google Cloud → Credenziali.';return e.message||String(e);}
 async function doAuth(mode){$('vErr').textContent='';const email=$('vEmail').value.trim(),pass=$('vPass').value;if(!email||!pass){$('vErr').textContent='Inserisci email e password.';return;}try{const a=await bootAuth();if(mode==='register')await a.createUserWithEmailAndPassword(email,pass);else await a.signInWithEmailAndPassword(email,pass);setSessionFlag(true);if(a.currentUser){auth.user={email:a.currentUser.email,uid:a.currentUser.uid};renderAuth();unlockFlow();}toast(mode==='register'?'Account creato: ora pubblica le regole solo-mio-UID':'Accesso effettuato ✓');}catch(e){$('vErr').textContent=authErrMsg(e);}}
+
 const RULES_PERSONAL="rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /{document=**} {\n      allow read, write: if true;\n    }\n  }\n}";
 const CFG_MODEL='const firebaseConfig = {\n  apiKey: "INCOLLA_API_KEY",\n  authDomain: "TUO-PROGETTO.firebaseapp.com",\n  projectId: "TUO-PROGETTO",\n  storageBucket: "TUO-PROGETTO.appspot.com",\n  messagingSenderId: "000000000000",\n  appId: "1:000000000000:web:xxxxxxxxxxxx"\n};';
 function parseConfigInput(raw){const t=String(raw||'').trim();if(!t)throw new Error('Campo vuoto: incolla la configurazione Firebase.');const warnings=[];let cfg=null,source='json';if(t.startsWith('<')&&t.includes('<plist')){source='plist-ios';const doc=new DOMParser().parseFromString(t,'application/xml');if(doc.querySelector('parsererror'))throw new Error('Il file GoogleService-Info.plist non è leggibile.');const map={};const keys=doc.querySelectorAll('dict > key');keys.forEach(k=>{const nxt=k.nextElementSibling;if(nxt&&nxt.tagName==='string')map[k.textContent]=nxt.textContent;});if(!map.API_KEY||!map.PROJECT_ID)throw new Error('Nel plist mancano API_KEY o PROJECT_ID.');cfg={apiKey:map.API_KEY,authDomain:map.PROJECT_ID+'.firebaseapp.com',projectId:map.PROJECT_ID,appId:map.GOOGLE_APP_ID||('1:0:ios:converted')};warnings.push('Configurazione da plist iOS: se la lettura fallisce con «API key not valid», usa la apiKey dell\'app Web.');}else{let body=t;const m=body.match(/\{[\s\S]*\}/);if(m)body=m[0];else if(/^AIza[0-9A-Za-z_\-]{10,}$/.test(t))throw new Error('Hai incollato solo la apiKey: serve l\'intero oggetto firebaseConfig.');try{cfg=JSON.parse(body);source='json';}catch(e){let js=body.replace(/\/\/[^\n]*/g,'').replace(/\/\*[\s\S]*?\*\//g,'');js=js.replace(/([{,]\s*)([A-Za-z0-9_]+)\s*:/g,'$1"$2":').replace(/'/g,'"').replace(/,\s*([}\]])/g,'$1');try{cfg=JSON.parse(js);source='js-console';}catch(e2){throw new Error('Testo non riconosciuto: incolla firebaseConfig (app Web), il JSON, oppure il GoogleService-Info.plist.');}}}const missing=['apiKey','projectId'].filter(k=>!cfg[k]);if(missing.length)throw new Error('Campi obbligatori mancanti: '+missing.join(', ')+'.');if(!cfg.authDomain)cfg.authDomain=cfg.projectId+'.firebaseapp.com';if(!cfg.appId){cfg.appId='1:0:web:placeholder';warnings.push('appId assente: aggiunto segnaposto.');}if(!/^AIza/.test(cfg.apiKey))warnings.push('La apiKey non inizia con «AIza»: controlla il valore.');if(!/^[a-z0-9-]+$/.test(cfg.projectId))warnings.push('projectId insolito: verifica che sia l\'ID progetto.');return{cfg,source,warnings};}
+
 const DIAG_DEFS=[{id:'env',label:'Ambiente della pagina'},{id:'cfg',label:'Configurazione Firebase'},{id:'sdk',label:'SDK Firebase (rete)'},{id:'init',label:'Inizializzazione progetto'},{id:'read',label:'Lettura Firestore (permessi)'},{id:'write',label:'Scrittura + cancellazione di prova'},{id:'cols',label:'Collection SpeseRicorrenti / MovimentiUnici'},{id:'local',label:'Salvataggio locale del dispositivo'},{id:'host',label:'Pubblicazione (GitHub Pages)'}];
 let diag={running:false,steps:[],err:0,warn:0};
 function diagReset(){diag={running:true,err:0,warn:0,steps:DIAG_DEFS.map(d=>({id:d.id,label:d.label,state:'wait',msg:'',fix:null}))};diagRender();}
@@ -761,6 +793,7 @@ function diagSet(id,state,msg,fix){const s=diag.steps.find(x=>x.id===id);if(!s)r
 function diagRender(){const list=$('dList');list.innerHTML=diag.steps.map((s,i)=>{const icon={ok:'✓',warn:'!',err:'✕',run:'…',wait:'·',skip:'–'}[s.state]||'·';let fixHtml='';if(s.fix){fixHtml='<details class="fix"><summary>Come risolvere</summary><div class="fb">'+esc(s.fix.text||'')+'</div>'+(s.fix.code?'<pre>'+esc(s.fix.code)+'</pre>':'')+'<div class="fa">'+(s.fix.code?'<button class="mini" data-copycode="'+esc(s.id)+'">⧉ Copia</button>':'')+(s.fix.link?'<a class="btn" target="_blank" rel="noopener" href="'+esc(s.fix.link)+'">↗ Apri</a>':'')+'</div></details>';}return'<div class="dstep"><div class="top"><span class="st '+s.state+'">'+icon+'</span><span>'+esc(s.label)+'</span><span class="n">'+pad(i+1)+'</span></div>'+(s.msg?'<p>'+esc(s.msg)+'</p>':'')+fixHtml+'</div>';}).join('');list.querySelectorAll('[data-copycode]').forEach(b=>b.onclick=()=>{const s=diag.steps.find(x=>x.id===b.dataset.copycode);if(s&&s.fix&&s.fix.code)copyText(s.fix.code);});const sum=$('dSum'),ring=$('dRing'),ti=$('dTitle'),su=$('dSub');sum.classList.remove('ok','err');if(diag.running){ring.textContent='…';ti.textContent='Verifica in corso…';su.textContent='Controllo passo passo: ambiente, configurazione, rete, permessi, scrittura, collection e salvataggio locale.';}else if(!diag.steps.length||diag.steps.every(s=>s.state==='wait')){ring.textContent='◔';ti.textContent='Mai verificato';su.textContent='Incolla la configurazione e premi «Verifica impostazioni».';}else if(diag.err){sum.classList.add('err');ring.textContent='✕';ti.textContent=diag.err+' problem'+(diag.err===1?'a':'i')+' da correggere';su.textContent='Apri «Come risolvere» sulle righe rosse: correzione esatta e link alla console.';}else if(diag.warn){ring.textContent='!';ti.textContent='Tutto funziona · '+diag.warn+' avviso'+(diag.warn===1?'':'i');su.textContent='Nessun blocco: gli avvisi sono consigli di configurazione.';}else{sum.classList.add('ok');ring.textContent='✓';ti.textContent='Tutto OK · cloud pronto';su.textContent='Lettura, scrittura e collection verificate: i dati si sincronizzano e restano anche in locale.';}const pid=(cloud.cfg&&cloud.cfg.projectId)||DEFAULT_CFG.projectId;$('lnkConsole').href='https://console.firebase.google.com/project/'+pid+'/overview';$('lnkData').href='https://console.firebase.google.com/project/'+pid+'/firestore/data';$('lnkRules').href='https://console.firebase.google.com/project/'+pid+'/firestore/rules';$('lnkWebApp').href='https://console.firebase.google.com/project/'+pid+'/settings/general/web';}
 function rulesFix(extra){return{text:(extra||'')+'Apri Firestore → Regole, sostituisci e pubblica. Per dati sensibili usa le regole solo-mio-UID dal pannello Account.',code:RULES_PERSONAL,link:'https://console.firebase.google.com/project/'+((cloud.cfg&&cloud.cfg.projectId)||DEFAULT_CFG.projectId)+'/firestore/rules'};}
 async function runDiagnostics(cfg,source,warnings){diagReset();cloud.cfg=cfg;cloud.src=source;const pid=cfg.projectId;const proto=location.protocol;if(proto==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')diagSet('env','ok','Pagina servita via '+proto+'//'+location.hostname+': contesto adatto a Firestore.');else if(proto==='file:')diagSet('env','warn','Aperta come file locale (file://): per uso stabile pubblica su GitHub Pages.');else diagSet('env','warn','Protocollo '+proto+': preferisci https.');let cfgMsg='projectId «'+pid+'» · apiKey '+cfg.apiKey.slice(0,8)+'… · origine: '+(source==='plist-ios'?'plist iOS':source==='js-console'?'oggetto JS console':'JSON');if(warnings&&warnings.length)diagSet('cfg','warn',cfgMsg+' — '+warnings.join(' '),{text:'Per dati sensibili usa la apiKey dell\'app Web.',link:'https://console.firebase.google.com/project/'+pid+'/settings/general/web'});else diagSet('cfg','ok',cfgMsg);let db=null;try{diagSet('sdk','run','Caricamento SDK da gstatic.com…');if(!window.firebase){await withTimeout(loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'),15000,'Timeout rete SDK app');await withTimeout(loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'),15000,'Timeout rete SDK firestore');}else if(!firebase.firestore){await withTimeout(loadScript('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js'),15000,'Timeout rete SDK firestore');}diagSet('sdk','ok','SDK Firebase caricato (compat 10.12.2).');}catch(e){diagSet('sdk','err','Impossibile caricare l\'SDK: '+e.message,{text:'Controlla connessione e blocchi contenuti/estensioni, poi riprova.',link:'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js'});diag.steps.filter(s=>['init','read','write','cols'].includes(s.id)).forEach(s=>diagSet(s.id,'skip','Saltato: SDK non disponibile.'));diag.running=false;diagRender();return false;}try{diagSet('init','run','Inizializzazione app…');const app=await withTimeout(ensureApp(cfg),10000,'Timeout inizializzazione');db=app.firestore();cloud.db=db;diagSet('init','ok','App «gf» inizializzata sul progetto '+pid+'.');}catch(e){diagSet('init','err','Inizializzazione fallita: '+e.message,{text:'Ricopia il firebaseConfig completo dalla console (app Web).',link:'https://console.firebase.google.com/project/'+pid+'/settings/general/web'});diag.steps.filter(s=>['read','write','cols'].includes(s.id)).forEach(s=>diagSet(s.id,'skip','Saltato.'));diag.running=false;diagRender();return false;}try{diagSet('read','run','Lettura di prova su SpeseRicorrenti…');const snap=await withTimeout(db.collection('SpeseRicorrenti').limit(1).get(),15000,'Timeout lettura');diagSet('read','ok','Lettura riuscita ('+snap.size+' document'+(snap.size===1?'o':'i')+' nel campione).');}catch(e){const code=e.code||'';if(code==='permission-denied'){diagSet('read','err','Permesso negato: le regole richiedono il login.',{text:'Accedi dalla schermata protetta, poi riprova la verifica.',link:'#'});}else if(code==='unauthenticated'||/API key not valid|API_KEY_INVALID|blocked/i.test(e.message||''))diagSet('read','err','Chiave API rifiutata: '+e.message,{text:'Usa la apiKey dell\'app Web (console → Impostazioni progetto → Le tue app → </>).',link:'https://console.firebase.google.com/project/'+pid+'/settings/general/web'});else if(code==='unavailable'||code==='deadline-exceeded')diagSet('read','err','Firestore non raggiungibile: '+e.message,{text:'Verifica che il database esista (console → Firestore).',link:'https://console.firebase.google.com/project/'+pid+'/firestore'});else diagSet('read','err','Lettura fallita: '+e.message,rulesFix(''));diag.steps.filter(s=>['write','cols'].includes(s.id)).forEach(s=>diagSet(s.id,'skip','Saltato: lettura non riuscita.'));diag.running=false;diagRender();return false;}const probeId='verifica-'+Date.now();try{diagSet('write','run','Scrittura di prova in _diagnostica…');await withTimeout(db.collection('_diagnostica').doc(probeId).set({ts:new Date().toISOString(),probe:true}),15000,'Timeout scrittura');try{await withTimeout(db.collection('_diagnostica').doc(probeId).delete(),10000,'Timeout cancellazione');diagSet('write','ok','Scrittura e cancellazione riuscite. Documento di prova rimosso.');}catch(e2){diagSet('write','warn','Scrittura OK ma cancellazione bloccata: resta «'+probeId+'» in _diagnostica.',rulesFix(''));}}catch(e){if((e.code||'')==='permission-denied')diagSet('write','err','Permesso negato in scrittura.',rulesFix(''));else diagSet('write','err','Scrittura fallita: '+e.message,rulesFix(''));diag.steps.filter(s=>['cols'].includes(s.id)).forEach(s=>diagSet(s.id,'skip','Saltato.'));diag.running=false;diagRender();return false;}try{diagSet('cols','run','Conteggio collection…');const r=await withTimeout(db.collection('SpeseRicorrenti').get(),15000,'Timeout conteggio');const u=await withTimeout(db.collection('MovimentiUnici').get(),15000,'Timeout conteggio');cloud.counts={ric:r.size,uni:u.size};if(r.size===0&&u.size===0)diagSet('cols','warn','Collection vuote: normale al primo avvio. Usa «⬆ Pubblica locali».');else diagSet('cols','ok','SpeseRicorrenti: '+r.size+' · MovimentiUnici: '+u.size+'.');}catch(e){diagSet('cols','warn','Conteggio non riuscito: '+e.message);}try{const k='gf_probe';localStorage.setItem(k,'1');localStorage.removeItem(k);diagSet('local','ok','localStorage disponibile: '+S.spese.length+' ricorrenti + '+S.movimenti.length+' una tantum sul dispositivo.');}catch(e){diagSet('local','err','localStorage non disponibile: usa Export CSV come backup.',{text:'Esci dalla navigazione privata o consenti i dati del sito.'});}if(/github\.io$/.test(location.hostname))diagSet('host','ok','Pubblicata su GitHub Pages ('+location.hostname+').');else if(proto==='file:')diagSet('host','warn','Non pubblicata: attiva Settings → Pages per usarla da iPhone/iPad.',{text:'Repo → Settings → Pages → Deploy from a branch → main → /(root) → Save.',link:'https://github.com/'});else diagSet('host','ok','Origine: '+location.hostname+'.');diag.running=false;diagRender();return diag.err===0;}
+
 function mergeFromCloud(colName,cloudDocs,localArr){const pm=pendingMap();const cloudIds=new Set(cloudDocs.map(d=>d.id));const merged=cloudDocs.map(d=>{const p=pm[colName+':'+d.id];if(p&&p.type==='set'){const loc=localArr.find(x=>x.id===d.id);if(loc)return loc;}return d;});localArr.forEach(l=>{if(cloudIds.has(l.id))return;const p=pm[colName+':'+l.id];if(p&&p.type==='set')merged.push(l);else if(!cloud.bootstrapped&&cloud.counts.ric===0&&cloud.counts.uni===0)merged.push(l);});return merged;}
 function attachCloud(){const db=cloud.db;if(!db)return;if(isLocked()){updateSyncUI();return;}cloud.unsub.forEach(u=>u());cloud.unsub=[];cloud.unsub.push(db.collection('SpeseRicorrenti').onSnapshot(snap=>{if(isLocked())return;cloud.ids.ric=new Set(snap.docs.map(d=>d.id));cloud.counts.ric=snap.size;const docs=snap.docs.map(d=>Object.assign({mesiEsclusi:[],importiMensili:{},dateOverrides:{},dateNotes:{},amountNotes:{},extra:{}},d.data(),{id:d.id}));if(snap.empty&&!cloud.bootstrapped&&(S.spese.length+S.movimenti.length)>0){cloud.bootstrapped=true;cloudReconcileSilent();return;}cloud.bootstrapped=true;S.spese=mergeFromCloud('SpeseRicorrenti',docs,S.spese);S.lastSync=new Date().toISOString();saveLocal();render();updateSyncUI();renderSync();checkUpcoming();},err=>{toast('Cloud: '+err.message,'err');}));cloud.unsub.push(db.collection('MovimentiUnici').onSnapshot(snap=>{if(isLocked())return;cloud.ids.uni=new Set(snap.docs.map(d=>d.id));cloud.counts.uni=snap.size;const docs=snap.docs.map(d=>Object.assign({extra:{}},d.data(),{id:d.id}));if(snap.empty&&!cloud.bootstrapped&&(S.spese.length+S.movimenti.length)>0){cloud.bootstrapped=true;cloudReconcileSilent();return;}cloud.bootstrapped=true;S.movimenti=mergeFromCloud('MovimentiUnici',docs,S.movimenti);S.lastSync=new Date().toISOString();saveLocal();render();updateSyncUI();renderSync();checkUpcoming();},err=>{toast('Cloud: '+err.message,'err');}));cloud.unsub.push(db.collection('Balances').onSnapshot(snap=>{if(isLocked())return;const bal={};snap.docs.forEach(d=>{const v=d.data();if(v&&v.conto)bal[v.conto]={saldo:v.saldo||0,data:v.data||''};});balances=bal;saveBalances();render();},err=>{toast('Cloud balances: '+err.message,'err');});cloud.on=true;saveLocal();cloudUI();updateSyncUI();flushOutbox();}
 async function cloudConnectRaw(raw,attach){let parsed;try{parsed=parseConfigInput(raw);}catch(e){toast(e.message,'err');$('clStatus').textContent='Errore configurazione: '+e.message;diagReset();diagSet('cfg','err',e.message,{text:'Premi «Config progetto» per reinserire quella vera, oppure incolla firebaseConfig dalla console.',link:'https://console.firebase.google.com/'});diag.running=false;diagRender();return false;}$('srcBadge').classList.remove('hide');$('srcBadge').textContent=parsed.source==='plist-ios'?'plist iOS → convertito':parsed.source==='js-console'?'oggetto JS console':'JSON';const ok=await runDiagnostics(parsed.cfg,parsed.source,parsed.warnings);cloud.lastDiag={ok,err:diag.err,warn:diag.warn,at:new Date().toISOString()};if(ok&&attach){attachCloud();if(cloud.on){toast('Connesso a Firebase ✓');$('clStatus').textContent='Connesso al progetto '+parsed.cfg.projectId+' · sync in tempo reale attiva.';closeM('#mCloud');}}else if(ok){$('clStatus').textContent='Verifica superata: premi «Verifica e connetti» per attivare la sincronizzazione.';cloudUI();}else{$('clStatus').textContent='Verifica fallita: '+diag.err+' error'+(diag.err===1?'e':'i')+'. Correggi le righe rosse.';cloudUI();}saveLocal();updateSyncUI();return ok;}
@@ -770,7 +803,9 @@ function cloudDel(col,id){if(!cloud.cfg||isLocked())return;enqueue({type:'del',c
 function cloudReconcileSilent(){if(!cloud.on||!cloud.db||isLocked())return;const batch=cloud.db.batch();const ricIds=new Set(S.spese.map(s=>s.id)),uniIds=new Set(S.movimenti.map(m=>m.id));S.spese.forEach(s=>{const o=Object.assign({},s);delete o.id;batch.set(cloud.db.collection('SpeseRicorrenti').doc(s.id),o);});S.movimenti.forEach(m=>{const o=Object.assign({},m);delete o.id;batch.set(cloud.db.collection('MovimentiUnici').doc(m.id),o);});cloud.ids.ric.forEach(id=>{if(!ricIds.has(id))batch.delete(cloud.db.collection('SpeseRicorrenti').doc(id));});cloud.ids.uni.forEach(id=>{if(!uniIds.has(id))batch.delete(cloud.db.collection('MovimentiUnici').doc(id));});batch.commit().then(()=>{outbox=[];saveOutbox();S.lastSync=new Date().toISOString();saveLocal();updateSyncUI();renderSync();}).catch(e=>toast('Cloud sync: '+e.message,'err'));}
 function cloudReconcile(){if(!cloud.on||!cloud.db){toast('Prima connetti (Verifica e connetti)','warn');return;}cloudReconcileSilent();toast('Dati locali pubblicati sul cloud ✓');}
 function cloudUI(){$('clStatus').textContent=cloud.on?'Connesso al progetto: '+cloud.cfg.projectId:(cloud.cfg?'Configurazione presente ma non connessa.':'Non connesso. I dati restano su questo dispositivo.');updateSyncUI();}
+
 function renderSync(){if(!$('mSync').classList.contains('open'))return;const rows=[];const add=(state,label,msg)=>rows.push({state,label,msg});add(cloud.on?'ok':'warn','Connessione cloud',cloud.on?'Connesso a '+cloud.cfg.projectId+' · listener attivi.':'Non connesso: dati solo su questo dispositivo.');add(isLocked()?'err':'ok','Sessione',isLocked()?'Bloccata: nessun dato visibile.':'Sbloccata come '+auth.user.email+' · regole solo-mio-UID consigliate.');add(navigator.onLine?'ok':'warn','Rete',navigator.onLine?'Online: le scritture partono subito.':'Offline: le modifiche restano in coda.');add(outbox.length?'warn':'ok','Coda scritture',outbox.length?outbox.length+' operazion'+(outbox.length===1?'e':'i')+' in attesa.':'Nessuna scrittura in attesa.');add(cloud.counts.ric+cloud.counts.uni>0?'ok':'warn','Dati sul cloud','SpeseRicorrenti: '+cloud.counts.ric+' · MovimentiUnici: '+cloud.counts.uni+(cloud.counts.ric+cloud.counts.uni===0?' — usa «Pubblica locali».':''));add('ok','Dati su questo dispositivo',S.spese.length+' ricorrenti · '+S.movimenti.length+' una tantum · salvataggio '+(S.lastSave?hhmm(S.lastSave):'—'));const bkAge=backups.length?(Date.now()-new Date(backups[0].at).getTime())/3600000:Infinity;add(bkAge<24?'ok':'warn','Backup locale',backups.length?backups.length+' backup · ultimo '+new Date(backups[0].at).toLocaleString('it-IT'):'Nessun backup: premi «Backup ora».');const demoN=S.spese.filter(s=>s.demo).length+S.movimenti.filter(m=>m.demo).length;add(demoN?'warn':'ok','Voci dimostrative',demoN?demoN+' voci di esempio presenti.':'Nessuna voce demo.');$('sList').innerHTML=rows.map(r=>'<div class="dstep"><div class="top"><span class="st '+r.state+'">'+({ok:'✓',warn:'!',err:'✕'}[r.state])+'</span><span>'+esc(r.label)+'</span></div><p>'+esc(r.msg)+'</p></div>').join('');const safe=cloud.on&&navigator.onLine&&!outbox.length&&(cloud.counts.ric+cloud.counts.uni)>0&&!isLocked();const sum=$('sSum');sum.classList.toggle('ok',safe);sum.classList.toggle('err',!safe);$('sRing').textContent=safe?'✓':'!';$('sTitle').textContent=safe?'I tuoi dati sono al sicuro':'Completa la messa in sicurezza';$('sSub').textContent=safe?'Cloud + copia locale + backup attivi. Ultimo sync '+(S.lastSync?hhmm(S.lastSync):'—')+'.':'Segui le righe gialle/rosse: accedi, pubblica, sincronizza o crea un backup.';$('bkList').innerHTML=backups.length?backups.map((b,i)=>'<div class="bkrow"><span class="when">'+new Date(b.at).toLocaleString('it-IT')+'</span><span class="grow">'+b.spese.length+' ric · '+b.movimenti.length+' uni</span><button class="mini" data-bkr="'+i+'">Ripristina</button><button class="mini" data-bke="'+i+'">Export</button></div>').join(''):'<div class="empty"><span class="glyph">💾</span>Nessun backup ancora</div>';$$('#bkList [data-bkr]').forEach(b=>b.onclick=()=>{const bk=backups[+b.dataset.bkr];if(!bk)return;cfCb=()=>mutate(()=>{S.spese=JSON.parse(JSON.stringify(bk.spese));S.movimenti=JSON.parse(JSON.stringify(bk.movimenti));cloudReconcileSilent();},'Backup ripristinato');$('cfMsg').textContent='Ripristinare il backup del '+new Date(bk.at).toLocaleString('it-IT')+'? (annullabile con Ctrl+Z)';openM('#mConfirm');});$$('#bkList [data-bke]').forEach(b=>b.onclick=()=>{const bk=backups[+b.dataset.bke];if(!bk)return;const saved={spese:S.spese,movimenti:S.movimenti};S.spese=bk.spese;S.movimenti=bk.movimenti;const csv=buildCSV({periodo:'anno',anno:S.anno,mese:S.mese,annoF:S.anno,da:S.da,a:S.a,conti:new Set(CONTI.map(c=>c.id)),tipi:new Set(['uscita','entrata','trasferimento'])});S.spese=saved.spese;S.movimenti=saved.movimenti;download('Backup_'+iso(new Date(bk.at))+'.csv',csv);toast('Backup esportato');});$('sDemo').disabled=demoN===0;}
+
 function rangePeriodo(p,anno,mese,annoF,da,a){if(p==='mese')return[new Date(anno,mese-1,1,12),lastDay(anno,mese)];if(p==='3mesi')return[new Date(anno,mese-3,1,12),lastDay(anno,mese)];if(p==='6mesi')return[new Date(anno,mese-6,1,12),lastDay(anno,mese)];if(p==='anno')return[new Date(annoF,0,1,12),new Date(annoF,11,31,12)];return[fromIso(da),fromIso(a)];}
 function screenRange(){return rangePeriodo(S.periodo,S.anno,S.mese,S.annoFiltro,S.da,S.a);}
 function filterActive(){return !!(S.q||S.tipo!=='tutti'||S.conto!=='tutti'||S.periodo!=='mese'||S.pendingOnly);}
@@ -789,54 +824,33 @@ function fieldById(id){return prefs.fields.find(f=>f.id===id);}
 function extraLabel(f,v){if(v==null||v==='')return '(vuoto)';if(f&&f.type==='bool')return v===true||v==='true'?'Sì':'No';return String(v);}
 function recordOfMeta(meta){return meta.kind==='ric'?S.spese.find(x=>x.id===meta.src):S.movimenti.find(x=>x.id===meta.src);}
 function calcSaldo(contoId,ini,fin){const bal=balances[contoId];if(!bal||!bal.data)return null;const balDate=fromIso(bal.data);const calcStart=balDate>ini?balDate:ini;const calcEnd=fin;if(calcStart>calcEnd)return bal.saldo;let saldo=bal.saldo;const[bC,cC]=contoId.split('-');for(const s of S.spese){const isOrig=s.banca===bC&&s.conto===cC;const isDest=s.tipo==='trasferimento'&&s.bancaDestinazione===bC&&s.contoDestinazione===cC;if(!isOrig&&!isDest)continue;for(const oc of expand(s,calcStart,calcEnd)){const eff=effImporto(s,oc.ym);if(isOrig)saldo+=eff;else if(isDest)saldo-=eff;}}for(const m of S.movimenti){const d=fromIso(m.data);if(d<calcStart||d>calcEnd)continue;const isOrig=m.banca===bC&&m.conto===cC;const isDest=m.tipo==='trasferimento'&&m.bancaDestinazione===bC&&m.contoDestinazione===cC;if(isOrig)saldo+=m.importo;else if(isDest)saldo-=m.importo;}return saldo;}
+
 function updateSelectionUI(){$$('#board .row').forEach(r=>{const on=S.sel.has(r.dataset.key);r.classList.toggle('sel',on);const ck=r.querySelector('.ck');if(ck)ck.checked=on;});const n=S.sel.size;$('btnDup').disabled=n!==1;$('bulkBar').classList.toggle('on',n>=1);$('bulkCount').textContent=fmtInt(n);const showSelAll=!isLocked()&&filterActive()&&lastVisibleKeys.length>1;$('btnSelAll').classList.toggle('hide',!showSelAll);if(showSelAll){const allOn=lastVisibleKeys.every(k=>S.sel.has(k));$('btnSelAll').innerHTML=(allOn?'☐ Deseleziona tutti':'☑ Seleziona tutti')+' <b>'+fmtInt(lastVisibleKeys.length)+'</b>';$('btnSelAll').classList.toggle('primary',allOn);}}
 function toggleSel(key,meta){if(S.sel.has(key))S.sel.delete(key);else S.sel.set(key,meta);updateSelectionUI();}
 function clearSelection(msg){if(!S.sel.size)return;S.sel.clear();updateSelectionUI();if(msg)toast(msg);}
 function selectAllFiltered(){const allOn=lastVisibleKeys.every(k=>S.sel.has(k));if(allOn){lastVisibleKeys.forEach(k=>S.sel.delete(k));}else{const[ini,fin]=screenRange();const cols=S.conto==='tutti'?S.order:S.order.filter(id=>id===S.conto);cols.forEach(id=>occurrences(id,ini,fin).forEach(o=>S.sel.set(o.key,{kind:o.kind,src:o.src,ym:o.ym,col:o.col})));}updateSelectionUI();}
+
 function badge(b,c){return'<span class="badge '+b+'" title="Banca '+(b==='F'?'Fineco':'Intesa')+'">'+(b==='F'?'FINECO':'INTESA')+'</span><span class="badge '+c+'" title="Conto '+(CONTO_LBL[c]||c)+'">'+(CONTO_LBL[c]||c)+'</span>';}
-function render(){
-  if(isLocked()){lastVisibleKeys=[];g_exact=false;$('totals').innerHTML='';$('board').innerHTML='';$('anTiles').innerHTML='';$('anBars').innerHTML='';$('trend').innerHTML='';$('trendLegend').innerHTML='';$('pendCount').textContent='0';$('stCounts').textContent='';$('banner').classList.remove('on');$('upcomingBanner').classList.remove('on');updateSelectionUI();updateSyncUI();return;}
-  g_exact=!!S.q&&knownNames().has(S.q.trim().toLowerCase());
-  const[ini,fin]=screenRange();
-  const visible=S.conto==='tutti'?S.order:S.order.filter(id=>id===S.conto);
-  const data={};visible.forEach(id=>data[id]=occurrences(id,ini,fin));
-  lastVisibleKeys=[];visible.forEach(id=>data[id].forEach(o=>lastVisibleKeys.push(o.key)));
-  $('totals').innerHTML=visible.map(id=>{
-    const c=CONTI.find(x=>x.id===id);
-    const t=totalsOf(data[id]);
-    const sld=calcSaldo(id,ini,fin);
-    const bln=balances[id];
-    const balHtml=bln
-      ?'<div class="tline"><span>Saldo calcolato</span><b class="'+clsAmt(sld)+'">'+money(sld)+'<button class="bal-edit" data-conto="'+id+'" title="Modifica saldo iniziale">✎</button></b></div>'
-      :'<div class="tline"><span>Saldo iniziale</span><button class="bal-edit" data-conto="'+id+'" title="Imposta saldo iniziale">⚙ Imposta</button></div>';
-    return'<div class="tcard" style="--acc:'+c.acc+'"><div class="head">'+badge(c.b,c.c)+'<span class="net '+clsAmt(t.net)+'">'+money(t.net)+'</span></div><div class="tline"><span>Entrate</span><b class="pos">'+money(t.e)+'</b></div><div class="tline"><span>Uscite</span><b class="neg">'+money(t.u)+'</b></div><div class="tline"><span>Trasf.</span><b class="tra">'+money(t.t)+'</b></div>'+balHtml+'</div>';
-  }).join('');
-  $$('#totals .bal-edit').forEach(el=>el.onclick=()=>openBalanceModal(el.dataset.conto));
-  $('board').innerHTML=visible.map(id=>{
-    const c=CONTI.find(x=>x.id===id);
-    const list=data[id];
-    const t=totalsOf(list);
-    const rows=list.length?list.map(o=>{
-      const sel=S.sel.has(o.key);
-      const ico=o.tipo==='trasferimento'?'<span class="ico trasf" title="Trasferimento">⇄</span>':(o.kind==='ric'?'<span class="ico ric" title="Ricorrente">↻</span>':'<span class="ico uni" title="Una tantum">◦</span>');
-      const modTags=(o.hasDateMod?'<span class="modTag" title="Data modificata">📅</span>':'')+(o.hasAmountMod?'<span class="modTag" title="Importo modificato">💰</span>':'');
-      const dateColor=o.hasDateMod?'style="color:var(--mod-date)"':'';
-      const amtClass=o.hasAmountMod?(o.val<0?'neg':'pos'):(o.pending?'tra':clsAmt(o.val,o.tipo));
-      return'<div class="row'+(sel?' sel':'')+(o.pending?' pending':'')+'" data-key="'+esc(o.key)+'" data-kind="'+o.kind+'" data-src="'+esc(o.src)+'" data-ym="'+(o.ym||'')+'" data-col="'+id+'" title="'+(o.pending?'Importo 0: da aggiornare con il dato reale · ':'')+'Doppio clic sulla voce: dettaglio · Casellina: selezione"><input type="checkbox" class="ck" data-key="'+esc(o.key)+'"'+(sel?' checked':'')+' title="Seleziona (non apre il dettaglio)" aria-label="Seleziona '+esc(o.nome)+'">'+ico+'<div class="txt"><b>'+esc(o.nome)+(o.pending?'<span class="pendTag">da aggiornare</span>':'')+(o.variabile&&!o.pending?'<span class="varTag" title="Importi variabili per mese">var</span>':'')+(o.demo?'<span class="demoTag">demo</span>':'')+modTags+'</b><small '+dateColor+'>'+dm(o.data)+(o.hasDateMod?' ✎':'')+(o.freq==='trimestrale'?' · trim':o.freq==='annuale'?' · ann':'')+' '+esc(dirLabel(o,id))+'</small>'+(o.dateNote?'<small style="color:var(--mod-date);font-size:9px;display:block">📝 '+esc(o.dateNote)+'</small>':'')+(o.amountNote?'<small style="color:'+(o.val<0?'var(--mod-amount-out)':'var(--mod-amount-in)')+';font-size:9px;display:block">📝 '+esc(o.amountNote)+'</small>':'')+'</div><span class="amt '+amtClass+'">'+money(o.val)+'</span></div>';
-    }).join(''):'<div class="empty"><span class="glyph">🗂</span>'+(S.pendingOnly?'Nessuna voce da aggiornare in questo periodo':'Nessuna spesa in questo periodo')+'</div>';
-    return'<section class="col" data-col="'+id+'"><div class="colhead" draggable="true" data-col="'+id+'" title="Trascina per riordinare le colonne"><span class="grip">⠿</span>'+badge(c.b,c.c)+'<span class="cnt">'+fmtInt(list.length)+'</span><span class="net '+clsAmt(t.net)+'">'+money(t.net)+'</span></div><div class="collist">'+rows+'</div></section>';
-  }).join('');
-  const pendN=visible.reduce((a,id)=>a+data[id].filter(o=>o.pending).length,0);
-  $('pendCount').textContent=fmtInt(pendN);
-  $('btnPending').classList.toggle('primary',S.pendingOnly);
-  renderAnalysis();
-  const active=filterActive();
-  const bn=$('banner');bn.classList.toggle('on',active);
-  if(active){const f=new Intl.DateTimeFormat('it-IT',{month:'short',year:'numeric'});const desc=S.periodo==='mese'?MESI[S.mese-1]+' '+S.anno:S.periodo==='3mesi'?'ultimi 3 mesi':S.periodo==='6mesi'?'ultimi 6 mesi':S.periodo==='anno'?'Anno '+S.annoFiltro:f.format(fromIso(S.da))+' – '+f.format(fromIso(S.a));bn.textContent='Mostrando: '+desc+(S.pendingOnly?' · solo da aggiornare':'')+(S.q?(g_exact?' · ricerca esatta "'+S.q+'"':' · ricerca "'+S.q+'"'):'')+(S.tipo!=='tutti'?' · '+S.tipo:'')+(S.conto!=='tutti'?' · '+S.conto:'');}
-  $('stCounts').textContent=fmtInt(S.spese.length)+' ricorrenti · '+fmtInt(S.movimenti.length)+' una tantum';
-  document.body.classList.toggle('compact',S.density==='compatto');
-  updateSelectionUI();
-  updateSyncUI();
+function render(){if(isLocked()){lastVisibleKeys=[];g_exact=false;$('totals').innerHTML='';$('board').innerHTML='';$('anTiles').innerHTML='';$('anBars').innerHTML='';$('trend').innerHTML='';$('trendLegend').innerHTML='';$('pendCount').textContent='0';$('stCounts').textContent='';$('banner').classList.remove('on');$('upcomingBanner').classList.remove('on');updateSelectionUI();updateSyncUI();return;}g_exact=!!S.q&&knownNames().has(S.q.trim().toLowerCase());const[ini,fin]=screenRange();const visible=S.conto==='tutti'?S.order:S.order.filter(id=>id===S.conto);const data={};visible.forEach(id=>data[id]=occurrences(id,ini,fin));lastVisibleKeys=[];visible.forEach(id=>data[id].forEach(o=>lastVisibleKeys.push(o.key)));$('totals').innerHTML=visible.map(id=>{const c=CONTI.find(x=>x.id===id);const t=totalsOf(data[id]);const saldo=calcSaldo(id,ini,fin);const bal=balances[id];const balHtml=bal?('<div class="tline"><span>Saldo calcolato</span><b class="'+clsAmt(saldo)+'">'+money(saldo)+'<button class="bal-edit" data-conto="'+id+'" title="Modifica saldo iniziale">✎</button></b></div>'):('<div class="tline"><span>Saldo iniziale</span><button class="bal-edit" data-conto="'+id+'" title="Imposta saldo iniziale">⚙ Imposta</button></div>');return'<div class="tcard" style="--acc:'+c.acc+'"><div class="head">'+badge(c.b,c.c)+'<span class="net '+clsAmt(t.net)+'">'+money(t.net)+'</span></div>'+'<div class="tline"><span>Entrate</span><b class="pos">'+money(t.e)+'</b></div>'+'<div class="tline"><span>Uscite</span><b class="neg">'+money(t.u)+'</b></div>'+'<div class="tline"><span>Trasf.</span><b class="tra">'+money(t.t)+'</b></div>'+balHtml+'</div>';}).join('');
+$$('.bal-edit').forEach(el=>el.onclick=()=>openBalanceModal(el.dataset.conto));
+$('board').innerHTML=visible.map(id=>{const c=CONTI.find(x=>x.id===id);const list=data[id];const t=totalsOf(list);const rows=list.length?list.map(o=>{const sel=S.sel.has(o.key);const ico=o.tipo==='trasferimento'?'<span class="ico trasf" title="Trasferimento">⇄</span>':(o.kind==='ric'?'<span class="ico ric" title="Ricorrente">↻</span>':'<span class="ico uni" title="Una tantum">◦</span>');const modTags=(o.hasDateMod?'<span class="modTag" title="Data modificata">📅</span>':'')+(o.hasAmountMod?'<span class="modTag" title="Importo modificato">💰</span>':'');const dateColor=o.hasDateMod?'style="color:var(--mod-date)"':'';const amtClass=o.hasAmountMod?(o.val<0?'neg':'pos'):(o.pending?'tra':clsAmt(o.val,o.tipo));return'<div class="row'+(sel?' sel':'')+(o.pending?' pending':'')+'" data-key="'+esc(o.key)+'" data-kind="'+o.kind+'" data-src="'+esc(o.src)+'" data-ym="'+(o.ym||'')+'" data-col="'+id+'" title="'+(o.pending?'Importo 0: da aggiornare con il dato reale · ':'')+'Doppio clic sulla voce: dettaglio · Casellina: selezione">'+
+  '<input type="checkbox" class="ck" data-key="'+esc(o.key)+'"'+(sel?' checked':'')+' title="Seleziona (non apre il dettaglio)" aria-label="Seleziona '+esc(o.nome)+'">'+ico+
+  '<div class="txt"><b>'+esc(o.nome)+(o.pending?'<span class="pendTag">da aggiornare</span>':'')+(o.variabile&&!o.pending?'<span class="varTag" title="Importi variabili per mese">var</span>':'')+(o.demo?'<span class="demoTag">demo</span>':'')+modTags+'</b><small '+dateColor+'>'+dm(o.data)+(o.hasDateMod?' ✎':'')+(o.freq==='trimestrale'?' · trim':o.freq==='annuale'?' · ann':'')+' '+esc(dirLabel(o,id))+'</small>'+(o.dateNote?'<small style="color:var(--mod-date);font-size:9px;display:block">📝 '+esc(o.dateNote)+'</small>':'')+(o.amountNote?'<small style="color:'+(o.val<0?'var(--mod-amount-out)':'var(--mod-amount-in)')+';font-size:9px;display:block">📝 '+esc(o.amountNote)+'</small>':'')+'</div>'+
+  '<span class="amt '+amtClass+'">'+money(o.val)+'</span></div>';}).join(''):'<div class="empty"><span class="glyph">🗂</span>'+(S.pendingOnly?'Nessuna voce da aggiornare in questo periodo':'Nessuna spesa in questo periodo')+'</div>';
+return'<section class="col" data-col="'+id+'"><div class="colhead" draggable="true" data-col="'+id+'" title="Trascina per riordinare le colonne">'+
+  '<span class="grip">⠿</span>'+badge(c.b,c.c)+'<span class="cnt">'+fmtInt(list.length)+'</span><span class="net '+clsAmt(t.net)+'">'+money(t.net)+'</span></div>'+
+  '<div class="collist">'+rows+'</div></section>';}).join('');
+const pendN=visible.reduce((a,id)=>a+data[id].filter(o=>o.pending).length,0);
+$('pendCount').textContent=fmtInt(pendN);
+$('btnPending').classList.toggle('primary',S.pendingOnly);
+renderAnalysis();
+const active=filterActive();
+const b=$('banner');b.classList.toggle('on',active);
+if(active){const f=new Intl.DateTimeFormat('it-IT',{month:'short',year:'numeric'});const desc=S.periodo==='mese'?MESI[S.mese-1]+' '+S.anno:S.periodo==='3mesi'?'ultimi 3 mesi':S.periodo==='6mesi'?'ultimi 6 mesi':S.periodo==='anno'?'Anno '+S.annoFiltro:f.format(fromIso(S.da))+' – '+f.format(fromIso(S.a));b.textContent='Mostrando: '+desc+(S.pendingOnly?' · solo da aggiornare':'')+(S.q?(g_exact?' · ricerca esatta "'+S.q+'"':' · ricerca "'+S.q+'"'):'')+(S.tipo!=='tutti'?' · '+S.tipo:'')+(S.conto!=='tutti'?' · '+S.conto:'');}
+$('stCounts').textContent=fmtInt(S.spese.length)+' ricorrenti · '+fmtInt(S.movimenti.length)+' una tantum';
+document.body.classList.toggle('compact',S.density==='compatto');
+updateSelectionUI();
+updateSyncUI();
 }
 function checkUpcoming(){const ub=$('upcomingBanner');if(isLocked()){ub.classList.remove('on');return;}const nowD=new Date();const in7=new Date(nowD.getTime()+7*24*3600*1000);const upcoming=[];S.order.forEach(id=>{occurrences(id,nowD,in7).forEach(o=>{if(!o.pending)upcoming.push(o);});});upcoming.sort((a,b)=>a.data-b.data);if(upcoming.length){const names=[...new Set(upcoming.map(o=>o.nome))].slice(0,3).join(', ');ub.textContent='⏰ '+fmtInt(upcoming.length)+' scadenze nei prossimi 7 giorni (es. '+names+')';ub.classList.add('on');}else ub.classList.remove('on');}
 function anList(){const[ini,fin]=screenRange();const cols=S.conto==='tutti'?S.order:S.order.filter(id=>id===S.conto);let list=[];cols.forEach(id=>{list=list.concat(occurrences(id,ini,fin));});if(prefs.anField&&prefs.anValue!==''){list=list.filter(o=>{if(prefs.anField==='conto')return o.col===prefs.anValue;if(prefs.anField==='tipo')return o.tipo===prefs.anValue;const f=fieldById(prefs.anField);if(!f)return true;return extraLabel(f,(o.extra||{})[f.id])===prefs.anValue;});}return list;}
@@ -846,6 +860,7 @@ function metricOf(rows,m){if(m==='conteggio')return rows.length;if(m==='media')r
 function renderAnalysis(){const gSel=$('anGroup'),mSel=$('anMetric'),fSel=$('anField'),vSel=$('anValue');const gOpts=[['conto','Conto'],['mese','Mese'],['tipo','Tipo']].concat(prefs.fields.map(f=>[f.id,f.name]));gSel.innerHTML=gOpts.map(([v,l])=>'<option value="'+v+'">'+esc(l)+'</option>').join('');if(!gOpts.some(o=>o[0]===prefs.anGroup))prefs.anGroup='conto';gSel.value=prefs.anGroup;mSel.value=prefs.anMetric;const fOpts=[['','Nessuno'],['conto','Conto'],['tipo','Tipo']].concat(prefs.fields.map(f=>[f.id,f.name]));fSel.innerHTML=fOpts.map(([v,l])=>'<option value="'+v+'">'+esc(l)+'</option>').join('');fSel.value=prefs.anField||'';const list=anList();if(prefs.anField){const vals=[...new Set(list.map(o=>groupKey(o,prefs.anField)))].sort();vSel.classList.remove('hide');vSel.innerHTML='<option value="">Tutti</option>'+vals.map(v=>'<option value="'+esc(v)+'">'+esc(groupLabel(v,prefs.anField))+'</option>').join('');vSel.value=prefs.anValue||'';}else vSel.classList.add('hide');const canon=list.filter(o=>!isDestRow(o));const t=totalsOf(canon);const pendN=list.filter(o=>o.pending).length;$('anTiles').innerHTML='<div class="an-tile"><small>Saldo periodo</small><b class="'+clsAmt(t.net)+'">'+money(t.net)+'</b></div>'+'<div class="an-tile"><small>Entrate</small><b class="pos">'+money(t.e)+'</b></div>'+'<div class="an-tile"><small>Uscite</small><b class="neg">'+money(-t.u)+'</b></div>'+'<div class="an-tile"><small>Movimenti</small><b>'+fmtInt(canon.length)+'</b></div>'+'<div class="an-tile"><small>Da aggiornare</small><b class="'+(pendN?'tra':'pos')+'">'+fmtInt(pendN)+'</b></div>';const g=prefs.anGroup,m=prefs.anMetric;const src=(g==='conto')?list:canon;const groups={};src.forEach(o=>{const k=groupKey(o,g);(groups[k]=groups[k]||[]).push(o);});let keys=Object.keys(groups);if(g==='mese'){keys.sort((a,b)=>a.localeCompare(b));}else{keys.sort((a,b)=>metricOf(groups[b],m)-metricOf(groups[a],m));}const vals=keys.map(k=>metricOf(groups[k],m));const max=Math.max(1,...vals.map(Math.abs));const fmt=v=>m==='conteggio'?fmtInt(v):money(v);$('anBarsTitle').textContent='Distribuzione per '+ (gOpts.find(o=>o[0]===g)||['',''])[1] +' · '+ mSel.options[mSel.selectedIndex].text;$('anBars').innerHTML=keys.length?keys.map((k,i)=>{const v=vals[i];const w=Math.abs(v)/max*100;return'<div class="bar-row"><span class="bl" title="'+esc(groupLabel(k,g))+'">'+esc(groupLabel(k,g))+'</span>'+'<span class="bar-track"><span class="bar-fill" style="width:'+w.toFixed(1)+'%;background:'+BAR_HUES[i%BAR_HUES.length]+'"></span></span>'+'<span class="bv '+(m==='conteggio'?'':clsAmt(v))+'">'+fmt(v)+'</span></div>';}).join(''):'<div class="empty"><span class="glyph">📊</span>Nessun dato nel periodo/filtri correnti</div>';renderTrend(list);applyAnalysisPosition();}
 function renderTrend(list){const colors={'I-COI':'var(--green)','F-COI':'var(--blue)','F-M':'var(--cyan)','I-MA':'var(--magenta)'};$('trendLegend').innerHTML=S.order.map(id=>'<span><i style="background:'+colors[id]+'"></i>'+id+'</span>').join('')+'<span><i style="background:var(--amber)"></i>trasf. netti</span><span><i style="background:var(--bad)"></i>saldo neg.</span>';const months=[];for(let i=5;i>=0;i--){const d=new Date(S.anno,S.mese-1-i,1,12);months.push({y:d.getFullYear(),m:d.getMonth()+1,k:d.getFullYear()+'-'+pad(d.getMonth()+1)});}const series=S.order.map(id=>months.map(mo=>list.filter(o=>o.col===id&&(o.data.getFullYear()+'-'+pad(o.data.getMonth()+1))===mo.k).reduce((a,o)=>a+o.val,0)));const max=Math.max(1,...series.flat().map(Math.abs));const W=600,H=132,base=78,gw=W/6,bw=Math.min(16,(gw-18)/4);let svg='<svg viewBox="0 0 '+W+' '+H+'" width="100%" height="132" role="img" aria-label="Andamento saldi ultimi 6 mesi">';svg+='<line x1="0" y1="'+base+'" x2="'+W+'" y2="'+base+'" stroke="var(--line2)" stroke-width="1"/>';months.forEach((mo,mi)=>{const gx=mi*gw+10;series.forEach((s,si)=>{const v=s[mi];const h=Math.abs(v)/max*58;const y=v>=0?base-h:base;svg+='<rect x="'+(gx+si*(bw+3))+'" y="'+y+'" width="'+bw+'" height="'+Math.max(2,h)+'" rx="3" fill="'+colors[S.order[si]]+'" opacity="'+(v===0?0.25:0.95)+'"><title>'+S.order[si]+' · '+MESI[mo.m-1]+' '+mo.y+': '+money(v)+'</title></rect>';});svg+='<text x="'+(gx+gw/2-14)+'" y="'+(H-8)+'" font-size="10" fill="var(--muted)" font-family="IBM Plex Sans">'+MESI[mo.m-1].slice(0,3)+'</text>';});svg+='</svg>';$('trend').innerHTML=svg;}
 function applyAnalysisPosition(){const el=$('analysis');const mobile=matchMedia('(max-width:980px)').matches;const floating=!mobile&&prefs.analysis.mode==='float';el.classList.toggle('floating',floating);el.classList.toggle('collapsed',!!prefs.analysis.collapsed);$('anCollapse').textContent=prefs.analysis.collapsed?'+':'−';$('anDock').textContent=floating?'⤓ Aggancia':'↔ Libera';$('anHint').textContent=floating?'trascina · doppio clic per agganciare':'trascina per spostare';if(floating){const w=el.offsetWidth||560;const x=Math.min(Math.max(8,prefs.analysis.x),Math.max(8,innerWidth-w-8));const y=Math.min(Math.max(8,prefs.analysis.y),Math.max(8,innerHeight-60));el.style.left=x+'px';el.style.top=y+'px';}else{el.style.left='';el.style.top='';}}
+
 const CSV_BASE=['Tipo','Nome','TipoMovimento','Importo','NumeroMovimenti','Totale','Data','Banca','Conto','BancaDestinazione','ContoDestinazione','Nota','Frequenza','GiornoScadenza','DataInizio','DataFine','Persona','ImportiMensili'];
 function csvHeader(){return CSV_BASE.concat(prefs.fields.map(f=>f.name)).join(';');}
 const clean=s=>String(s??'').replace(/;/g,'|');
@@ -858,6 +873,7 @@ function buildCSV(cfg,onlyIds){const[ini,fin]=rangePeriodo(cfg.periodo,cfg.anno,
 function importCSV(text){let t=text;if(t.charCodeAt(0)===0xFEFF)t=t.slice(1);const righe=t.split(/\r?\n/).map(r=>r.trim().replace(/"/g,'')).filter(r=>r.length);const hi=righe.findIndex(r=>r.includes('Tipo')&&r.includes('Nome')&&r.includes('Importo'));if(hi<0)return{nuovi:0,dup:0,err:['Header non trovato: serve una riga con Tipo;Nome;…;Importo']};const sep=righe[hi].includes(';')?';':',';const head=righe[hi].split(sep).map(h=>h.trim());const idx=n=>head.findIndex(h=>h.toLowerCase()===n.toLowerCase());const iT=idx('Tipo'),iN=idx('Nome'),iI=idx('Importo');if(iT<0||iN<0||iI<0)return{nuovi:0,dup:0,err:['Colonne obbligatorie mancanti (Tipo, Nome, Importo)']};const iMov=idx('TipoMovimento'),iD=idx('Data'),iB=idx('Banca'),iC=idx('Conto'),iBD=idx('BancaDestinazione'),iCD=idx('ContoDestinazione'),iNo=idx('Nota'),iF=idx('Frequenza'),iG=idx('GiornoScadenza'),iDI=idx('DataInizio'),iDF=idx('DataFine'),iP=idx('Persona'),iIM=idx('ImportiMensili');const extraCols=[];head.forEach((h,i)=>{if(CSV_BASE.some(b=>b.toLowerCase()===h.toLowerCase()))return;let f=prefs.fields.find(x=>x.name.toLowerCase()===h.toLowerCase());if(!f){f={id:uid(),name:h,type:'testo',options:[]};prefs.fields.push(f);savePrefs();}extraCols.push([i,f]);});const get=(c,i)=>i>=0&&i<c.length?c[i].trim():'';let nuovi=0,dup=0;const err=[];const addedR=[],addedU=[];for(let r=hi+1;r<righe.length;r++){const line=righe[r];if(line.startsWith('#'))continue;const c=line.split(sep);if(c.length<=Math.max(iT,iN,iI)){err.push('Riga '+(r+1)+': troppe poche colonne');continue;}const tipo=get(c,iT),nome=get(c,iN),imp=parseImporto(get(c,iI));if(!nome||isNaN(imp)){err.push('Riga '+(r+1)+': nome/importo illeggibile');continue;}const tm=(get(c,iMov)||'uscita').toLowerCase();const tipoMov=tm==='entrata'?'entrata':tm==='trasferimento'?'trasferimento':'uscita';const banca=get(c,iB)||'F',conto=get(c,iC)||'COI';const bDest=get(c,iBD)||null,cDest=get(c,iCD)||null,pers=get(c,iP)||null,nota=get(c,iNo);const extra={};extraCols.forEach(([i,f])=>{const v=get(c,i);if(v==='')return;if(f.type==='bool')extra[f.id]=(v.toLowerCase()==='sì'||v.toLowerCase()==='si'||v.toLowerCase()==='true');else if(f.type==='numero'){const n=parseImporto(v);if(!isNaN(n))extra[f.id]=n;}else extra[f.id]=v;});if(tipo.toLowerCase().startsWith('ric')){const dupNow=x=>x.nome===nome&&x.importo===imp&&x.banca===banca&&x.conto===conto;if(S.spese.some(dupNow)||addedR.some(dupNow)){dup++;continue;}const dI=parseData(get(c,iDI))||parseData(get(c,iD))||new Date();const dF=parseData(get(c,iDF))||new Date(2099,11,31,12);const freq=['mensile','trimestrale','annuale'].includes(get(c,iF))?get(c,iF):'mensile';addedR.push({id:uid(),nome,importo:imp,frequenza:freq,giornoScadenza:parseInt(get(c,iG))||1,banca,conto,tipo:tipoMov,dataInizio:iso(dI),dataFine:iso(dF),nota,persona:pers,bancaDestinazione:bDest,contoDestinazione:cDest,mesiEsclusi:[],importiMensili:ovDecode(get(c,iIM)),dateOverrides:{},dateNotes:{},amountNotes:{},extra});nuovi++;}else if(/una|tantum/i.test(tipo)){const d=parseData(get(c,iD));if(!d){err.push('Riga '+(r+1)+': data illeggibile "'+get(c,iD)+'"');continue;}const dupNow=x=>x.nome===nome&&x.importo===imp&&x.data===iso(d);if(S.movimenti.some(dupNow)||addedU.some(dupNow)){dup++;continue;}addedU.push({id:uid(),nome,importo:imp,data:iso(d),banca,conto,tipo:tipoMov,nota,persona:pers,bancaDestinazione:bDest,contoDestinazione:cDest,extra});nuovi++;}else err.push('Riga '+(r+1)+': Tipo non riconosciuto "'+tipo+'"');}if(nuovi){snapshot();lastUndoLabel='import CSV';S.spese.push(...addedR);S.movimenti.push(...addedU);addedR.forEach(s=>cloudSet('SpeseRicorrenti',s));addedU.forEach(m=>cloudSet('MovimentiUnici',m));saveLocal();pushBackup(true);render();updateUndoUI();}return{nuovi,dup,err};}
 const TEMPLATE=[csvHeader(),'Ricorrente;Mutuo;uscita;-500,00;12;-6000,00;01/01/2026;F;COI;;;;mensile;20;01/01/2026;31/12/2030;;;Casa;Addebito SDD;','Ricorrente;Telefono;uscita;-40,00;12;-480,00;01/01/2026;F;M;;;;mensile;4;01/01/2026;31/12/2030;;;Bollette;Addebito SDD;Operatore','Ricorrente;Carta di Credito;uscita;0,00;12;0,00;01/01/2026;F;COI;;;;mensile;15;01/01/2026;31/12/2030;;2026-11:-412,30;Spesa alimentare;Carta di credito;','Una tantum;Stipendio;entrata;1500,00;1;1500,00;15/03/2026;F;M;;;;;;;;Entrate;Bonifico;Datore di lavoro','Una tantum;Giroconto;trasferimento;-30,00;1;-30,00;21/03/2026;F;M;F;COI;;;;;Matteo;;Trasferimenti;Bonifico;','Ricorrente;Assegno Unico;entrata;150,00;12;1800,00;01/01/2026;I;MA;;;;mensile;19;01/01/2026;31/12/2030;;;Entrate;Bonifico;INPS'].join('\n')+'\n';
 const ESEMPIO=['Tipo;Nome;TipoMovimento;Importo;Data;Banca;Conto;BancaDestinazione;ContoDestinazione;Nota;Frequenza;GiornoScadenza;DataInizio;DataFine;Persona','Ricorrente;Mutuo;uscita;-500,00;01/01/2024;F;COI;;;;mensile;20;01/01/2024;31/12/2030;','Ricorrente;Telefono;uscita;-40,00;01/01/2024;F;M;;;;mensile;4;01/01/2024;31/12/2030;','Una tantum;Stipendio;entrata;1500,00;01/03/2026;F;M;;;;;;;','Una tantum;Giroconto;trasferimento;-30,00;21/03/2026;F;M;F;COI;;;;;Matteo'].join('\n')+'\n';
+
 function contiOpts(banca){return banca==='F'?[['COI','Cointestato'],['M','Matteo']]:[['COI','Cointestato'],['MA','Marta']];}
 function fillConto(sel,banca,val){sel.innerHTML=contiOpts(banca).map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('');sel.value=(val&&contiOpts(banca).some(c=>c[0]===val))?val:contiOpts(banca)[0][0];}
 function renderOvChips(container,map,onDelete){const keys=Object.keys(map||{}).sort();container.innerHTML=keys.length?keys.map(k=>'<span class="ovchip">'+k+' · '+money(map[k])+(map[k]===0?' · da aggiornare':'')+'<button data-ov="'+k+'" title="Rimuovi importo personalizzato">✕</button></span>').join(''):'<span class="note" style="padding:4px 8px">Nessun importo personalizzato: tutti i mesi usano l\'importo base.</span>';container.querySelectorAll('[data-ov]').forEach(b=>b.onclick=()=>onDelete(b.dataset.ov));}
@@ -868,7 +884,7 @@ function readExtraInputs(){const extra={};prefs.fields.forEach(f=>{const v=readF
 function formSync(){const uni=$('fFreq').value==='unaTantum';$('gGiorno').classList.toggle('hide',uni);$('gInizio').classList.toggle('hide',uni);$('gFine').classList.toggle('hide',uni);$('gData').classList.toggle('hide',!uni);$('gOv').classList.toggle('hide',uni);const tr=$('fTipo').value==='trasferimento';['gBDest','gCDest','gPersona'].forEach(id=>$(id).classList.toggle('hide',!tr));fillConto($('fConto'),$('fBanca').value,$('fConto').value);fillConto($('fCDest'),$('fBDest').value,$('fCDest').value);}
 function openForm(ctx){formCtx=ctx||null;$('fTitle').firstChild.textContent=ctx?'Modifica voce ':'Nuova voce ';const src=ctx?(ctx.kind==='ric'?S.spese.find(s=>s.id===ctx.src):S.movimenti.find(m=>m.id===ctx.src)):null;formOv=src&&src.importiMensili?Object.assign({},src.importiMensili):{};$('fNome').value=src?src.nome:'';$('fImporto').value=src?src.importo:'';$('fTipo').value=src?src.tipo:'uscita';$('fFreq').value=src?(ctx.kind==='ric'?src.frequenza:'unaTantum'):'mensile';$('fGiorno').value=src&&ctx.kind==='ric'?src.giornoScadenza:1;$('fInizio').value=src&&ctx.kind==='ric'?src.dataInizio:iso(new Date(S.anno,S.mese-1,1,12));$('fFine').value=src&&ctx.kind==='ric'?src.dataFine:'2030-12-31';$('fData').value=src&&ctx.kind==='uni'?src.data:iso(new Date());$('fBanca').value=src?src.banca:'F';fillConto($('fConto'),$('fBanca').value,src?src.conto:null);$('fBDest').value=src&&src.bancaDestinazione?src.bancaDestinazione:'F';fillConto($('fCDest'),$('fBDest').value,src?src.contoDestinazione:null);$('fPersona').value=src&&src.persona?src.persona:'';$('fNota').value=src?(src.nota||''):'';$('ovMese').value=S.anno+'-'+pad(S.mese);$('ovImp').value='';const ovDel=k=>{delete formOv[k];renderOvChips($('ovList'),formOv,ovDel);};renderOvChips($('ovList'),formOv,ovDel);buildExtraInputs(src?src.extra:{});const ex=src&&ctx.kind==='ric'?(src.mesiEsclusi||[]):[];$('fExcl').classList.toggle('hide',!ex.length);$('fExcl').innerHTML=ex.length?'Mesi esclusi: <b>'+ex.join(', ')+'</b> — <button id="fRestore" style="padding:2px 8px;font-size:11px">Ripristina tutti</button>':'';if(ex.length)$('fRestore').onclick=()=>{mutate(()=>{const s=S.spese.find(x=>x.id===ctx.src);s.mesiEsclusi=[];cloudSet('SpeseRicorrenti',s);},'Mesi ripristinati');closeM('#mForm');};formSync();openM('#mForm');}
 function saveForm(){const nome=$('fNome').value.trim();const imp=parseFloat($('fImporto').value);const uni=$('fFreq').value==='unaTantum';const tipo=$('fTipo').value;if(!nome||isNaN(imp)){toast('Nome e importo obbligatori','err');return;}if(uni&&imp===0){toast('Per una tantum l\'importo deve essere diverso da 0','err');return;}const base={nome,importo:imp,tipo,banca:$('fBanca').value,conto:$('fConto').value,nota:$('fNota').value.trim(),persona:tipo==='trasferimento'?($('fPersona').value||null):null,bancaDestinazione:tipo==='trasferimento'?$('fBDest').value:null,contoDestinazione:tipo==='trasferimento'?$('fCDest').value:null,extra:readExtraInputs()};if(tipo==='trasferimento'&&base.banca===base.bancaDestinazione&&base.conto===base.contoDestinazione){toast('Origine e destinazione uguali','err');return;}let obj;if(uni){const d=$('fData').value;if(!d){toast('Data movimento obbligatoria','err');return;}obj=Object.assign(base,{data:d});}else{const dI=$('fInizio').value,dF=$('fFine').value;if(!dI||!dF||fromIso(dF)<fromIso(dI)){toast('Date inizio/fine non valide','err');return;}obj=Object.assign(base,{frequenza:$('fFreq').value,giornoScadenza:Math.min(31,Math.max(1,parseInt($('fGiorno').value)||1)),dataInizio:dI,dataFine:dF,mesiEsclusi:formCtx&&formCtx.kind==='ric'?(S.spese.find(s=>s.id===formCtx.src).mesiEsclusi||[]):[],importiMensili:formOv});}mutate(()=>{if(uni){if(formCtx&&formCtx.kind==='uni'){obj.id=formCtx.src;const i=S.movimenti.findIndex(m=>m.id===formCtx.src);S.movimenti[i]=obj;cloudSet('MovimentiUnici',obj);}else{if(formCtx&&formCtx.kind==='ric'){S.spese=S.spese.filter(s=>s.id!==formCtx.src);cloudDel('SpeseRicorrenti',formCtx.src);}obj.id=uid();S.movimenti.push(obj);cloudSet('MovimentiUnici',obj);}}else{if(formCtx&&formCtx.kind==='ric'){obj.id=formCtx.src;const i=S.spese.findIndex(s=>s.id===formCtx.src);S.spese[i]=obj;cloudSet('SpeseRicorrenti',obj);}else{if(formCtx&&formCtx.kind==='uni'){S.movimenti=S.movimenti.filter(m=>m.id!==formCtx.src);cloudDel('MovimentiUnici',formCtx.src);}obj.id=uid();S.spese.push(obj);cloudSet('SpeseRicorrenti',obj);}}},formCtx?'Voce modificata':(imp===0?'Voce salvata a 0: riga gialla da aggiornare':'Voce salvata'));closeM('#mForm');closeDrawer();}
-function openDrawer(meta){const o=occFromMeta(meta);if(!o)return;drawerCtx=o;drawerMeta=meta;$('dwTitle').textContent=o.nome;const src=o.kind==='ric'?S.spese.find(s=>s.id===o.src):S.movimenti.find(m=>m.id===o.src);const rows=[['Importo','<span class="'+clsAmt(o.val,o.tipo)+'">'+money(o.val)+'</span>'+(o.pending?' <span class="pendTag">da aggiornare</span>':'')],['Tipo',o.tipo],['Data',dmy(o.data)],['Conto origine',(o.banca==='F'?'Fineco':'Intesa')+' · '+(CONTO_LBL[o.conto]||o.conto)]];if(o.tipo==='trasferimento')rows.push(['Direzione',esc(dirLabel(o,o.col))],['Destinazione',(o.bDest==='F'?'Fineco':'Intesa')+' · '+(CONTO_LBL[o.cDest]||o.cDest||'')],['Persona',o.persona||'—']);if(o.kind==='ric'&&src)rows.push(['Ricorrenza',o.freq],['Giorno scadenza',o.giorno===31?'Ultimo del mese':o.giorno],['Inizio',dmy(fromIso(src.dataInizio))],['Fine',dmy(fromIso(src.dataFine))],['Mesi esclusi',(src.mesiEsclusi||[]).join(', ')||'—']);rows.push(['Nota',esc(o.nota)||'—']);let html='<div class="bigamt '+clsAmt(o.val,o.tipo)+'">'+money(o.val)+'</div><dl class="dl">'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl>';if(o.kind==='ric'&&src){const currentData=o.hasDateMod?iso(o.data):'';html+='<div class="hr"></div>'+(o.pending?'<p class="note warn" style="margin-bottom:8px">Importo 0: inserisci l\'importo reale di questo mese per togliere il giallo.</p>':'')+'<div class="field"><label>Data di '+ymLabel(o.ym)+' (gg/mm/aaaa, vuoto = giorno standard)</label><input type="date" id="dwDate" value="'+currentData+'"></div><div class="field"><label>Nota data</label><input type="text" id="dwDateNote" value="'+esc(o.dateNote)+'" placeholder="Es. banca ha slittato al 7"></div><div class="field"><label>Importo di '+ymLabel(o.ym)+' (0 = da aggiornare)</label><input type="number" id="dwAmt" step="0.01" value="'+effImporto(src,o.ym)+'"></div><div class="field"><label>Nota importo</label><input type="text" id="dwAmtNote" value="'+esc(o.amountNote)+'" placeholder="Es. rata più alta per interessi"></div><div class="mfoot" style="justify-content:flex-start;margin-top:8px"><button class="primary mini" id="dwSave">💾 Salva modifiche</button><button class="mini" id="dwReset">↺ Ripristina standard</button></div>';}html+='<div class="hr"></div><div class="field"><label>Campi analisi · modifica al volo</label><div class="fgrid" id="dwFields">'+prefs.fields.map(f=>'<div class="field"><label>'+esc(f.name)+'</label>'+fieldInputHtml(f,(o.extra||{})[f.id],'dwf_')+'</div>').join('')+'</div></div>';$('drawerBody').innerHTML=html;prefs.fields.forEach(f=>{const el=document.getElementById('dwf_'+f.id);if(!el)return;el.onchange=()=>{const v=readFieldInput(f,'dwf_');mutate(()=>{const rec=recordOfMeta(drawerMeta);if(!rec)return;rec.extra=Object.assign({},rec.extra);if(v===undefined)delete rec.extra[f.id];else rec.extra[f.id]=v;cloudSet(rec.frequenza?'SpeseRicorrenti':'MovimentiUnici',rec);},f.name+' aggiornato');openDrawer(drawerMeta);};});if(o.kind==='ric'&&src){const refresh=()=>openDrawer(drawerMeta);const saveAmt=()=>{const v=parseFloat($('dwAmt').value);if(isNaN(v)){toast('Importo non valido','err');return;}mutate(()=>{const s=S.spese.find(x=>x.id===o.src);s.importiMensili=Object.assign({},s.importiMensili);s.importiMensili[o.ym]=v;cloudSet('SpeseRicorrenti',s);},v===0?'Mese segnato da aggiornare':'Importo di '+ymLabel(o.ym)+' salvato');refresh();};$('dwAmt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveAmt();}});$('dwSave').onclick=saveAmt;$('dwReset').onclick=()=>{mutate(()=>{const s=S.spese.find(x=>x.id===o.src);s.importiMensili=Object.assign({},s.importiMensili);s.dateOverrides=Object.assign({},s.dateOverrides);s.dateNotes=Object.assign({},s.dateNotes);s.amountNotes=Object.assign({},s.amountNotes);delete s.importiMensili[o.ym];delete s.dateOverrides[o.ym];delete s.dateNotes[o.ym];delete s.amountNotes[o.ym];cloudSet('SpeseRicorrenti',s);},'Modifiche ripristinate per '+ymLabel(o.ym));refresh();};const saveAll=()=>{const newDate=$('dwDate').value;const newDateNote=$('dwDateNote').value.trim();const newAmt=parseFloat($('dwAmt').value);const newAmtNote=$('dwAmtNote').value.trim();if(isNaN(newAmt)){toast('Importo non valido','err');return;}const hasDateChange=newDate!==''&&newDate!==iso(effData(src,o.ym));const hasAmountChange=newAmt!==effImporto(src,o.ym);if(!hasDateChange&&!hasAmountChange){toast('Nessuna modifica','warn');return;}const what=hasDateChange&&hasAmountChange?'data e importo':hasDateChange?'data':'importo';$('modScopeMsg').textContent='Applicare la modifica di '+what+' di '+ymLabel(o.ym)+' solo a questo movimento, oppure anche a tutti i mesi successivi della stessa spesa?';modScopeCb={newDate,newDateNote,newAmt,newAmtNote,hasDateChange,hasAmountChange,refresh};openM('#mModScope');};$('dwSave').onclick=saveAll;}$('drawer').classList.add('open');}
+function openDrawer(meta){const o=occFromMeta(meta);if(!o)return;drawerCtx=o;drawerMeta=meta;$('dwTitle').textContent=o.nome;const src=o.kind==='ric'?S.spese.find(s=>s.id===o.src):S.movimenti.find(m=>m.id===o.src);const rows=[['Importo','<span class="'+clsAmt(o.val,o.tipo)+'">'+money(o.val)+'</span>'+(o.pending?' <span class="pendTag">da aggiornare</span>':'')],['Tipo',o.tipo],['Data',dmy(o.data)],['Conto origine',(o.banca==='F'?'Fineco':'Intesa')+' · '+(CONTO_LBL[o.conto]||o.conto)]];if(o.tipo==='trasferimento')rows.push(['Direzione',esc(dirLabel(o,o.col))],['Destinazione',(o.bDest==='F'?'Fineco':'Intesa')+' · '+(CONTO_LBL[o.cDest]||o.cDest||'')],['Persona',o.persona||'—']);if(o.kind==='ric'&&src)rows.push(['Ricorrenza',o.freq],['Giorno scadenza',o.giorno===31?'Ultimo del mese':o.giorno],['Inizio',dmy(fromIso(src.dataInizio))],['Fine',dmy(fromIso(src.dataFine))],['Mesi esclusi',(src.mesiEsclusi||[]).join(', ')||'—']);rows.push(['Nota',esc(o.nota)||'—']);let html='<div class="bigamt '+clsAmt(o.val,o.tipo)+'">'+money(o.val)+'</div><dl class="dl">'+rows.map(r=>'<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>').join('')+'</dl>';if(o.kind==='ric'&&src){const currentData=o.hasDateMod?iso(o.data):'';html+='<div class="hr"></div>'+(o.pending?'<p class="note warn" style="margin-bottom:8px">Importo 0: inserisci l\'importo reale di questo mese per togliere il giallo.</p>':'')+'<div class="field"><label>Data di '+ymLabel(o.ym)+' (gg/mm/aaaa, vuoto = giorno standard)</label><input type="date" id="dwDate" value="'+currentData+'"></div><div class="field"><label>Nota data</label><input type="text" id="dwDateNote" value="'+esc(o.dateNote)+'" placeholder="Es. banca ha slittato al 7"></div><div class="field"><label>Importo di '+ymLabel(o.ym)+' (0 = da aggiornare)</label><input type="number" id="dwAmt" step="0.01" value="'+effImporto(src,o.ym)+'"></div><div class="field"><label>Nota importo</label><input type="text" id="dwAmtNote" value="'+esc(o.amountNote)+'" placeholder="Es. rata più alta per interessi"></div><div class="mfoot" style="justify-content:flex-start;margin-top:8px"><button class="primary mini" id="dwSave">💾 Salva modifiche</button><button class="mini" id="dwReset">↺ Ripristina standard</button></div>';}html+='<div class="hr"></div><div class="field"><label>Campi analisi · modifica al volo</label><div class="fgrid" id="dwFields">'+prefs.fields.map(f=>'<div class="field"><label>'+esc(f.name)+'</label>'+fieldInputHtml(f,(o.extra||{})[f.id],'dwf_')+'</div>').join('')+'</div></div>';$('drawerBody').innerHTML=html;prefs.fields.forEach(f=>{const el=document.getElementById('dwf_'+f.id);if(!el)return;el.onchange=()=>{const v=readFieldInput(f,'dwf_');mutate(()=>{const rec=recordOfMeta(drawerMeta);if(!rec)return;rec.extra=Object.assign({},rec.extra);if(v===undefined)delete rec.extra[f.id];else rec.extra[f.id]=v;cloudSet(rec.frequenza?'SpeseRicorrenti':'MovimentiUnici',rec);},f.name+' aggiornato');openDrawer(drawerMeta);};});if(o.kind==='ric'&&src){const refresh=()=>openDrawer(drawerMeta);const saveAmt=()=>{const v=parseFloat($('dwAmt').value);if(isNaN(v)){toast('Importo non valido','err');return;}mutate(()=>{const s=S.spese.find(x=>x.id===o.src);s.importiMensili=Object.assign({},s.importiMensili);s.importiMensili[o.ym]=v;cloudSet('SpeseRicorrenti',s);},v===0?'Mese segnato da aggiornare':'Importo di '+ymLabel(o.ym)+' salvato');refresh();};$('dwAmt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveAmt();}});$('dwAmtSave')&&($('dwAmtSave').onclick=saveAmt);$('dwAmtBase')&&($('dwAmtBase').onclick=()=>{mutate(()=>{const s=S.spese.find(x=>x.id===o.src);s.importiMensili=Object.assign({},s.importiMensili);delete s.importiMensili[o.ym];cloudSet('SpeseRicorrenti',s);},'Importo base ripristinato per '+ymLabel(o.ym));refresh();});const saveAll=()=>{const newDate=$('dwDate').value;const newDateNote=$('dwDateNote').value.trim();const newAmt=parseFloat($('dwAmt').value);const newAmtNote=$('dwAmtNote').value.trim();if(isNaN(newAmt)){toast('Importo non valido','err');return;}const hasDateChange=newDate!==''&&newDate!==iso(effData(src,o.ym));const hasAmountChange=newAmt!==effImporto(src,o.ym);if(!hasDateChange&&!hasAmountChange){toast('Nessuna modifica','warn');return;}const what=hasDateChange&&hasAmountChange?'data e importo':hasDateChange?'data':'importo';$('modScopeMsg').textContent='Applicare la modifica di '+what+' di '+ymLabel(o.ym)+' solo a questo movimento, oppure anche a tutti i mesi successivi della stessa spesa?';modScopeCb={newDate,newDateNote,newAmt,newAmtNote,hasDateChange,hasAmountChange,refresh};openM('#mModScope');};$('dwSave').onclick=saveAll;$('dwReset').onclick=()=>{mutate(()=>{const s=S.spese.find(x=>x.id===o.src);s.importiMensili=Object.assign({},s.importiMensili);s.dateOverrides=Object.assign({},s.dateOverrides);s.dateNotes=Object.assign({},s.dateNotes);s.amountNotes=Object.assign({},s.amountNotes);delete s.importiMensili[o.ym];delete s.dateOverrides[o.ym];delete s.dateNotes[o.ym];delete s.amountNotes[o.ym];cloudSet('SpeseRicorrenti',s);},'Modifiche ripristinate per '+ymLabel(o.ym));refresh();};}$('drawer').classList.add('open');}
 function applyModScope(scopeOnly){const{newDate,newDateNote,newAmt,newAmtNote,hasDateChange,hasAmountChange,refresh}=modScopeCb;const ym=drawerMeta.ym;mutate(()=>{const s=S.spese.find(x=>x.id===drawerMeta.src);if(!s)return;s.importiMensili=Object.assign({},s.importiMensili);s.dateOverrides=Object.assign({},s.dateOverrides);s.dateNotes=Object.assign({},s.dateNotes);s.amountNotes=Object.assign({},s.amountNotes);const yF=parseInt(s.dataFine.split('-')[0]),mF=parseInt(s.dataFine.split('-')[1]);if(hasAmountChange){s.importiMensili[ym]=newAmt;if(newAmtNote)s.amountNotes[ym]=newAmtNote;else delete s.amountNotes[ym];if(!scopeOnly){const[y,m]=ym.split('-').map(Number);let k=y*12+m+1;while(true){const ny=Math.floor(k/12),nm=k%12+1;if(ny>yF||(ny===yF&&nm>mF))break;const nkey=ny+'-'+pad(nm);if(!(nkey in s.importiMensili)){s.importiMensili[nkey]=newAmt;if(newAmtNote)s.amountNotes[nkey]=newAmtNote;}k++;}}}if(hasDateChange){s.dateOverrides[ym]=newDate;if(newDateNote)s.dateNotes[ym]=newDateNote;else delete s.dateNotes[ym];if(!scopeOnly){const newDay=parseInt(newDate.split('-')[2]);const[y,m]=ym.split('-').map(Number);let k=y*12+m+1;while(true){const ny=Math.floor(k/12),nm=k%12+1;if(ny>yF||(ny===yF&&nm>mF))break;const nkey=ny+'-'+pad(nm);if(!(nkey in s.dateOverrides)){const day=Math.min(newDay,dim(ny,nm));s.dateOverrides[nkey]=ny+'-'+pad(nm)+'-'+pad(day);if(newDateNote)s.dateNotes[nkey]=newDateNote;}k++;}}}cloudSet('SpeseRicorrenti',s);},(hasDateChange?'Data':'')+(hasDateChange&&hasAmountChange?' e ':'')+(hasAmountChange?'Importo':'')+' modificat'+(hasDateChange&&hasAmountChange?'i':'o')+' per '+ymLabel(ym)+(scopeOnly?'':' e successivi'));refresh();}
 function closeDrawer(){$('drawer').classList.remove('open');drawerCtx=null;drawerMeta=null;}
 function deleteOcc(o){if(o.kind==='uni'){cfCb=()=>mutate(()=>{S.movimenti=S.movimenti.filter(m=>m.id!==o.src);cloudDel('MovimentiUnici',o.src);},'Movimento eliminato');$('cfMsg').textContent='Eliminare "'+o.nome+'" del '+dmy(o.data)+'?';openM('#mConfirm');return;}delCtx=o;const s=S.spese.find(x=>x.id===o.src);if(!s)return;$('delMsg').textContent='"'+s.nome+'" è ricorrente ('+s.frequenza+'). Elimini solo la scadenza di '+MESI[parseInt(o.ym.slice(5))-1]+' '+o.ym.slice(0,4)+' oppure tutte le ricorrenze?';openM('#mDelete');}
@@ -883,11 +899,13 @@ function saveFields(){const rows=$$('#flRows .frow');const next=[];rows.forEach(
 function applyTaxonomy(){const ensure=(id,name,list)=>{let f=prefs.fields.find(x=>x.id===id)||prefs.fields.find(x=>x.name.toLowerCase()===name.toLowerCase());if(!f){f={id,name,type:'elenco',options:[]};prefs.fields.push(f);}f.type='elenco';const set=new Set(list.concat(f.options||[]));f.options=[...set];};ensure('cat','Categoria',TAX_CAT);ensure('met','Metodo',TAX_MET);savePrefs();$('flRows').innerHTML=prefs.fields.map(f=>fieldRowHtml(f)).join('');bindFieldRows();render();toast('Tassonomia consigliata applicata a Categoria e Metodo');}
 function openAssign(){if(!S.sel.size){toast('Seleziona almeno una voce','warn');return;}$('asCount').textContent=fmtInt(S.sel.size)+' voc'+(S.sel.size===1?'e selezionata':'i selezionate')+'. I valori vengono scritti su ogni movimento selezionato (annullabile con ↩ Annulla).';$('asFields').innerHTML=prefs.fields.map(f=>'<div class="field"><label>'+esc(f.name)+'</label>'+fieldInputHtml(f,undefined,'asv_')+'</div>').join('')||'<p class="note">Nessun campo: creali da Analisi → ⚙ Campi.</p>';openM('#mAssign');}
 function doAssign(){const changes=[];prefs.fields.forEach(f=>{const v=readFieldInput(f,'asv_');if(v!==undefined)changes.push([f,v]);});if(!changes.length){toast('Compila almeno un campo (vuoto = invariato)','warn');return;}const metas=[...S.sel.values()];mutate(()=>{metas.forEach(m=>{const rec=recordOfMeta(m);if(!rec)return;rec.extra=Object.assign({},rec.extra);changes.forEach(([f,v])=>{rec.extra[f.id]=v;});cloudSet(rec.frequenza?'SpeseRicorrenti':'MovimentiUnici',rec);});},changes.map(c=>c[0].name).join(', ')+' assegnato a '+metas.length+' voci');closeM('#mAssign');}
+
 function initSelects(){$('meseSel').innerHTML=MESI.map((m,i)=>'<option value="'+(i+1)+'">'+m+'</option>').join('');const years=[];for(let y=2020;y<=2035;y++)years.push(y);$('annoSel').innerHTML=years.map(y=>'<option>'+y+'</option>').join('');$('annoFiltroSel').innerHTML=years.map(y=>'<option>'+y+'</option>').join('');$('exAnno').innerHTML=years.map(y=>'<option>'+y+'</option>').join('');$('contoSel').innerHTML='<option value="tutti">Tutti</option>'+CONTI.map(c=>'<option value="'+c.id+'">'+c.id+'</option>').join('');$('exConti').innerHTML=CONTI.map(c=>'<label><input type="checkbox" value="'+c.id+'" checked> '+c.id+'</label>').join('');}
 function syncControls(){$('meseSel').value=S.mese;$('annoSel').value=S.anno;$('periodoSel').value=S.periodo;$('annoFiltroSel').value=S.annoFiltro;$('daInp').value=S.da;$('aInp').value=S.a;$('tipoSel').value=S.tipo;$('contoSel').value=S.conto;$('sortSel').value=S.sort;$('q').value=S.q;$('annoFiltroSel').classList.toggle('hide',S.periodo!=='anno');$('daInp').classList.toggle('hide',S.periodo!=='custom');$('aInp').classList.toggle('hide',S.periodo!=='custom');}
 function bind(){$('btnPrevM').onclick=()=>{S.mese--;if(S.mese<1){S.mese=12;S.anno--;}syncControls();render();};$('btnNextM').onclick=()=>{S.mese++;if(S.mese>12){S.mese=1;S.anno++;}syncControls();render();};$('btnPrevA').onclick=()=>{S.anno--;syncControls();render();};$('btnNextA').onclick=()=>{S.anno++;syncControls();render();};$('meseSel').onchange=e=>{S.mese=+e.target.value;render();};$('annoSel').onchange=e=>{S.anno=+e.target.value;render();};$('btnOggi').onclick=()=>{const n=new Date();S.anno=n.getFullYear();S.mese=n.getMonth()+1;S.periodo='mese';S.q='';S.tipo='tutti';S.conto='tutti';S.pendingOnly=false;S.sel.clear();syncControls();render();toast('Tornato a oggi');};$('btnPending').onclick=()=>{S.pendingOnly=!S.pendingOnly;S.sel.clear();render();toast(S.pendingOnly?'Mostro solo le voci da aggiornare':'Mostro tutte le voci');};$('btnSelAll').onclick=selectAllFiltered;$('btnUndo').onclick=undo;$('btnLock').onclick=()=>lockNow('Sessione bloccata');$('btnTheme').onclick=()=>{S.theme=S.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=S.theme;$('btnTheme').textContent=S.theme==='dark'?'🌙':'☀️';saveLocal();};$('btnDensity').onclick=()=>{S.density=S.density==='comodo'?'compatto':'comodo';saveLocal();render();};$('q').oninput=e=>{S.q=e.target.value;render();renderSug();};$('q').onfocus=renderSug;document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('qSug').classList.remove('open');});$('tipoSel').onchange=e=>{S.tipo=e.target.value;render();};$('contoSel').onchange=e=>{S.conto=e.target.value;render();};$('periodoSel').onchange=e=>{S.periodo=e.target.value;syncControls();render();};$('annoFiltroSel').onchange=e=>{S.annoFiltro=+e.target.value;render();};$('daInp').onchange=e=>{S.da=e.target.value;render();};$('aInp').onchange=e=>{S.a=e.target.value;render();};$('sortSel').onchange=e=>{S.sort=e.target.value;render();};$('btnReset').onclick=()=>{S.q='';S.tipo='tutti';S.conto='tutti';S.periodo='mese';S.pendingOnly=false;S.sel.clear();syncControls();render();};$('btnNew').onclick=()=>openForm(null);$('ovAdd').onclick=()=>{const k=$('ovMese').value,v=parseFloat($('ovImp').value);if(!k||isNaN(v)){toast('Mese e importo obbligatori (0 = da aggiornare)','err');return;}formOv[k]=v;$('ovImp').value='';const ovDel=key=>{delete formOv[key];renderOvChips($('ovList'),formOv,ovDel);};renderOvChips($('ovList'),formOv,ovDel);};$('btnImport').onclick=()=>$('fileImport').click();$('fileImport').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const res=importCSV(String(r.result));$('irBody').innerHTML='<b>Nuove voci:</b> '+fmtInt(res.nuovi)+'\n<b>Duplicati ignorati:</b> '+fmtInt(res.dup)+'\n<b>Errori:</b> '+fmtInt(res.err.length)+(res.err.length?'\n\n'+res.err.slice(0,8).map(esc).join('\n'):'')+(res.nuovi?'\n\n<button id="irUndo" style="margin-top:6px">Annulla import</button>':'');if(res.nuovi)$('irUndo').onclick=()=>{undo();closeM('#mImportRes');};openM('#mImportRes');};r.readAsText(f);e.target.value='';};$('btnExport').onclick=()=>{$('exPeriodo').value=S.periodo;$('exAnno').value=S.annoFiltro;$('exDa').value=S.da;$('exA').value=S.a;openM('#mExport');};$('exGo').onclick=()=>{const conti=new Set($$('#exConti input:checked').map(i=>i.value));const tipi=new Set($$('#exTipi input:checked').map(i=>i.value));if(!conti.size||!tipi.size){toast('Seleziona almeno un conto e un tipo','err');return;}const cfg={periodo:$('exPeriodo').value,anno:S.anno,mese:S.mese,annoF:+$('exAnno').value,da:$('exDa').value,a:$('exA').value,conti,tipi};download('GestioneFamiglia_'+iso(new Date())+'.csv',buildCSV(cfg));closeM('#mExport');toast('CSV esportato ✓');};$('btnTemplate').onclick=()=>{download('Template_Import.csv',TEMPLATE);toast('Template scaricato');};$('btnEsempio').onclick=()=>{download('Esempio_Import.csv',ESEMPIO);toast('Esempio scaricato');};$('btnSync').onclick=()=>{renderSync();openM('#mSync');};$('stSync').onclick=()=>{renderSync();openM('#mSync');};$('sPush').onclick=()=>cloudReconcile();$('sPull').onclick=async()=>{if(!cloud.on){toast('Prima connetti (Verifica e connetti)','warn');return;}const r=await cloud.db.collection('SpeseRicorrenti').get();const u=await cloud.db.collection('MovimentiUnici').get();mutate(()=>{S.spese=r.docs.map(d=>Object.assign({mesiEsclusi:[],importiMensili:{},dateOverrides:{},dateNotes:{},amountNotes:{},extra:{}},d.data(),{id:d.id}));S.movimenti=u.docs.map(d=>Object.assign({extra:{}},d.data(),{id:d.id}));},'Dati cloud scaricati');};$('sFlush').onclick=()=>{flushOutbox();toast(outbox.length?'Coda in invio…':'Coda già vuota');};$('sDemo').onclick=removeDemo;$('sExport').onclick=()=>{const csv=buildCSV({periodo:'anno',anno:S.anno,mese:S.mese,annoF:S.anno,da:S.da,a:S.a,conti:new Set(CONTI.map(c=>c.id)),tipi:new Set(['uscita','entrata','trasferimento'])});download('Backup_'+iso(new Date())+'.csv',csv);toast('Backup CSV esportato');};$('sBackupNow').onclick=()=>{pushBackup(true);toast('Backup creato');};$('cloudBannerGo').onclick=()=>cloudReconcile();$('cloudBannerHide').onclick=()=>{cloudBannerHidden=true;$('cloudBanner').classList.remove('on');};$('btnDup').onclick=()=>{if(S.sel.size===1)duplicateMeta([...S.sel.values()][0]);};const doDeleteSelection=()=>{if(S.sel.size===1){const o=occFromMeta([...S.sel.values()][0]);if(o)deleteOcc(o);}else if(S.sel.size>1)bulkDelete();};$('btnBulkDel').onclick=doDeleteSelection;$('btnBulkClear').onclick=()=>clearSelection('Selezione annullata');$('btnBulkAssign').onclick=openAssign;$('asGo').onclick=doAssign;$('btnBulkExp').onclick=()=>{const ids=new Set([...S.sel.values()].map(m=>m.src));const cfg={periodo:S.periodo,anno:S.anno,mese:S.mese,annoFiltro:S.annoFiltro,da:S.da,a:S.a,conti:new Set(CONTI.map(c=>c.id)),tipi:new Set(['uscita','entrata','trasferimento'])};download('Selezione_'+iso(new Date())+'.csv',buildCSV(cfg,ids));toast('Selezione esportata');};$('delSolo').onclick=()=>{const o=delCtx;if(!o)return;mutate(()=>{const s=S.spese.find(x=>x.id===o.src);if(!s)return;s.mesiEsclusi=[...new Set([...(s.mesiEsclusi||[]),o.ym])];cloudSet('SpeseRicorrenti',s);},'Scadenza '+o.ym+' esclusa');closeM('#mDelete');closeDrawer();};$('delTutte').onclick=()=>{const o=delCtx;if(!o)return;mutate(()=>{S.spese=S.spese.filter(x=>x.id!==o.src);cloudDel('SpeseRicorrenti',o.src);},'Ricorrente eliminata');closeM('#mDelete');closeDrawer();};$('cfOk').onclick=()=>{if(cfCb)cfCb();cfCb=null;closeM('#mConfirm');closeDrawer();renderSync();};['fFreq','fTipo','fBanca','fBDest'].forEach(id=>$(id).onchange=formSync);$('fSave').onclick=saveForm;$('drawerClose').onclick=closeDrawer;$('dwEdit').onclick=()=>{if(drawerCtx)openForm({kind:drawerCtx.kind,src:drawerCtx.src});};$('dwDup').onclick=()=>{if(drawerCtx)duplicateMeta({kind:drawerCtx.kind,src:drawerCtx.src,ym:drawerCtx.ym,col:drawerCtx.col});};$('balSave').onclick=()=>{const conto=$('mBalance').dataset.conto;const saldo=parseFloat($('balSaldo').value);const data=$('balData').value;if(isNaN(saldo)||!data){toast('Inserisci saldo e data validi','err');return;}balances[conto]={saldo,data};saveBalances();cloudSet('Balances',{id:conto,conto,saldo,data});closeM('#mBalance');render();toast('Saldo iniziale impostato');};$('balClear').onclick=()=>{const conto=$('mBalance').dataset.conto;delete balances[conto];saveBalances();cloudDel('Balances',conto);closeM('#mBalance');render();toast('Saldo iniziale rimosso');};$('modScopeThis').onclick=()=>{if(modScopeCb){applyModScope(true);closeM('#mModScope');}};$('modScopeNext').onclick=()=>{if(modScopeCb){applyModScope(false);closeM('#mModScope');}};$('anGroup').onchange=e=>{prefs.anGroup=e.target.value;savePrefs();renderAnalysis();};$('anMetric').onchange=e=>{prefs.anMetric=e.target.value;savePrefs();renderAnalysis();};$('anField').onchange=e=>{prefs.anField=e.target.value;prefs.anValue='';savePrefs();renderAnalysis();};$('anValue').onchange=e=>{prefs.anValue=e.target.value;savePrefs();renderAnalysis();};$('anReset').onclick=()=>{prefs.anField='';prefs.anValue='';savePrefs();renderAnalysis();toast('Filtri analisi azzerati');};$('anFields').onclick=openFields;$('flAdd').onclick=()=>{const d=document.createElement('div');d.innerHTML=fieldRowHtml({id:uid(),name:'',type:'testo',options:[]});$('flRows').appendChild(d.firstElementChild);bindFieldRows();};$('flSave').onclick=saveFields;$('flGuideApply').onclick=applyTaxonomy;$('anCollapse').onclick=()=>{prefs.analysis.collapsed=!prefs.analysis.collapsed;savePrefs();applyAnalysisPosition();};$('anDock').onclick=()=>{prefs.analysis.mode=prefs.analysis.mode==='float'?'dock':'float';if(prefs.analysis.mode==='float'){prefs.analysis.x=Math.max(8,innerWidth-600);prefs.analysis.y=90;}savePrefs();applyAnalysisPosition();};const anHead=$('anHead');let anDrag=null;anHead.addEventListener('pointerdown',e=>{if(e.target.closest('button,select,input,a'))return;if(matchMedia('(max-width:980px)').matches)return;if(prefs.analysis.mode!=='float'){prefs.analysis.mode='float';const r=$('analysis').getBoundingClientRect();prefs.analysis.x=r.left;prefs.analysis.y=Math.max(8,r.top);savePrefs();applyAnalysisPosition();}anDrag={dx:e.clientX-prefs.analysis.x,dy:e.clientY-prefs.analysis.y};anHead.setPointerCapture(e.pointerId);e.preventDefault();});anHead.addEventListener('pointermove',e=>{if(!anDrag)return;const el=$('analysis');const w=el.offsetWidth;prefs.analysis.x=Math.min(Math.max(8,e.clientX-anDrag.dx),Math.max(8,innerWidth-w-8));prefs.analysis.y=Math.min(Math.max(8,e.clientY-anDrag.dy),Math.max(8,innerHeight-60));el.style.left=prefs.analysis.x+'px';el.style.top=prefs.analysis.y+'px';});const anEnd=()=>{if(anDrag){anDrag=null;savePrefs();}};anHead.addEventListener('pointerup',anEnd);anHead.addEventListener('pointercancel',anEnd);anHead.addEventListener('dblclick',e=>{if(e.target.closest('button,select,input,a'))return;prefs.analysis.mode='dock';savePrefs();applyAnalysisPosition();});window.addEventListener('resize',()=>applyAnalysisPosition());const board=$('board');let clickT=null;board.addEventListener('change',e=>{const ck=e.target.closest('.ck');if(!ck)return;const row=ck.closest('.row');if(!row)return;const k=ck.dataset.key;if(ck.checked)S.sel.set(k,metaFromRow(row));else S.sel.delete(k);updateSelectionUI();});board.addEventListener('click',e=>{if(e.target.closest('.ck'))return;const row=e.target.closest('.row');if(!row)return;const k=row.dataset.key;if(matchMedia('(pointer:coarse)').matches){openDrawer(metaFromRow(row));return;}clearTimeout(clickT);clickT=setTimeout(()=>toggleSel(k,metaFromRow(row)),230);});board.addEventListener('dblclick',e=>{if(e.target.closest('.ck'))return;const row=e.target.closest('.row');if(!row)return;clearTimeout(clickT);openDrawer(metaFromRow(row));});let dragCol=null;board.addEventListener('dragstart',e=>{const h=e.target.closest('.colhead');if(!h)return;dragCol=h.dataset.col;e.dataTransfer.effectAllowed='move';});board.addEventListener('dragover',e=>{const c=e.target.closest('.col');if(!c||!dragCol)return;e.preventDefault();c.classList.add('dragover');});board.addEventListener('dragleave',e=>{const c=e.target.closest('.col');if(c)c.classList.remove('dragover');});board.addEventListener('drop',e=>{const c=e.target.closest('.col');if(!c||!dragCol)return;e.preventDefault();const to=c.dataset.col;const from=S.order.indexOf(dragCol),ti=S.order.indexOf(to);if(from>=0&&ti>=0&&from!==ti){S.order.splice(from,1);S.order.splice(ti,0,dragCol);saveLocal();render();toast('Colonne riordinate');}dragCol=null;$$('#board .col.dragover').forEach(x=>x.classList.remove('dragover'));});$('vLogin').onclick=()=>doAuth('login');$('vRegister').onclick=()=>doAuth('register');$('vRetry').onclick=()=>{$('vErr').textContent='';$('vRetry').classList.add('hide');bootAuth().catch(e=>{$('vErr').textContent=authErrMsg(e);$('vRetry').classList.remove('hide');});};$('vPass').addEventListener('keydown',e=>{if(e.key==='Enter')doAuth('login');});$('authChip').onclick=()=>{renderAuth();openM('#mAuth');};$('aLogout').onclick=()=>lockNow('Uscito dall\'account: sessione bloccata');$('aCopyRules2').onclick=()=>copyText(rulesUid());$('aCopyUid').onclick=()=>copyText(auth.user?auth.user.uid:'');$('cloudChip').onclick=()=>{$('clCfg').value=cloud.cfg?JSON.stringify(cloud.cfg,null,2):DEFAULT_CFG_TEXT;if(cloud.src){$('srcBadge').classList.remove('hide');$('srcBadge').textContent=cloud.src==='plist-ios'?'plist iOS → convertito':cloud.src==='js-console'?'oggetto JS console':'JSON';}cloudUI();diagRender();openM('#mCloud');};$('clConnect').onclick=()=>cloudConnectRaw($('clCfg').value,true);$('clVerify').onclick=()=>cloudConnectRaw($('clCfg').value,false);$('clDefault').onclick=()=>{$('clCfg').value=DEFAULT_CFG_TEXT;$('srcBadge').classList.remove('hide');$('srcBadge').textContent='config progetto';toast('Configurazione del progetto reinserita');};$('clModel').onclick=()=>{$('clCfg').value=CFG_MODEL;$('srcBadge').classList.add('hide');toast('Modello inserito: sostituisci i valori con quelli della console');};$('clDisconnect').onclick=()=>{cloudDisconnect();};$('clPush').onclick=()=>cloudReconcile();$('clPull').onclick=async()=>{if(!cloud.on){toast('Prima connetti (Verifica e connetti)','warn');return;}const r=await cloud.db.collection('SpeseRicorrenti').get();const u=await cloud.db.collection('MovimentiUnici').get();mutate(()=>{S.spese=r.docs.map(d=>Object.assign({mesiEsclusi:[],importiMensili:{},dateOverrides:{},dateNotes:{},amountNotes:{},extra:{}},d.data(),{id:d.id}));S.movimenti=u.docs.map(d=>Object.assign({extra:{}},d.data(),{id:d.id}));},'Dati cloud scaricati');};$('dCopyReport').onclick=()=>{const lines=['GestioneFamiglia · report verifica Firebase · '+new Date().toLocaleString('it-IT'),'Origine pagina: '+location.href,'Progetto: '+(cloud.cfg?cloud.cfg.projectId:DEFAULT_CFG.projectId),'Esito: '+(diag.err?diag.err+' errori':diag.warn?diag.warn+' avvisi':'OK')+'',...diag.steps.map((s,i)=>pad(i+1)+' ['+s.state.toUpperCase()+'] '+s.label+(s.msg?' — '+s.msg:''))];copyText(lines.join('\n'));};$$('[data-close]').forEach(b=>b.onclick=()=>{b.closest('.modal').classList.remove('open');});$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');}));document.addEventListener('keydown',e=>{if(isLocked())return;if(e.key==='Escape'){if($$('.modal.open').length){closeAllM();return;}closeDrawer();$('qSug').classList.remove('open');clearSelection('Selezione annullata');return;}if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();}});window.addEventListener('online',()=>{updateSyncUI();flushOutbox();toast('Rete tornata: sincronizzo la coda');});window.addEventListener('offline',()=>{updateSyncUI();toast('Offline: le modifiche restano in coda','warn');});setInterval(()=>{if(outbox.length)flushOutbox();},30000);}
 function renderSug(){const box=$('qSug');if(!S.q){box.classList.remove('open');return;}const names=[...new Set([...S.spese.map(s=>s.nome),...S.movimenti.map(m=>m.nome)])].filter(n=>n.toLowerCase().includes(S.q.toLowerCase())).slice(0,6);if(!names.length){box.classList.remove('open');return;}box.innerHTML=names.map(n=>'<button data-n="'+esc(n)+'">🏷 '+esc(n)+'</button>').join('');box.classList.add('open');box.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.q=b.dataset.n;$('q').value=S.q;box.classList.remove('open');render();});}
 function bulkDelete(){const metas=[...S.sel.values()];cfCb=()=>mutate(()=>{metas.forEach(m=>{if(m.kind==='ric'){S.spese=S.spese.filter(s=>s.id!==m.src);cloudDel('SpeseRicorrenti',m.src);}else{S.movimenti=S.movimenti.filter(x=>x.id!==m.src);cloudDel('MovimentiUnici',m.src);}});},metas.length+' voci eliminate');$('cfMsg').textContent='Eliminare '+fmtInt(metas.length)+' voci selezionate? Le ricorrenti verranno eliminate completamente (tutte le ricorrenze).';openM('#mConfirm');}
+
 (function init(){initSelects();loadPrefs();loadOutbox();loadBackups();loadBalances();cloud.cfg=DEFAULT_CFG;cloud.src='js-console';document.documentElement.dataset.theme=S.theme;$('btnTheme').textContent=S.theme==='dark'?'🌙':'☀️';$('clCfg').value=DEFAULT_CFG_TEXT;updateSyncUI();bind();syncControls();render();cloudUI();diagRender();renderAuth();updateUndoUI();bootAuth().catch(e=>{$('vErr').textContent=authErrMsg(e);$('vRetry').classList.remove('hide');updateSyncUI();});})();
 </script>
 </body>
