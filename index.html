@@ -794,26 +794,49 @@ function toggleSel(key,meta){if(S.sel.has(key))S.sel.delete(key);else S.sel.set(
 function clearSelection(msg){if(!S.sel.size)return;S.sel.clear();updateSelectionUI();if(msg)toast(msg);}
 function selectAllFiltered(){const allOn=lastVisibleKeys.every(k=>S.sel.has(k));if(allOn){lastVisibleKeys.forEach(k=>S.sel.delete(k));}else{const[ini,fin]=screenRange();const cols=S.conto==='tutti'?S.order:S.order.filter(id=>id===S.conto);cols.forEach(id=>occurrences(id,ini,fin).forEach(o=>S.sel.set(o.key,{kind:o.kind,src:o.src,ym:o.ym,col:o.col})));}updateSelectionUI();}
 function badge(b,c){return'<span class="badge '+b+'" title="Banca '+(b==='F'?'Fineco':'Intesa')+'">'+(b==='F'?'FINECO':'INTESA')+'</span><span class="badge '+c+'" title="Conto '+(CONTO_LBL[c]||c)+'">'+(CONTO_LBL[c]||c)+'</span>';}
-function render(){if(isLocked()){lastVisibleKeys=[];g_exact=false;$('totals').innerHTML='';$('board').innerHTML='';$('anTiles').innerHTML='';$('anBars').innerHTML='';$('trend').innerHTML='';$('trendLegend').innerHTML='';$('pendCount').textContent='0';$('stCounts').textContent='';$('banner').classList.remove('on');$('upcomingBanner').classList.remove('on');updateSelectionUI();updateSyncUI();return;}g_exact=!!S.q&&knownNames().has(S.q.trim().toLowerCase());const[ini,fin]=screenRange();const visible=S.conto==='tutti'?S.order:S.order.filter(id=>id===S.conto);const data={};visible.forEach(id=>data[id]=occurrences(id,ini,fin));lastVisibleKeys=[];visible.forEach(id=>data[id].forEach(o=>lastVisibleKeys.push(o.key)));$('totals').innerHTML=visible.map(id=>{const c=CONTI.find(x=>x.id===id);const t=totalsOf(data[id]);const saldo=calcSaldo(id,ini,fin);const bal=balances[id];const balHtml=bal?('<div class="tline"><span>Saldo calcolato</span><b class="'+clsAmt(saldo)+'">'+money(saldo)+'<button class="bal-edit" data-conto="'+id+'" title="Modifica saldo iniziale">✎</button></b></div>'):('<div class="tline"><span>Saldo iniziale</span><button class="bal-edit" data-conto="'+id+'" title="Imposta saldo iniziale">⚙ Imposta</button></div>');return'<div class="tcard" style="--acc:'+c.acc+'"><div class="head">'+badge(c.b,c.c)+'<span class="net '+clsAmt(t.net)+'">'+money(t.net)+'</span></div>'+'<div class="tline"><span>Entrate</span><b class="pos">'+money(t.e)+'</b></div>'+'<div class="tline"><span>Uscite</span><b class="neg">'+money(t.u)+'</b></div>'+'<div class="tline"><span>Trasf.</span><b class="tra">'+money(t.t)+'</b></div>'+balHtml+'</div>';}).join('');
-$$('.bal-edit').forEach(el=>el.onclick=()=>openBalanceModal(el.dataset.conto));
-$('board').innerHTML=visible.map(id=>{const c=CONTI.find(x=>x.id===id);const list=data[id];const t=totalsOf(list);const rows=list.length?list.map(o=>{const sel=S.sel.has(o.key);const ico=o.tipo==='trasferimento'?'<span class="ico trasf" title="Trasferimento">⇄</span>':(o.kind==='ric'?'<span class="ico ric" title="Ricorrente">↻</span>':'<span class="ico uni" title="Una tantum">◦</span>');const modTags=(o.hasDateMod?'<span class="modTag" title="Data modificata">📅</span>':'')+(o.hasAmountMod?'<span class="modTag" title="Importo modificato">💰</span>':'');const dateColor=o.hasDateMod?'style="color:var(--mod-date)"':'';const amtClass=o.hasAmountMod?(o.val<0?'neg':'pos'):(o.pending?'tra':clsAmt(o.val,o.tipo));return'<div class="row'+(sel?' sel':'')+(o.pending?' pending':'')+'" data-key="'+esc(o.key)+'" data-kind="'+o.kind+'" data-src="'+esc(o.src)+'" data-ym="'+(o.ym||'')+'" data-col="'+id+'" title="'+(o.pending?'Importo 0: da aggiornare con il dato reale · ':'')+'Doppio clic sulla voce: dettaglio · Casellina: selezione">'+
-'<input type="checkbox" class="ck" data-key="'+esc(o.key)+'"'+(sel?' checked':'')+' title="Seleziona (non apre il dettaglio)" aria-label="Seleziona '+esc(o.nome)+'">'+ico+
-'<div class="txt"><b>'+esc(o.nome)+(o.pending?'<span class="pendTag">da aggiornare</span>':'')+(o.variabile&&!o.pending?'<span class="varTag" title="Importi variabili per mese">var</span>':'')+(o.demo?'<span class="demoTag">demo</span>':'')+modTags+'</b><small '+dateColor+'>'+dm(o.data)+(o.hasDateMod?' ✎':'')+(o.freq==='trimestrale'?' · trim':o.freq==='annuale'?' · ann':'')+' '+esc(dirLabel(o,id))+'</small>'+(o.dateNote?'<small style="color:var(--mod-date);font-size:9px;display:block">📝 '+esc(o.dateNote)+'</small>':'')+(o.amountNote?'<small style="color:'+(o.val<0?'var(--mod-amount-out)':'var(--mod-amount-in)')+';font-size:9px;display:block">📝 '+esc(o.amountNote)+'</small>':'')+'</div>'+
-'<span class="amt '+amtClass+'">'+money(o.val)+'</span></div>';}).join(''):'<div class="empty"><span class="glyph">🗂</span>'+(S.pendingOnly?'Nessuna voce da aggiornare in questo periodo':'Nessuna spesa in questo periodo')+'</div>';
-return'<section class="col" data-col="'+id+'"><div class="colhead" draggable="true" data-col="'+id+'" title="Trascina per riordinare le colonne">'+
-'<span class="grip">⠿</span>'+badge(c.b,c.c)+'<span class="cnt">'+fmtInt(list.length)+'</span><span class="net '+clsAmt(t.net)+'">'+money(t.net)+'</span></div>'+
-'<div class="collist">'+rows+'</div></section>';}).join('');
-const pendN=visible.reduce((a,id)=>a+data[id].filter(o=>o.pending).length,0);
-$('pendCount').textContent=fmtInt(pendN);
-$('btnPending').classList.toggle('primary',S.pendingOnly);
-renderAnalysis();
-const active=filterActive();
-const b=$('banner');b.classList.toggle('on',active);
-if(active){const f=new Intl.DateTimeFormat('it-IT',{month:'short',year:'numeric'});const desc=S.periodo==='mese'?MESI[S.mese-1]+' '+S.anno:S.periodo==='3mesi'?'ultimi 3 mesi':S.periodo==='6mesi'?'ultimi 6 mesi':S.periodo==='anno'?'Anno '+S.annoFiltro:f.format(fromIso(S.da))+' – '+f.format(fromIso(S.a));b.textContent='Mostrando: '+desc+(S.pendingOnly?' · solo da aggiornare':'')+(S.q?(g_exact?' · ricerca esatta "'+S.q+'"':' · ricerca "'+S.q+'"'):'')+(S.tipo!=='tutti'?' · '+S.tipo:'')+(S.conto!=='tutti'?' · '+S.conto:'');}
-$('stCounts').textContent=fmtInt(S.spese.length)+' ricorrenti · '+fmtInt(S.movimenti.length)+' una tantum';
-document.body.classList.toggle('compact',S.density==='compatto');
-updateSelectionUI();
-updateSyncUI();
+function render(){
+  if(isLocked()){lastVisibleKeys=[];g_exact=false;$('totals').innerHTML='';$('board').innerHTML='';$('anTiles').innerHTML='';$('anBars').innerHTML='';$('trend').innerHTML='';$('trendLegend').innerHTML='';$('pendCount').textContent='0';$('stCounts').textContent='';$('banner').classList.remove('on');$('upcomingBanner').classList.remove('on');updateSelectionUI();updateSyncUI();return;}
+  g_exact=!!S.q&&knownNames().has(S.q.trim().toLowerCase());
+  const[ini,fin]=screenRange();
+  const visible=S.conto==='tutti'?S.order:S.order.filter(id=>id===S.conto);
+  const data={};visible.forEach(id=>data[id]=occurrences(id,ini,fin));
+  lastVisibleKeys=[];visible.forEach(id=>data[id].forEach(o=>lastVisibleKeys.push(o.key)));
+  $('totals').innerHTML=visible.map(id=>{
+    const c=CONTI.find(x=>x.id===id);
+    const t=totalsOf(data[id]);
+    const sld=calcSaldo(id,ini,fin);
+    const bln=balances[id];
+    const balHtml=bln
+      ?'<div class="tline"><span>Saldo calcolato</span><b class="'+clsAmt(sld)+'">'+money(sld)+'<button class="bal-edit" data-conto="'+id+'" title="Modifica saldo iniziale">✎</button></b></div>'
+      :'<div class="tline"><span>Saldo iniziale</span><button class="bal-edit" data-conto="'+id+'" title="Imposta saldo iniziale">⚙ Imposta</button></div>';
+    return'<div class="tcard" style="--acc:'+c.acc+'"><div class="head">'+badge(c.b,c.c)+'<span class="net '+clsAmt(t.net)+'">'+money(t.net)+'</span></div><div class="tline"><span>Entrate</span><b class="pos">'+money(t.e)+'</b></div><div class="tline"><span>Uscite</span><b class="neg">'+money(t.u)+'</b></div><div class="tline"><span>Trasf.</span><b class="tra">'+money(t.t)+'</b></div>'+balHtml+'</div>';
+  }).join('');
+  $$('#totals .bal-edit').forEach(el=>el.onclick=()=>openBalanceModal(el.dataset.conto));
+  $('board').innerHTML=visible.map(id=>{
+    const c=CONTI.find(x=>x.id===id);
+    const list=data[id];
+    const t=totalsOf(list);
+    const rows=list.length?list.map(o=>{
+      const sel=S.sel.has(o.key);
+      const ico=o.tipo==='trasferimento'?'<span class="ico trasf" title="Trasferimento">⇄</span>':(o.kind==='ric'?'<span class="ico ric" title="Ricorrente">↻</span>':'<span class="ico uni" title="Una tantum">◦</span>');
+      const modTags=(o.hasDateMod?'<span class="modTag" title="Data modificata">📅</span>':'')+(o.hasAmountMod?'<span class="modTag" title="Importo modificato">💰</span>':'');
+      const dateColor=o.hasDateMod?'style="color:var(--mod-date)"':'';
+      const amtClass=o.hasAmountMod?(o.val<0?'neg':'pos'):(o.pending?'tra':clsAmt(o.val,o.tipo));
+      return'<div class="row'+(sel?' sel':'')+(o.pending?' pending':'')+'" data-key="'+esc(o.key)+'" data-kind="'+o.kind+'" data-src="'+esc(o.src)+'" data-ym="'+(o.ym||'')+'" data-col="'+id+'" title="'+(o.pending?'Importo 0: da aggiornare con il dato reale · ':'')+'Doppio clic sulla voce: dettaglio · Casellina: selezione"><input type="checkbox" class="ck" data-key="'+esc(o.key)+'"'+(sel?' checked':'')+' title="Seleziona (non apre il dettaglio)" aria-label="Seleziona '+esc(o.nome)+'">'+ico+'<div class="txt"><b>'+esc(o.nome)+(o.pending?'<span class="pendTag">da aggiornare</span>':'')+(o.variabile&&!o.pending?'<span class="varTag" title="Importi variabili per mese">var</span>':'')+(o.demo?'<span class="demoTag">demo</span>':'')+modTags+'</b><small '+dateColor+'>'+dm(o.data)+(o.hasDateMod?' ✎':'')+(o.freq==='trimestrale'?' · trim':o.freq==='annuale'?' · ann':'')+' '+esc(dirLabel(o,id))+'</small>'+(o.dateNote?'<small style="color:var(--mod-date);font-size:9px;display:block">📝 '+esc(o.dateNote)+'</small>':'')+(o.amountNote?'<small style="color:'+(o.val<0?'var(--mod-amount-out)':'var(--mod-amount-in)')+';font-size:9px;display:block">📝 '+esc(o.amountNote)+'</small>':'')+'</div><span class="amt '+amtClass+'">'+money(o.val)+'</span></div>';
+    }).join(''):'<div class="empty"><span class="glyph">🗂</span>'+(S.pendingOnly?'Nessuna voce da aggiornare in questo periodo':'Nessuna spesa in questo periodo')+'</div>';
+    return'<section class="col" data-col="'+id+'"><div class="colhead" draggable="true" data-col="'+id+'" title="Trascina per riordinare le colonne"><span class="grip">⠿</span>'+badge(c.b,c.c)+'<span class="cnt">'+fmtInt(list.length)+'</span><span class="net '+clsAmt(t.net)+'">'+money(t.net)+'</span></div><div class="collist">'+rows+'</div></section>';
+  }).join('');
+  const pendN=visible.reduce((a,id)=>a+data[id].filter(o=>o.pending).length,0);
+  $('pendCount').textContent=fmtInt(pendN);
+  $('btnPending').classList.toggle('primary',S.pendingOnly);
+  renderAnalysis();
+  const active=filterActive();
+  const bn=$('banner');bn.classList.toggle('on',active);
+  if(active){const f=new Intl.DateTimeFormat('it-IT',{month:'short',year:'numeric'});const desc=S.periodo==='mese'?MESI[S.mese-1]+' '+S.anno:S.periodo==='3mesi'?'ultimi 3 mesi':S.periodo==='6mesi'?'ultimi 6 mesi':S.periodo==='anno'?'Anno '+S.annoFiltro:f.format(fromIso(S.da))+' – '+f.format(fromIso(S.a));bn.textContent='Mostrando: '+desc+(S.pendingOnly?' · solo da aggiornare':'')+(S.q?(g_exact?' · ricerca esatta "'+S.q+'"':' · ricerca "'+S.q+'"'):'')+(S.tipo!=='tutti'?' · '+S.tipo:'')+(S.conto!=='tutti'?' · '+S.conto:'');}
+  $('stCounts').textContent=fmtInt(S.spese.length)+' ricorrenti · '+fmtInt(S.movimenti.length)+' una tantum';
+  document.body.classList.toggle('compact',S.density==='compatto');
+  updateSelectionUI();
+  updateSyncUI();
 }
 function checkUpcoming(){const ub=$('upcomingBanner');if(isLocked()){ub.classList.remove('on');return;}const nowD=new Date();const in7=new Date(nowD.getTime()+7*24*3600*1000);const upcoming=[];S.order.forEach(id=>{occurrences(id,nowD,in7).forEach(o=>{if(!o.pending)upcoming.push(o);});});upcoming.sort((a,b)=>a.data-b.data);if(upcoming.length){const names=[...new Set(upcoming.map(o=>o.nome))].slice(0,3).join(', ');ub.textContent='⏰ '+fmtInt(upcoming.length)+' scadenze nei prossimi 7 giorni (es. '+names+')';ub.classList.add('on');}else ub.classList.remove('on');}
 function anList(){const[ini,fin]=screenRange();const cols=S.conto==='tutti'?S.order:S.order.filter(id=>id===S.conto);let list=[];cols.forEach(id=>{list=list.concat(occurrences(id,ini,fin));});if(prefs.anField&&prefs.anValue!==''){list=list.filter(o=>{if(prefs.anField==='conto')return o.col===prefs.anValue;if(prefs.anField==='tipo')return o.tipo===prefs.anValue;const f=fieldById(prefs.anField);if(!f)return true;return extraLabel(f,(o.extra||{})[f.id])===prefs.anValue;});}return list;}
