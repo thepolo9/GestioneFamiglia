@@ -1088,7 +1088,6 @@ $('#dwDate').addEventListener('keydown',e=>{
     };
   }
   $('#drawer').classList.add('open');
-}
 function closeDrawer(){$('#drawer').classList.remove('open');drawerCtx=null;drawerMeta=null;}
 function deleteOcc(o){if(o.kind==='uni'){cfCb=()=>mutate(()=>{S.movimenti=S.movimenti.filter(m=>m.id!==o.src);cloudDel('MovimentiUnici',o.src);},'Movimento eliminato');$('#cfMsg').textContent='Eliminare "'+o.nome+'" del '+dmy(o.data)+'?';openM('#mConfirm');return;}delCtx=o;const s=S.spese.find(x=>x.id===o.src);if(!s)return;$('#delMsg').textContent='"'+s.nome+'" è ricorrente ('+s.frequenza+'). Elimini solo la scadenza di '+MESI[parseInt(o.ym.slice(5))-1]+' '+o.ym.slice(0,4)+' oppure tutte le ricorrenze?';openM('#mDelete');}
 function duplicateMeta(meta){mutate(()=>{if(meta.kind==='ric'){const s=S.spese.find(x=>x.id===meta.src);if(!s)return;const c=Object.assign({},s,{id:uid(),demo:false,importiMensili:Object.assign({},s.importiMensili),dateOverrides:Object.assign({},s.dateOverrides),dateNotes:Object.assign({},s.dateNotes),amountNotes:Object.assign({},s.amountNotes),extra:Object.assign({},s.extra)});S.spese.push(c);cloudSet('SpeseRicorrenti',c);}else{const m=S.movimenti.find(x=>x.id===meta.src);if(!m)return;const c=Object.assign({},m,{id:uid(),demo:false,extra:Object.assign({},m.extra)});S.movimenti.push(c);cloudSet('MovimentiUnici',c);}},'Voce duplicata');}
