@@ -1,4 +1,4 @@
-/* ============================================================================
+ /* ============================================================================
    GestioneFamiglia — modulo FISCO
    Blocco B: persone, intestatario/dichiarante, sezione solo-730 indipendente,
    rateizzazione pluriennale, riepilogo per anno con tetti e franchigie.
